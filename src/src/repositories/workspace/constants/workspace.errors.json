@@ -1,0 +1,30 @@
+{
+  "keyAlreadyExists": {
+    "code": "WORKSPACE-001",
+    "messages": {
+      "en": "A workspace with this key already exists.",
+      "es": "Ya existe un workspace con esta clave."
+    }
+  },
+  "parentNotFound": {
+    "code": "WORKSPACE-002",
+    "messages": {
+      "en": "The parent workspace was not found.",
+      "es": "No se encontró el workspace padre."
+    }
+  },
+  "notFound": {
+    "code": "WORKSPACE-003",
+    "messages": {
+      "en": "The workspace was not found.",
+      "es": "No se encontró el workspace."
+    }
+  },
+  "hasActiveChildren": {
+    "code": "WORKSPACE-004",
+    "messages": {
+      "en": "The workspace still has active child workspaces. Deactivate them first.",
+      "es": "El workspace todavía tiene workspaces hijos activos; primero desactiva esos hijos."
+    }
+  }
+}

@@ -1,0 +1,87 @@
+import { maskEmail, redact, redactToJson, redactUrl } from './redact';
+
+describe('redact', () => {
+  it('masks sensitive keys at any depth, case-insensitive', () => {
+    const result = redact({
+      email: 'a@b.co',
+      Password: 'x',
+      nested: { 'credential-auth': 'y', list: [{ accessToken: 'z' }] },
+      code: '1234',
+    });
+
+    expect(result).toEqual({
+      email: 'a@b.co',
+      Password: '[REDACTED]',
+      nested: { 'credential-auth': '[REDACTED]', list: [{ accessToken: '[REDACTED]' }] },
+      code: '[REDACTED]',
+    });
+  });
+
+  it('masks refresh tokens and verification codes sent in a request (AC12)', () => {
+    const redacted = JSON.stringify(redact({ body: { refreshToken: 'abc', code: '123456', email: 'a@b.co' } }));
+
+    expect(redacted).not.toContain('abc');
+    expect(redacted).not.toContain('123456');
+    expect(redacted).toContain('a@b.co');
+  });
+
+  it('masks the two-step verification secrets: recovery codes, the otpauth URI and the TOTP secret', () => {
+    const redacted = JSON.stringify(
+      redact({
+        recoveryCodes: ['AAAAA-BBBBB'],
+        otpauthUri: 'otpauth://totp/x?secret=ABC',
+        secret: 'ABC',
+        challengeToken: 't',
+      })
+    );
+
+    expect(redacted).not.toContain('AAAAA');
+    expect(redacted).not.toContain('otpauth://');
+    expect(redacted).not.toContain('ABC');
+    expect(redacted).not.toContain('"t"');
+  });
+
+  it('does not mask keys that only contain "code" as a fragment', () => {
+    expect(redact({ postalCode: '110111' })).toEqual({ postalCode: '110111' });
+  });
+
+  it('truncates very long strings', () => {
+    const result = redact({ big: 'a'.repeat(20_000) }) as { big: string };
+    expect(result.big.endsWith('[TRUNCATED]')).toBe(true);
+    expect(result.big.length).toBeLessThan(10_100);
+  });
+
+  it('never throws on circular structures', () => {
+    const circular: Record<string, unknown> = {};
+    circular.self = circular;
+    expect(() => redactToJson(circular)).not.toThrow();
+  });
+
+  it('returns null for empty values', () => {
+    expect(redactToJson(undefined)).toBeNull();
+  });
+});
+
+describe('maskEmail', () => {
+  it('masks the local part', () => {
+    expect(maskEmail('user@example.com')).toBe('us***@example.com');
+  });
+
+  it('returns null when it is not an email', () => {
+    expect(maskEmail(undefined)).toBeNull();
+    expect(maskEmail('nope')).toBeNull();
+  });
+});
+
+describe('redactUrl', () => {
+  it('masks sensitive query values and keeps the rest', () => {
+    expect(redactUrl('/auth/verify?code=123456&page=2&access_token=abc')).toBe(
+      '/auth/verify?code=[REDACTED]&page=2&access_token=[REDACTED]'
+    );
+  });
+
+  it('returns urls without query unchanged and tolerates malformed escapes', () => {
+    expect(redactUrl('/users/1')).toBe('/users/1');
+    expect(redactUrl('/x?%E0%A4%A=1&token=z')).toBe('/x?%E0%A4%A=1&token=[REDACTED]');
+  });
+});

@@ -1,0 +1,9 @@
+{
+  "underMaintenance": {
+    "code": "MAINTENANCE-001",
+    "messages": {
+      "en": "The platform is under maintenance. Try again later.",
+      "es": "La plataforma está en mantenimiento. Inténtalo de nuevo más tarde."
+    }
+  }
+}

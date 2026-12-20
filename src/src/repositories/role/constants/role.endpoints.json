@@ -1,0 +1,7 @@
+{
+  "CONTROLLER_PATH": "role",
+  "GET_ALL": "get-all",
+  "CREATE": "create",
+  "UPDATE": "update/:id",
+  "ASSIGN_PERMISSIONS": ":id/permissions"
+}

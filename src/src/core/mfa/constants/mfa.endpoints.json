@@ -1,0 +1,8 @@
+{
+  "CONTROLLER_PATH": "mfa",
+  "STATUS": "status",
+  "SETUP": "setup",
+  "CONFIRM": "confirm",
+  "DISABLE": "disable",
+  "RECOVERY_CODES": "recovery-codes"
+}

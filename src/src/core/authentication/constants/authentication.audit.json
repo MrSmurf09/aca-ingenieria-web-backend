@@ -1,0 +1,8 @@
+{
+  "MODULE": "authentication",
+  "LOGIN": "User login",
+  "CHANGE_PASSWORD": "Change password",
+  "REFRESH": "Refresh session",
+  "LOGOUT": "Logout",
+  "RECOVER_PASSWORD": "Recover password"
+}

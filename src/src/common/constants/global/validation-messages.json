@@ -1,0 +1,86 @@
+{
+  "isString": {
+    "en": "{{field}} must be a string.",
+    "es": "{{field}} debe ser un texto."
+  },
+  "isNotEmpty": {
+    "en": "{{field}} must not be empty.",
+    "es": "{{field}} no puede estar vacío."
+  },
+  "isDefined": {
+    "en": "{{field}} is required.",
+    "es": "{{field}} es obligatorio."
+  },
+  "isInt": {
+    "en": "{{field}} must be an integer.",
+    "es": "{{field}} debe ser un número entero."
+  },
+  "isNumber": {
+    "en": "{{field}} must be a number.",
+    "es": "{{field}} debe ser un número."
+  },
+  "isNumberString": {
+    "en": "{{field}} must be a numeric string.",
+    "es": "{{field}} debe ser un texto numérico."
+  },
+  "isBoolean": {
+    "en": "{{field}} must be true or false.",
+    "es": "{{field}} debe ser verdadero o falso."
+  },
+  "isDate": {
+    "en": "{{field}} must be a valid date.",
+    "es": "{{field}} debe ser una fecha válida."
+  },
+  "isArray": {
+    "en": "{{field}} must be a list.",
+    "es": "{{field}} debe ser una lista."
+  },
+  "arrayNotEmpty": {
+    "en": "{{field}} must not be an empty list.",
+    "es": "{{field}} no puede ser una lista vacía."
+  },
+  "isIn": {
+    "en": "{{field}} has a value that is not allowed.",
+    "es": "{{field}} tiene un valor que no está permitido."
+  },
+  "isEnum": {
+    "en": "{{field}} has a value that is not allowed.",
+    "es": "{{field}} tiene un valor que no está permitido."
+  },
+  "isEmail": {
+    "en": "{{field}} must be a valid email address.",
+    "es": "{{field}} debe ser un correo electrónico válido."
+  },
+  "isUuid": {
+    "en": "{{field}} must be a valid UUID.",
+    "es": "{{field}} debe ser un UUID válido."
+  },
+  "min": {
+    "en": "{{field}} is below the minimum allowed.",
+    "es": "{{field}} es menor que el mínimo permitido."
+  },
+  "max": {
+    "en": "{{field}} is above the maximum allowed.",
+    "es": "{{field}} es mayor que el máximo permitido."
+  },
+  "length": {
+    "en": "{{field}} has a length that is not allowed.",
+    "es": "{{field}} tiene una longitud que no está permitida."
+  },
+  "minLength": {
+    "en": "{{field}} is too short.",
+    "es": "{{field}} es demasiado corto."
+  },
+  "maxLength": {
+    "en": "{{field}} is too long.",
+    "es": "{{field}} es demasiado largo."
+  },
+  "matches": {
+    "en": "{{field}} has an invalid format.",
+    "es": "{{field}} tiene un formato inválido."
+  },
+  "whitelistValidation": {
+    "en": "{{field}} is not an accepted property.",
+    "es": "{{field}} no es una propiedad aceptada."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "MODULE": "mfa",
+  "MFA_VERIFY": "Two-step verification at sign in",
+  "MFA_SETUP": "Start two-step verification setup",
+  "MFA_CONFIRM": "Confirm two-step verification",
+  "MFA_DISABLE": "Disable two-step verification",
+  "MFA_RECOVERY_REGENERATE": "Regenerate recovery codes"
+}

@@ -1,0 +1,65 @@
+{
+  "credentialAuth": {
+    "code": "GLOBAL-001",
+    "messages": {
+      "en": "The 'Credential-Auth' value must be a valid string.",
+      "es": "El valor de 'Credential-Auth' debe ser una cadena válida."
+    }
+  },
+  "credentialIdentifier": {
+    "code": "GLOBAL-002",
+    "messages": {
+      "en": "The 'Credential-Identifier' value must be a valid string.",
+      "es": "El valor de 'Credential-Identifier' debe ser una cadena válida."
+    }
+  },
+  "internalServerError": {
+    "code": "GLOBAL-004",
+    "messages": {
+      "en": "Internal server error.",
+      "es": "Error interno del servidor."
+    }
+  },
+  "passwordChangeRequired": {
+    "code": "GLOBAL-005",
+    "messages": {
+      "en": "You must change your temporary password before continuing.",
+      "es": "Debes cambiar tu contraseña temporal antes de continuar."
+    }
+  },
+  "tooManyAttempts": {
+    "code": "GLOBAL-003",
+    "messages": {
+      "en": "Too many attempts. Try again later.",
+      "es": "Demasiados intentos. Inténtalo de nuevo más tarde."
+    }
+  },
+  "validation": {
+    "code": "VALIDATION-001",
+    "messages": {
+      "en": "Invalid data.",
+      "es": "Datos inválidos."
+    }
+  },
+  "idempotencyMismatch": {
+    "code": "IDEMPOTENCY-001",
+    "messages": {
+      "en": "This Idempotency-Key was already used with a different request.",
+      "es": "Esta Idempotency-Key ya se usó con una petición distinta."
+    }
+  },
+  "idempotencyInProgress": {
+    "code": "IDEMPOTENCY-002",
+    "messages": {
+      "en": "A request with this Idempotency-Key is still being processed.",
+      "es": "Una petición con esta Idempotency-Key todavía se está procesando."
+    }
+  },
+  "idempotencyInvalidKey": {
+    "code": "IDEMPOTENCY-003",
+    "messages": {
+      "en": "The Idempotency-Key must be a valid UUID.",
+      "es": "La Idempotency-Key debe ser un UUID válido."
+    }
+  }
+}

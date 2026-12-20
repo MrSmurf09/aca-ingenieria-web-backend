@@ -1,0 +1,8 @@
+{
+  "CONTROLLER_PATH": "workspace",
+  "GET_TREE": "get-tree",
+  "GET_ALL": "get-all",
+  "CREATE": "create",
+  "UPDATE": "update/:id",
+  "REMOVE": "remove/:id"
+}

@@ -1,0 +1,74 @@
+[tools]
+  "aqua:evilmartians/lefthook"                                = "2.2.2"
+  "aqua:hadolint/hadolint"                                    = "2.15.1"
+  "aqua:koalaman/shellcheck"                                  = "0.11.0"
+  "aqua:mvdan/sh"                                             = "3.13.1"
+  "aqua:tamasfe/taplo"                                        = "0.10.0"
+  bun                                                         = "1.4.4"
+  node                                                        = "26.13.0"
+  "pipx:checkov"                                              = "3.4.3"
+
+[settings]
+  # all_compile=false avoids compiling from source when no prebuilt binary exists;
+  # experimental=true is required for [hooks]; lockfile=true makes mise read/write mise.lock.
+  all_compile  = false
+  experimental = true
+  lockfile     = true
+
+[hooks]
+  # postinstall is an experimental mise hook; CI=true is set by GitLab CI and most CI systems.
+  postinstall = "[ -z \"$CI\" ] && lefthook install || true"
+
+[tasks.setup]
+  # Single && string (not a TOML array): the shared toml hook reorders arrays and would scramble
+  # the steps. On a fresh clone run `mise trust && mise run setup` (trust goes before the task).
+  description = "Full project setup: install tools, lock and dependencies"
+  run         = "mise install --yes && mise lock --platform macos-arm64,linux-x64 && pkg=$(find . -maxdepth 2 -name 'package.json' ! -path '*/node_modules/*' | head -1) && { [ -n \"$pkg\" ] && bun install --cwd \"$(dirname \"$pkg\")\" || true; }"
+
+[tasks.build]
+  description = "Build the project"
+  run         = "cd src && bun run build"
+
+[tasks.dev]
+  description = "Start the local development stack"
+  run         = "docker compose -f compose.local.yaml up --build -d --renew-anon-volumes"
+
+[tasks.smoke]
+  description = "Smoke test the local backend: login + a few key endpoints (needs `mise run dev` up)"
+  run         = "bash scripts/smoke-test.sh"
+
+[tasks.all]
+  description = "Start the local stack and run the pending migrations"
+  run         = "docker compose -f compose.local.yaml up --build -d && sleep 2 && docker compose -f compose.local.yaml exec base_backend node --run migration:run:local"
+
+[tasks.migration]
+  description = "Run the pending TypeORM migrations inside the local container"
+  run         = "docker compose -f compose.local.yaml exec base_backend node --run migration:run:local"
+
+[tasks.revert]
+  description = "Revert the last TypeORM migration inside the local container"
+  run         = "docker compose -f compose.local.yaml exec base_backend node --run migration:revert:local"
+
+[tasks.seed]
+  description = "Run the seeders inside the local container"
+  run         = "docker compose -f compose.local.yaml exec base_backend node --run seed:local"
+
+[tasks.test]
+  description = "Run the tests (unit + integration; integration needs `mise run dev` up)"
+  run         = "cd src && bun run test"
+
+[tasks.stop]
+  description = "Stop the local stack without removing it"
+  run         = "docker compose -f compose.local.yaml stop"
+
+[tasks.down]
+  description = "Remove the local stack containers (keeps the database volume)"
+  run         = "docker compose -f compose.local.yaml down"
+
+[tasks.prod-up]
+  description = "Build and run the production image (needs src/.env.production)"
+  run         = "test -f src/.env.production || { echo 'Missing src/.env.production (copy src/.env.local.example and fill it in)'; exit 1; } && docker compose -f compose.yaml up --build -d"
+
+[tasks.prod-down]
+  description = "Stop the production image"
+  run         = "docker compose -f compose.yaml down"

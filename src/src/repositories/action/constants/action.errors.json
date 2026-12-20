@@ -1,0 +1,16 @@
+{
+  "keyAlreadyExists": {
+    "code": "ACTION-001",
+    "messages": {
+      "en": "An action with this key already exists.",
+      "es": "Ya existe una acción con esta clave."
+    }
+  },
+  "notFound": {
+    "code": "ACTION-002",
+    "messages": {
+      "en": "The action was not found.",
+      "es": "No se encontró la acción."
+    }
+  }
+}

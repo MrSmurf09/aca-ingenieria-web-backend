@@ -1,0 +1,37 @@
+{
+  "tooLarge": {
+    "code": "FILE-001",
+    "messages": {
+      "en": "The file is larger than the allowed size.",
+      "es": "El archivo supera el tamaño permitido."
+    }
+  },
+  "typeNotAllowed": {
+    "code": "FILE-002",
+    "messages": {
+      "en": "This type of file is not allowed.",
+      "es": "No se permite este tipo de archivo."
+    }
+  },
+  "notFound": {
+    "code": "FILE-003",
+    "messages": {
+      "en": "The file was not found.",
+      "es": "No se encontró el archivo."
+    }
+  },
+  "missingFile": {
+    "code": "FILE-004",
+    "messages": {
+      "en": "No file was sent in the \"file\" field.",
+      "es": "No se envió ningún archivo en el campo \"file\"."
+    }
+  },
+  "managedByAnotherFlow": {
+    "code": "FILE-005",
+    "messages": {
+      "en": "This file belongs to another feature and cannot be deleted here.",
+      "es": "Este archivo pertenece a otra función y no se puede eliminar aquí."
+    }
+  }
+}

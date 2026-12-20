@@ -1,0 +1,111 @@
+name: base-nestjs-ts
+
+services:
+  base_backend:
+    platform: linux/arm64
+    container_name: base_backend
+    hostname: base_backend
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+      target: local
+    env_file:
+      - src/.env.local
+    ports:
+      - 3002:3002
+    depends_on:
+      base_db:
+        condition: service_healthy
+      base_redis:
+        condition: service_healthy
+    networks:
+      - base_network
+    volumes:
+      - ./src/src:/app/src
+    command: node --run start:dev
+
+  base_db:
+    container_name: base_db
+    hostname: base_db
+    build:
+      context: ./postgres
+      dockerfile: Dockerfile.dev
+    restart: unless-stopped
+    ports:
+      - 5317:5432
+    environment:
+      POSTGRES_USER: base_db_user
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: base_db
+    volumes:
+      # PostgreSQL 18 keeps its data under /var/lib/postgresql/<major>/. Own subfolder so it never
+      # collides with files left in dbdata/ by the previous MariaDB setup.
+      - ./dbdata/postgres:/var/lib/postgresql
+      - ./postgres/init:/docker-entrypoint-initdb.d
+    networks:
+      - base_network
+    shm_size: 256mb
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  # Redis for the queues and the permissions cache. Local data is disposable: nothing is persisted.
+  # In the app container use REDIS_URL=redis://base_redis:6379/0; the integration tests (on the host) use
+  # redis://localhost:6317/15 by default and only ever touch database 15.
+  base_redis:
+    container_name: base_redis
+    hostname: base_redis
+    image: redis:8.10.3-alpine@sha256:7958cfbb9d152f87dadfbc89f1b0b15938f0b81ff8982feb327476f4911935c3
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - 127.0.0.1:6317:6379
+    networks:
+      - base_network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  # Test-only mail sink: catches every email the backend sends so the E2E tests (base-react-ts-vite) can read the
+  # recovery code. Point HOST_MAIL=base_mail and PORT_MAIL=1025 in src/.env.local to use it. UI and API: http://localhost:8025.
+  base_mail:
+    container_name: base_mail
+    hostname: base_mail
+    image: axllent/mailpit:v1.31.6@sha256:23fe39e81bde596a918000b3135c0f85dc8bb4c9ea6be274b051143f3e300387
+    restart: unless-stopped
+    ports:
+      - 127.0.0.1:8025:8025
+    environment:
+      # The backend sends authenticated plain SMTP: accept it, the sink holds nothing real.
+      MP_SMTP_AUTH_ACCEPT_ANY: 1
+      MP_SMTP_AUTH_ALLOW_INSECURE: 1
+      MP_MAX_MESSAGES: 200
+    networks:
+      - base_network
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+networks:
+  base_network:
+    name: base_network
+    driver: bridge
+
+volumes:
+  dbdata:

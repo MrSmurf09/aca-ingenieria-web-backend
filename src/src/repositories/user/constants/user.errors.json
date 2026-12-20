@@ -1,0 +1,51 @@
+{
+  "emailAlreadyExists": {
+    "code": "USER-001",
+    "messages": {
+      "en": "A user with this email already exists.",
+      "es": "Ya existe un usuario con este correo."
+    }
+  },
+  "nickNameAlreadyExists": {
+    "code": "USER-002",
+    "messages": {
+      "en": "A user with this nickname already exists.",
+      "es": "Ya existe un usuario con este apodo."
+    }
+  },
+  "lockoutUpdateFailed": {
+    "code": "USER-003",
+    "messages": {
+      "en": "The login lockout state could not be updated.",
+      "es": "No se pudo actualizar el estado de bloqueo de inicio de sesión."
+    }
+  },
+  "notFound": {
+    "code": "USER-004",
+    "messages": {
+      "en": "The user was not found.",
+      "es": "No se encontró el usuario."
+    }
+  },
+  "cannotDeleteSelf": {
+    "code": "USER-005",
+    "messages": {
+      "en": "You cannot delete your own account.",
+      "es": "No puedes eliminar tu propia cuenta."
+    }
+  },
+  "cannotDeleteLastAdmin": {
+    "code": "USER-006",
+    "messages": {
+      "en": "The last active administrator cannot be deleted.",
+      "es": "No se puede eliminar al último administrador activo."
+    }
+  },
+  "cannotAssignRole": {
+    "code": "USER-007",
+    "messages": {
+      "en": "You cannot assign a role with more permissions than your own.",
+      "es": "No puedes asignar un rol con más permisos que los tuyos."
+    }
+  }
+}

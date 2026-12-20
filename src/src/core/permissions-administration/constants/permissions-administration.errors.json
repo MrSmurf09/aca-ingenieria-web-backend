@@ -1,0 +1,16 @@
+{
+  "userNotFound": {
+    "code": "PERMISSIONS-ADMIN-001",
+    "messages": {
+      "en": "The user was not found.",
+      "es": "No se encontró el usuario."
+    }
+  },
+  "invalidRoleId": {
+    "code": "PERMISSIONS-ADMIN-002",
+    "messages": {
+      "en": "The role does not exist.",
+      "es": "El rol no existe."
+    }
+  }
+}

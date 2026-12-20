@@ -1,0 +1,6 @@
+{
+  "CONTROLLER_PATH": "permission",
+  "GET_ALL": "get-all",
+  "CREATE": "create",
+  "REMOVE": "remove/:id"
+}

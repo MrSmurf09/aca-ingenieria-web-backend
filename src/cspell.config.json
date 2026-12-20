@@ -1,0 +1,59 @@
+{
+  "version": "0.2",
+  "language": "en,es",
+  "words": [
+    "postgres",
+    "opentelemetry",
+    "otlp",
+    "kepler",
+    "Fzcz",
+    "prometheus",
+    "logform",
+    "datname",
+    "nosniff",
+    "HSTS",
+    "bullmq",
+    "GHSA",
+    "originalname",
+    "totp",
+    "otpauth",
+    "pexpire",
+    "hgetall",
+    "hset",
+    "hincrby",
+    "tonumber",
+    "perez"
+  ],
+  "ignoreRegExpList": [
+    "GHSA(-[0-9a-z]{4}){3}"
+  ],
+  "ignorePaths": [
+    "node_modules",
+    "dist",
+    "coverage",
+    ".cache",
+    "logs",
+    ".git",
+    "bun.lock",
+    "mise.lock",
+    "src/infrastructure/database/migrations/**",
+    "**/infrastructure/database/seeds/**",
+    "**/infrastructure/database/migrations/**",
+    "*.enum.ts",
+    "src/repositories/**/constants/*.constants.json",
+    "*.sql",
+    "src/base_db_develop*.sql",
+    "**/tooling/audit/fixtures/**"
+  ],
+  "dictionaries": [
+    "en-gb",
+    "en_US",
+    "typescript",
+    "node",
+    "npm",
+    "es-es"
+  ],
+  "import": [
+    "@cspell/dict-es-es/cspell-ext.json"
+  ]
+}

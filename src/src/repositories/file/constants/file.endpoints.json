@@ -1,0 +1,7 @@
+{
+  "CONTROLLER_PATH": "file",
+  "UPLOAD": "upload",
+  "GET_FILE": ":id",
+  "CONTENT": ":id/content",
+  "REMOVE": ":id"
+}

@@ -1,0 +1,23 @@
+{
+  "keyAlreadyExists": {
+    "code": "ROLE-001",
+    "messages": {
+      "en": "A role with this key already exists.",
+      "es": "Ya existe un rol con esta clave."
+    }
+  },
+  "notFound": {
+    "code": "ROLE-002",
+    "messages": {
+      "en": "The role was not found.",
+      "es": "No se encontró el rol."
+    }
+  },
+  "invalidPermissionId": {
+    "code": "ROLE-003",
+    "messages": {
+      "en": "One or more permission IDs do not exist.",
+      "es": "Uno o más IDs de permiso no existen."
+    }
+  }
+}

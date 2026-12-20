@@ -1,0 +1,8 @@
+{
+  "CONTROLLER_PATH": "user",
+  "UPDATE_USER": "update-user",
+  "LIST_USERS": "list-users",
+  "FIND_ONE": "find-one/:id",
+  "ADMIN_UPDATE": "admin-update/:id",
+  "ME": "me"
+}

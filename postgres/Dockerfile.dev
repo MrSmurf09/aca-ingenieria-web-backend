@@ -1,0 +1,10 @@
+# syntax=docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
+
+# Local development PostgreSQL. It ships no extension today; it exists so one can be added without
+# touching compose.local.yaml. To add one (example: pg_cron), install it here with the exact package
+# version and enable it in postgres/init/01-extensions.sql:
+#
+#   RUN apt-get update && \
+#       apt-get install -y --no-install-recommends postgresql-18-cron=<exact version> && \
+#       rm -rf /var/lib/apt/lists/*
+FROM postgres:18.4@sha256:a02db8cac496f15b094798a38254f14d6e00741f709360e5e00bb6668ea31636

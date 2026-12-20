@@ -1,0 +1,6 @@
+{
+  "MODULE": "user-avatar",
+  "SET_MY_AVATAR": "Set profile photo",
+  "REMOVE_MY_AVATAR": "Remove profile photo",
+  "REMOVE_USER_AVATAR": "Admin remove profile photo"
+}

@@ -1,0 +1,28 @@
+name: base-nestjs-ts
+
+services:
+  server:
+    container_name: express
+    restart: unless-stopped
+    # Above SHUTDOWN_TIMEOUT_MS (25 s by default) so a deploy drains requests before Docker sends SIGKILL.
+    stop_grace_period: 30s
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    env_file:
+      - src/.env.production
+    environment:
+      - APP_ENV=production
+    ports:
+      - 8080:8080
+    # Runtime hardening (Docker policy): the app only writes to /tmp.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    cpus: "1.0"

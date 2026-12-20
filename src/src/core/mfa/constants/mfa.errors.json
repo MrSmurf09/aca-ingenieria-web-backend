@@ -1,0 +1,30 @@
+{
+  "challengeInvalid": {
+    "code": "AUTH-005",
+    "messages": {
+      "en": "The verification request is invalid or has expired. Sign in again.",
+      "es": "La solicitud de verificación no es válida o ha expirado. Inicia sesión de nuevo."
+    }
+  },
+  "alreadyEnabled": {
+    "code": "AUTH-006",
+    "messages": {
+      "en": "Two-step verification is already enabled.",
+      "es": "La verificación en dos pasos ya está activada."
+    }
+  },
+  "noSetupInProgress": {
+    "code": "AUTH-007",
+    "messages": {
+      "en": "There is no two-step verification setup in progress.",
+      "es": "No hay una configuración de verificación en dos pasos en curso."
+    }
+  },
+  "invalidCode": {
+    "code": "AUTH-008",
+    "messages": {
+      "en": "The code or the password is not valid.",
+      "es": "El código o la contraseña no son válidos."
+    }
+  }
+}

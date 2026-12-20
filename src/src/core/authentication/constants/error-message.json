@@ -1,0 +1,16 @@
+{
+  "getRandomCode": {
+    "code": "AUTH-001",
+    "messages": {
+      "en": "Error generating authentication code. Please try again later.",
+      "es": "Error al generar el código de autenticación. Inténtalo de nuevo más tarde."
+    }
+  },
+  "recoveryRequired": {
+    "code": "AUTH-004",
+    "messages": {
+      "en": "A recent verification code is required to recover the password.",
+      "es": "Se requiere un código de verificación reciente para recuperar la contraseña."
+    }
+  }
+}

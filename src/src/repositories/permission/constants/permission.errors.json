@@ -1,0 +1,30 @@
+{
+  "combinationAlreadyExists": {
+    "code": "PERMISSION-001",
+    "messages": {
+      "en": "A permission for this workspace/action combination already exists.",
+      "es": "Ya existe un permiso para esta combinación de workspace y acción."
+    }
+  },
+  "workspaceOrActionNotFound": {
+    "code": "PERMISSION-002",
+    "messages": {
+      "en": "The workspace or the action was not found.",
+      "es": "No se encontró el workspace o la acción."
+    }
+  },
+  "notFound": {
+    "code": "PERMISSION-003",
+    "messages": {
+      "en": "The permission was not found.",
+      "es": "No se encontró el permiso."
+    }
+  },
+  "stillInUse": {
+    "code": "PERMISSION-004",
+    "messages": {
+      "en": "The permission is still assigned to a role or a user override and cannot be removed.",
+      "es": "El permiso todavía está asignado a un rol o a una excepción de usuario y no se puede eliminar."
+    }
+  }
+}

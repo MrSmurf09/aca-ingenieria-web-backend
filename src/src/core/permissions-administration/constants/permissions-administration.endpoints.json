@@ -1,0 +1,6 @@
+{
+  "CONTROLLER_PATH": "permissions-administration",
+  "WORKSPACE_TREE": "workspace-tree",
+  "GET_USER_PERMISSIONS": "users/:userId",
+  "ASSIGN_USER_PERMISSIONS": "users/:userId"
+}

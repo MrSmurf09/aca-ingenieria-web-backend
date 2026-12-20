@@ -1,0 +1,7 @@
+{
+  "CONTROLLER_PATH": "action",
+  "GET_ALL": "get-all",
+  "CREATE": "create",
+  "UPDATE": "update/:id",
+  "REMOVE": "remove/:id"
+}

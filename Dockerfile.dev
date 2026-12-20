@@ -1,0 +1,43 @@
+# syntax=docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
+
+ARG BUN_IMAGE=oven/bun:1.4.3-alpine@sha256:629e17411f1f129dbec3af78d5af9c9f2a937435c80349437206c6b0b7422373
+ARG NODE_IMAGE=node:24.22.1-alpine@sha256:06d7adf3e0ef61a13f1d28682726366f97a15aa1888c934d3ecec86c33918b53
+
+# Runs on the target arch so native modules match the runtime image.
+FROM oven/bun:1.4.4-alpine@sha256:4cf82f5686b196504fe119db3fcd9185b191f82ece82c40680e597228ec6070a AS deps
+
+WORKDIR /app
+
+ENV BUN_INSTALL_CACHE_DIR=/var/cache/bun
+
+COPY src/package.json src/bun.lock src/bunfig.toml ./
+
+RUN --mount=type=cache,id=bun-cache,target=$BUN_INSTALL_CACHE_DIR \
+  bun install --frozen-lockfile
+
+FROM node:26.13.0-alpine@sha256:8996bb5821d62a8fd9bb27c1cb07462f3fdce6e47d640c6a881ead0b064ce216 AS local
+
+WORKDIR /app
+
+ENV APP_ENV=local
+ENV TERM=xterm
+ENV PATH=/app/node_modules/.bin:$PATH
+
+# WORKDIR is created by root: hand it to the non-root user so the app can write inside it.
+RUN chown node:node /app
+
+COPY --from=deps --chown=node:node /app/node_modules ./node_modules
+COPY --chown=node:node src .
+
+COPY --chmod=755 scripts/docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+
+# Non-root, numeric uid/gid of the `node` user (same as the production image).
+USER 1000:1000
+
+# The entrypoint runs migrations and seeders before the app starts, hence the long start period.
+# PORT comes from src/.env.local, so the check reads it instead of hard-coding it.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s \
+  CMD ["sh", "-c", "wget -q --spider http://localhost:${PORT:-3002}/api/v1/health"]
+
+ENTRYPOINT ["docker-entrypoint.sh"]
+CMD ["node", "--run", "start:dev"]

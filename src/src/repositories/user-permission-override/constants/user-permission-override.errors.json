@@ -1,0 +1,9 @@
+{
+  "invalidPermissionId": {
+    "code": "USER-PERMISSION-OVERRIDE-001",
+    "messages": {
+      "en": "One or more permission IDs do not exist.",
+      "es": "Uno o más IDs de permiso no existen."
+    }
+  }
+}

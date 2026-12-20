@@ -1,0 +1,116 @@
+// libraries
+import type { CSSProperties } from 'react';
+
+// Palette of the platform (base-react-ts-vite DESIGN.md tokens). Mail clients have no CSS variables, so the values
+// are written once here and every email style below is built from them.
+export const MAIL_COLORS = {
+  primary: '#0aa8da',
+  arsenic: '#35334c',
+  dimGray: '#69686f',
+  muted: '#9c9c9c',
+  brightGray: '#eeeeee',
+  cultured: '#f5f5f5',
+  white: '#ffffff',
+} as const;
+
+const FONT_FAMILY = 'Rubik, Arial, Helvetica, sans-serif';
+const BODY_TEXT: CSSProperties = { fontFamily: FONT_FAMILY, fontSize: '14px', lineHeight: '20px', margin: 0 };
+
+// Emails are the one place inline styles are allowed (Outlook and most mobile clients drop <style> blocks); every
+// email component takes its styles from here instead of writing literals.
+export const MAIL_STYLES = {
+  wrapper: { padding: '24px 12px', backgroundColor: MAIL_COLORS.cultured, fontFamily: FONT_FAMILY },
+  card: {
+    maxWidth: '560px',
+    margin: '0 auto',
+    borderRadius: '12px',
+    backgroundColor: MAIL_COLORS.white,
+    border: `1px solid ${MAIL_COLORS.brightGray}`,
+  },
+  accent: {
+    padding: '3px 0',
+    backgroundColor: MAIL_COLORS.primary,
+    borderRadius: '12px 12px 0 0',
+    fontSize: '0',
+    lineHeight: '0',
+  },
+  header: { padding: '28px 32px 4px', textAlign: 'center' },
+  title: {
+    ...BODY_TEXT,
+    fontSize: '22px',
+    lineHeight: '28px',
+    fontWeight: 500,
+    color: MAIL_COLORS.arsenic,
+  },
+  greeting: { ...BODY_TEXT, marginTop: '8px', fontSize: '16px', color: MAIL_COLORS.primary, fontWeight: 500 },
+  content: { padding: '16px 32px 8px' },
+  paragraph: { ...BODY_TEXT, marginBottom: '16px', color: MAIL_COLORS.dimGray, textAlign: 'center' },
+  codeLabel: {
+    ...BODY_TEXT,
+    marginBottom: '8px',
+    fontSize: '12px',
+    fontWeight: 500,
+    color: MAIL_COLORS.muted,
+    textAlign: 'center',
+  },
+  codeRow: { margin: '0 auto 24px' },
+  codeDigit: {
+    width: '44px',
+    padding: '10px 0',
+    fontFamily: FONT_FAMILY,
+    fontSize: '28px',
+    fontWeight: 700,
+    lineHeight: '36px',
+    textAlign: 'center',
+    color: MAIL_COLORS.arsenic,
+    backgroundColor: MAIL_COLORS.cultured,
+    border: `1px solid ${MAIL_COLORS.brightGray}`,
+    borderBottom: `3px solid ${MAIL_COLORS.primary}`,
+    borderRadius: '8px',
+  },
+  codeGap: { width: '6px' },
+  panelWrap: { padding: '0 32px 8px' },
+  panel: {
+    padding: '20px',
+    backgroundColor: MAIL_COLORS.cultured,
+    borderRadius: '8px',
+  },
+  panelTitle: { ...BODY_TEXT, marginBottom: '12px', fontSize: '16px', fontWeight: 700, color: MAIL_COLORS.arsenic },
+  stepBullet: {
+    width: '24px',
+    fontFamily: FONT_FAMILY,
+    fontSize: '12px',
+    fontWeight: 700,
+    lineHeight: '24px',
+    textAlign: 'center',
+    color: MAIL_COLORS.white,
+    backgroundColor: MAIL_COLORS.primary,
+    borderRadius: '12px',
+  },
+  stepColumn: { width: '24px', verticalAlign: 'top', paddingBottom: '10px' },
+  panelTitleSpaced: {
+    ...BODY_TEXT,
+    margin: '8px 0 12px',
+    fontSize: '16px',
+    fontWeight: 700,
+    color: MAIL_COLORS.arsenic,
+  },
+  stepText: { ...BODY_TEXT, padding: '0 0 10px 12px', color: MAIL_COLORS.arsenic },
+  noteDot: { ...BODY_TEXT, width: '14px', verticalAlign: 'top', color: MAIL_COLORS.primary, fontWeight: 700 },
+  noteText: { ...BODY_TEXT, padding: '0 0 6px', fontSize: '13px', color: MAIL_COLORS.dimGray },
+  footer: {
+    marginTop: '16px',
+    padding: '16px 32px',
+    textAlign: 'center',
+    borderTop: `1px solid ${MAIL_COLORS.brightGray}`,
+    backgroundColor: MAIL_COLORS.cultured,
+  },
+  footerText: {
+    ...BODY_TEXT,
+    marginBottom: '4px',
+    fontSize: '12px',
+    lineHeight: '16px',
+    color: MAIL_COLORS.dimGray,
+    textAlign: 'center',
+  },
+} satisfies Record<string, CSSProperties>;

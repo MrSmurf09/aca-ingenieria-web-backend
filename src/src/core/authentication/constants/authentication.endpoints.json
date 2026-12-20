@@ -1,0 +1,12 @@
+{
+  "CONTROLLER_PATH": "authentication",
+  "VALIDATE_EMAIL": "validate-email",
+  "VERIFICATION_CODE": "verification-code",
+  "LOGIN": "login",
+  "MFA": "mfa",
+  "CHANGE_PASSWORD": "change-password",
+  "RECOVER_PASSWORD": "recover-password",
+  "REFRESH": "refresh",
+  "LOGOUT": "logout",
+  "VALIDATE_SESSION": "validate-session"
+}

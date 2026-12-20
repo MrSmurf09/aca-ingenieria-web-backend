@@ -1,0 +1,34 @@
+# Version control
+.git
+.gitignore
+.gitattributes
+
+# JS/TS
+**/node_modules
+**/.cache
+**/dist
+**/logs
+**/coverage
+
+# Project specific
+**/.env*
+!**/.env.local.example
+
+# Docs and agent files (not needed in the image)
+README*.md
+AGENTS.md
+CLAUDE.md
+.claude/
+graphify-out/
+
+# Local database data and non-build folders (never part of the image)
+dbdata
+docs
+.sdd
+.gitlab
+postgres
+.vscode
+.zed
+mise.toml
+mise.lock
+Makefile

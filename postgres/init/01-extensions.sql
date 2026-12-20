@@ -1,0 +1,4 @@
+-- Runs once, when the data directory is created empty (docker-entrypoint-initdb.d).
+-- Enable here the extensions installed in postgres/Dockerfile.dev, for example:
+--   CREATE EXTENSION IF NOT EXISTS pg_cron;
+-- To run it again on an existing database, execute it by hand or remove dbdata/postgres.

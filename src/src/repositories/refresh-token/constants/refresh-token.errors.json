@@ -1,0 +1,9 @@
+{
+  "invalidRefreshToken": {
+    "code": "AUTH-002",
+    "messages": {
+      "en": "Invalid or expired refresh token.",
+      "es": "El token de actualización es inválido o ha expirado."
+    }
+  }
+}
