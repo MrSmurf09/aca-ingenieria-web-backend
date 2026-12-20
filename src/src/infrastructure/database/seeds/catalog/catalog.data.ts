@@ -66,10 +66,10 @@ export const permissionCatalog: PermissionSeedItem[] = [
 ];
 
 export const roleCatalog: RoleSeedItem[] = [
-  { key: 'admin', label: 'Administrator', permissions: permissionCatalog },
+  { key: 'admin', label: 'Administrador', permissions: permissionCatalog },
   {
     key: 'member',
-    label: 'Member',
+    label: 'Miembro',
     permissions: [{ workspaceKey: 'HOME', actionKey: 'VIEW' }],
   },
   { key: 'porter', label: 'Portería', permissions: [{ workspaceKey: 'HOME', actionKey: 'VIEW' }] },
