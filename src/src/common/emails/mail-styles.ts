@@ -4,8 +4,8 @@ import type { CSSProperties } from 'react';
 // Palette of the platform (base-react-ts-vite DESIGN.md tokens). Mail clients have no CSS variables, so the values
 // are written once here and every email style below is built from them.
 export const MAIL_COLORS = {
-  primary: '#0aa8da',
-  arsenic: '#35334c',
+  primary: '#a8432f',
+  arsenic: '#1c2434',
   dimGray: '#69686f',
   muted: '#9c9c9c',
   brightGray: '#eeeeee',
