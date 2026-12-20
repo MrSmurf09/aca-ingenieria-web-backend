@@ -41,6 +41,27 @@ export const userLocalSeed: UserSeedItem[] = [
     password: DEFAULT_PASSWORD,
     roleKey: 'member',
   },
+  {
+    name: 'Portería Uno',
+    nickName: 'porteria',
+    email: 'porteria@example.com',
+    password: DEFAULT_PASSWORD,
+    roleKey: 'porter',
+  },
+  {
+    name: 'Residente Uno',
+    nickName: 'residente.uno',
+    email: 'residente.uno@example.com',
+    password: DEFAULT_PASSWORD,
+    roleKey: 'resident',
+  },
+  {
+    name: 'Residente Dos',
+    nickName: 'residente.dos',
+    email: 'residente.dos@example.com',
+    password: DEFAULT_PASSWORD,
+    roleKey: 'resident',
+  },
 ];
 
 // Filler accounts so the paged users list (10 per page) has several pages to check by hand: Usuario Ejemplo 1..N.

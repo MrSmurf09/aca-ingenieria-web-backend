@@ -72,4 +72,6 @@ export const roleCatalog: RoleSeedItem[] = [
     label: 'Member',
     permissions: [{ workspaceKey: 'HOME', actionKey: 'VIEW' }],
   },
+  { key: 'porter', label: 'Portería', permissions: [{ workspaceKey: 'HOME', actionKey: 'VIEW' }] },
+  { key: 'resident', label: 'Residente', permissions: [{ workspaceKey: 'HOME', actionKey: 'VIEW' }] },
 ];

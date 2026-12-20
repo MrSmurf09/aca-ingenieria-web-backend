@@ -1,9 +1,9 @@
-name: base-nestjs-ts
+name: aca-conjunto
 
 services:
   base_backend:
     platform: linux/arm64
-    container_name: base_backend
+    container_name: aca_backend
     hostname: base_backend
     restart: unless-stopped
     build:
@@ -26,7 +26,7 @@ services:
     command: node --run start:dev
 
   base_db:
-    container_name: base_db
+    container_name: aca_db
     hostname: base_db
     build:
       context: ./postgres
@@ -57,7 +57,7 @@ services:
   # In the app container use REDIS_URL=redis://base_redis:6379/0; the integration tests (on the host) use
   # redis://localhost:6317/15 by default and only ever touch database 15.
   base_redis:
-    container_name: base_redis
+    container_name: aca_redis
     hostname: base_redis
     image: redis:8.10.3-alpine@sha256:7958cfbb9d152f87dadfbc89f1b0b15938f0b81ff8982feb327476f4911935c3
     restart: unless-stopped
@@ -79,7 +79,7 @@ services:
   # Test-only mail sink: catches every email the backend sends so the E2E tests (base-react-ts-vite) can read the
   # recovery code. Point HOST_MAIL=base_mail and PORT_MAIL=1025 in src/.env.local to use it. UI and API: http://localhost:8025.
   base_mail:
-    container_name: base_mail
+    container_name: aca_mail
     hostname: base_mail
     image: axllent/mailpit:v1.31.6@sha256:23fe39e81bde596a918000b3135c0f85dc8bb4c9ea6be274b051143f3e300387
     restart: unless-stopped
@@ -104,7 +104,7 @@ services:
 
 networks:
   base_network:
-    name: base_network
+    name: aca_network
     driver: bridge
 
 volumes:
