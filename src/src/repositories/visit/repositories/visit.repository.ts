@@ -1,0 +1,46 @@
+// libraries
+import { Injectable } from '@nestjs/common';
+import { DataSource, FindOptionsWhere, ILike, QueryDeepPartialEntity } from 'typeorm';
+
+// repositories
+import { BaseRepository } from '../../../common/repositories/base.repository';
+
+// entities
+import { VisitEntity, VisitStatus } from '../entities/visit.entity';
+
+export interface VisitFilter {
+  apartmentId?: number;
+  status?: VisitStatus;
+  date?: string;
+  search?: string;
+}
+
+@Injectable()
+export class VisitRepository extends BaseRepository<VisitEntity, Partial<VisitEntity>> {
+  constructor(dataSource: DataSource) {
+    super(VisitEntity, dataSource);
+  }
+
+  findPageByFilter(page: number, limit: number, filter: VisitFilter): Promise<[VisitEntity[], number]> {
+    const base: FindOptionsWhere<VisitEntity> = {
+      ...(filter.apartmentId !== undefined && { apartmentId: filter.apartmentId }),
+      ...(filter.status && { status: filter.status }),
+      ...(filter.date && { visitDate: filter.date }),
+    };
+    // `%`, `_` and `\` are literal characters in a search box, not pattern wildcards.
+    const term = filter.search?.trim().replace(/[\\%_]/g, '\\$&');
+    const where = term
+      ? (['visitorName', 'visitorDocument', 'vehiclePlate'] as const).map((column) => ({
+          ...base,
+          [column]: ILike(`%${term}%`),
+        }))
+      : base;
+    return this.findPage({ where, order: { visitDate: 'DESC', id: 'DESC' }, page, limit });
+  }
+
+  // Changes the row only while it is still in `from`; answers whether it did.
+  async transition(id: number, from: VisitStatus, data: QueryDeepPartialEntity<VisitEntity>): Promise<boolean> {
+    const result = await this.repository.update({ id, status: from }, data);
+    return result.affected === 1;
+  }
+}

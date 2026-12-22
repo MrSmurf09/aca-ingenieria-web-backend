@@ -1,0 +1,9 @@
+{
+  "MODULE": "visit",
+  "CREATE": "Create visit",
+  "UPDATE": "Update visit",
+  "CANCEL": "Cancel visit",
+  "CHECK_IN": "Visitor check-in",
+  "CHECK_OUT": "Visitor check-out",
+  "REMOVE": "Delete visit"
+}

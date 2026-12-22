@@ -1,0 +1,44 @@
+{
+  "notFound": {
+    "code": "VISIT-001",
+    "messages": {
+      "en": "The visit was not found.",
+      "es": "No se encontró la visita."
+    }
+  },
+  "wrongStatus": {
+    "code": "VISIT-002",
+    "messages": {
+      "en": "The visit is not in a status that allows this.",
+      "es": "El estado de la visita no permite esta acción."
+    }
+  },
+  "notToday": {
+    "code": "VISIT-003",
+    "messages": {
+      "en": "Entry is only allowed on the day of the visit.",
+      "es": "El ingreso solo se permite el día de la visita."
+    }
+  },
+  "pastDate": {
+    "code": "VISIT-004",
+    "messages": {
+      "en": "The visit date cannot be in the past.",
+      "es": "La fecha de la visita no puede ser pasada."
+    }
+  },
+  "noApartment": {
+    "code": "VISIT-005",
+    "messages": {
+      "en": "Your account has no apartment yet.",
+      "es": "Tu cuenta aún no tiene apartamento."
+    }
+  },
+  "apartmentRequired": {
+    "code": "VISIT-006",
+    "messages": {
+      "en": "Choose the apartment being visited.",
+      "es": "Elige el apartamento que se visita."
+    }
+  }
+}

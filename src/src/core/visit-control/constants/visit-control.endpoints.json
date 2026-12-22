@@ -1,0 +1,10 @@
+{
+  "CONTROLLER_PATH": "visit",
+  "LIST": "list",
+  "CREATE": "create",
+  "UPDATE": "update/:id",
+  "CANCEL": ":id/cancel",
+  "CHECK_IN": ":id/check-in",
+  "CHECK_OUT": ":id/check-out",
+  "REMOVE": ":id"
+}
