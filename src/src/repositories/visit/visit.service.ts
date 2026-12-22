@@ -28,6 +28,14 @@ export class VisitService {
     return visit;
   }
 
+  countByFilter(filter: { status: VisitStatus; visitDate?: string; apartmentId?: number }): Promise<number> {
+    return this.visitRepository.countByFilter(filter);
+  }
+
+  findUpcoming(from: string, limit: number, apartmentId?: number): Promise<VisitEntity[]> {
+    return this.visitRepository.findUpcoming(from, limit, apartmentId);
+  }
+
   create(data: Partial<VisitEntity>): Promise<VisitEntity> {
     return this.visitRepository.create(data);
   }

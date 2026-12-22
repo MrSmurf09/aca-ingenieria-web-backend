@@ -30,6 +30,14 @@ export class ReservationService {
     });
   }
 
+  countByFilter(filter: { statuses: ReservationStatus[]; date?: string; apartmentId?: number }): Promise<number> {
+    return this.repository.countByFilter(filter);
+  }
+
+  findUpcoming(from: string, limit: number, apartmentId?: number): Promise<ReservationEntity[]> {
+    return this.repository.findUpcoming(from, limit, apartmentId);
+  }
+
   async findOneOrThrow(id: number, apartmentId?: number): Promise<ReservationEntity> {
     const reservation = await this.repository.findById({ id, ...(apartmentId !== undefined && { apartmentId }) });
     if (!reservation) throw new AppException(ERRORS.notFound, HttpStatus.NOT_FOUND);

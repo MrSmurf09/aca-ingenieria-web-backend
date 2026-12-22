@@ -26,6 +26,14 @@ export class ApartmentService {
     return this.apartmentRepository.findPageByTerm(page, limit, search);
   }
 
+  countAll(): Promise<number> {
+    return this.apartmentRepository.countAll();
+  }
+
+  countWithoutResidents(): Promise<number> {
+    return this.apartmentRepository.countWithoutResidents();
+  }
+
   findByIds(ids: number[]): Promise<ApartmentEntity[]> {
     if (ids.length === 0) return Promise.resolve([]);
     return this.apartmentRepository.findAll({ id: In(ids) }, undefined, { withDeleted: true });

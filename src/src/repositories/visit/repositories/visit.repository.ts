@@ -1,6 +1,6 @@
 // libraries
 import { Injectable } from '@nestjs/common';
-import { DataSource, FindOptionsWhere, ILike, In, QueryDeepPartialEntity } from 'typeorm';
+import { DataSource, FindOptionsWhere, ILike, In, MoreThanOrEqual, QueryDeepPartialEntity } from 'typeorm';
 
 // repositories
 import { BaseRepository } from '../../../common/repositories/base.repository';
@@ -36,6 +36,23 @@ export class VisitRepository extends BaseRepository<VisitEntity, Partial<VisitEn
         }))
       : base;
     return this.findPage({ where, order: { visitDate: 'DESC', id: 'DESC' }, page, limit });
+  }
+
+  countByFilter(filter: { status: VisitStatus; visitDate?: string; apartmentId?: number }): Promise<number> {
+    return this.repository.countBy(filter);
+  }
+
+  // The next announced visits, from `from` on, soonest first.
+  findUpcoming(from: string, limit: number, apartmentId?: number): Promise<VisitEntity[]> {
+    return this.repository.find({
+      where: {
+        status: 'expected',
+        visitDate: MoreThanOrEqual(from),
+        ...(apartmentId !== undefined && { apartmentId }),
+      },
+      order: { visitDate: 'ASC', id: 'ASC' },
+      take: limit,
+    });
   }
 
   // Changes the row only while it is still in `from`; answers whether it did.

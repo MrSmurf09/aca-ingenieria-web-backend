@@ -14,6 +14,22 @@ export class ApartmentRepository extends BaseRepository<ApartmentEntity, Partial
     super(ApartmentEntity, dataSource);
   }
 
+  // Apartments that nobody lives in yet.
+  async countWithoutResidents(): Promise<number> {
+    const rows = await this.dataSource.query<{ total: string }[]>(
+      `SELECT COUNT(*) AS "total" FROM "apartment" a
+       WHERE a."deletedAt" IS NULL
+         AND NOT EXISTS (
+           SELECT 1 FROM "apartment_resident" r WHERE r."apartmentId" = a."id" AND r."deletedAt" IS NULL
+         )`
+    );
+    return Number(rows[0]?.total ?? 0);
+  }
+
+  countAll(): Promise<number> {
+    return this.repository.count();
+  }
+
   findPageByTerm(page: number, limit: number, search?: string): Promise<[ApartmentEntity[], number]> {
     // `%`, `_` and `\` are literal characters in a search box, not pattern wildcards.
     const term = search?.trim().replace(/[\\%_]/g, '\\$&');

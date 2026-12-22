@@ -36,6 +36,24 @@ export class ReservationRepository extends BaseRepository<ReservationEntity, Par
     });
   }
 
+  countByFilter(filter: { statuses: ReservationStatus[]; date?: string; apartmentId?: number }): Promise<number> {
+    const { statuses, ...rest } = filter;
+    return this.repository.countBy({ ...rest, status: In(statuses) });
+  }
+
+  // The next reservations that still hold their slot, from `from` on, soonest first.
+  findUpcoming(from: string, limit: number, apartmentId?: number): Promise<ReservationEntity[]> {
+    return this.repository.find({
+      where: {
+        status: In(ACTIVE_STATUSES),
+        date: MoreThanOrEqual(from),
+        ...(apartmentId !== undefined && { apartmentId }),
+      },
+      order: { date: 'ASC', startTime: 'ASC', id: 'ASC' },
+      take: limit,
+    });
+  }
+
   countUpcoming(commonAreaId: number, fromDate: string): Promise<number> {
     return this.repository.countBy({ commonAreaId, status: In(ACTIVE_STATUSES), date: MoreThanOrEqual(fromDate) });
   }
