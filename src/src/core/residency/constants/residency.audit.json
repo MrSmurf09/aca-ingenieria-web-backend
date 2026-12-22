@@ -1,0 +1,8 @@
+{
+  "MODULE": "apartment",
+  "CREATE": "Create apartment",
+  "UPDATE": "Update apartment",
+  "REMOVE": "Delete apartment",
+  "ASSIGN": "Assign resident",
+  "UNASSIGN": "Remove resident"
+}

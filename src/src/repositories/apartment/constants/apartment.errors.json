@@ -1,0 +1,44 @@
+{
+  "alreadyExists": {
+    "code": "APARTMENT-001",
+    "messages": {
+      "en": "That apartment already exists in the tower.",
+      "es": "Ese apartamento ya existe en la torre."
+    }
+  },
+  "notFound": {
+    "code": "APARTMENT-002",
+    "messages": {
+      "en": "The apartment was not found.",
+      "es": "No se encontró el apartamento."
+    }
+  },
+  "hasResidents": {
+    "code": "APARTMENT-003",
+    "messages": {
+      "en": "Remove its residents before deleting the apartment.",
+      "es": "Quita sus residentes antes de eliminar el apartamento."
+    }
+  },
+  "userIsNotResident": {
+    "code": "APARTMENT-004",
+    "messages": {
+      "en": "The user does not have the resident role.",
+      "es": "El usuario no tiene el rol de residente."
+    }
+  },
+  "alreadyAssigned": {
+    "code": "APARTMENT-005",
+    "messages": {
+      "en": "The user already lives in an apartment.",
+      "es": "El usuario ya vive en un apartamento."
+    }
+  },
+  "notAssigned": {
+    "code": "APARTMENT-006",
+    "messages": {
+      "en": "The user does not live in that apartment.",
+      "es": "El usuario no vive en ese apartamento."
+    }
+  }
+}

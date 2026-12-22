@@ -1,0 +1,10 @@
+{
+  "CONTROLLER_PATH": "apartment",
+  "LIST": "list",
+  "AVAILABLE_RESIDENTS": "available-residents",
+  "CREATE": "create",
+  "UPDATE": "update/:id",
+  "REMOVE": ":id",
+  "ASSIGN": ":id/residents",
+  "UNASSIGN": ":id/residents/:userId"
+}
