@@ -1,0 +1,9 @@
+{
+  "CONTROLLER_PATH": "reservation",
+  "LIST": "list",
+  "CREATE": "create",
+  "CANCEL": ":id/cancel",
+  "APPROVE": ":id/approve",
+  "REJECT": ":id/reject",
+  "REMOVE": ":id"
+}

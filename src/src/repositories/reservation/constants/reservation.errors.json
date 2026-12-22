@@ -1,0 +1,58 @@
+{
+  "notFound": {
+    "code": "RESERVATION-001",
+    "messages": {
+      "en": "The reservation was not found.",
+      "es": "No se encontró la reserva."
+    }
+  },
+  "overlap": {
+    "code": "RESERVATION-002",
+    "messages": {
+      "en": "That time is already taken.",
+      "es": "Ese horario ya está ocupado."
+    }
+  },
+  "outOfHours": {
+    "code": "RESERVATION-003",
+    "messages": {
+      "en": "The time is outside the opening hours of the area.",
+      "es": "El horario está fuera de la atención de la zona."
+    }
+  },
+  "past": {
+    "code": "RESERVATION-004",
+    "messages": {
+      "en": "The time has already passed.",
+      "es": "Ese horario ya pasó."
+    }
+  },
+  "inactiveArea": {
+    "code": "RESERVATION-005",
+    "messages": {
+      "en": "The area is not available.",
+      "es": "La zona no está disponible."
+    }
+  },
+  "wrongStatus": {
+    "code": "RESERVATION-006",
+    "messages": {
+      "en": "The reservation status does not allow this.",
+      "es": "El estado de la reserva no permite esta acción."
+    }
+  },
+  "noApartment": {
+    "code": "RESERVATION-007",
+    "messages": {
+      "en": "Your account has no apartment yet.",
+      "es": "Tu cuenta aún no tiene apartamento."
+    }
+  },
+  "apartmentRequired": {
+    "code": "RESERVATION-008",
+    "messages": {
+      "en": "Choose the apartment.",
+      "es": "Elige el apartamento."
+    }
+  }
+}

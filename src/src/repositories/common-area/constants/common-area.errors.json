@@ -1,0 +1,30 @@
+{
+  "alreadyExists": {
+    "code": "AREA-001",
+    "messages": {
+      "en": "A common area with that name already exists.",
+      "es": "Ya existe una zona con ese nombre."
+    }
+  },
+  "notFound": {
+    "code": "AREA-002",
+    "messages": {
+      "en": "The common area was not found.",
+      "es": "No se encontró la zona."
+    }
+  },
+  "badHours": {
+    "code": "AREA-003",
+    "messages": {
+      "en": "The closing time must be after the opening time.",
+      "es": "La hora de cierre debe ser posterior a la de apertura."
+    }
+  },
+  "hasReservations": {
+    "code": "AREA-004",
+    "messages": {
+      "en": "It has upcoming reservations.",
+      "es": "Tiene reservas pendientes por usar."
+    }
+  }
+}

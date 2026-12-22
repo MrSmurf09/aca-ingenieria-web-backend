@@ -1,0 +1,8 @@
+{
+  "MODULE": "reservation",
+  "CREATE": "Create reservation",
+  "CANCEL": "Cancel reservation",
+  "APPROVE": "Approve reservation",
+  "REJECT": "Reject reservation",
+  "REMOVE": "Delete reservation"
+}

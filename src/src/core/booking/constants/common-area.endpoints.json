@@ -1,0 +1,7 @@
+{
+  "CONTROLLER_PATH": "common-area",
+  "LIST": "list",
+  "CREATE": "create",
+  "UPDATE": "update/:id",
+  "REMOVE": ":id"
+}
