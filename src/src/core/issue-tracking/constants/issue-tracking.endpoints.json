@@ -1,0 +1,10 @@
+{
+  "CONTROLLER_PATH": "incident",
+  "LIST": "list",
+  "FIND_ONE": ":id",
+  "CREATE": "create",
+  "UPDATE": "update/:id",
+  "CHANGE_STATUS": ":id/status",
+  "COMMENT": ":id/comment",
+  "REMOVE": ":id"
+}

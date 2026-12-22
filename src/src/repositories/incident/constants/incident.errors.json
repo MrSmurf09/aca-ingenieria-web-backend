@@ -1,0 +1,23 @@
+{
+  "notFound": {
+    "code": "INCIDENT-001",
+    "messages": {
+      "en": "The incident was not found.",
+      "es": "No se encontró la incidencia."
+    }
+  },
+  "wrongStatus": {
+    "code": "INCIDENT-002",
+    "messages": {
+      "en": "The status of the incident does not allow this.",
+      "es": "El estado de la incidencia no permite esta acción."
+    }
+  },
+  "badTransition": {
+    "code": "INCIDENT-003",
+    "messages": {
+      "en": "The incident cannot go from its status to the requested one.",
+      "es": "La incidencia no puede pasar de su estado al solicitado."
+    }
+  }
+}

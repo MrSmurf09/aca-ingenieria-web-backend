@@ -124,6 +124,11 @@ export class UserService {
     return this.userRepository.find().where({ email }).getOne();
   }
 
+  async findNamesByIds(ids: number[]): Promise<Map<number, string>> {
+    const users = await this.userRepository.findNamesByIds([...new Set(ids)]);
+    return new Map(users.map(({ id, name }) => [id, name]));
+  }
+
   findById(id: number) {
     return this.userRepository.findById({ id });
   }

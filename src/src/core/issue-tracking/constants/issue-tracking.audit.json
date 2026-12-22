@@ -1,0 +1,8 @@
+{
+  "MODULE": "incident",
+  "CREATE": "Create incident",
+  "UPDATE": "Update incident",
+  "CHANGE_STATUS": "Change incident status",
+  "COMMENT": "Comment on incident",
+  "REMOVE": "Delete incident"
+}

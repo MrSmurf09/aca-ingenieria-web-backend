@@ -19,6 +19,12 @@ export class UserRepository extends BaseRepository<UserEntity, UserEntityDto> {
     super(UserEntity, dataSource);
   }
 
+  // Only id and name (never the password), also for deleted users: an old record still shows who wrote it.
+  async findNamesByIds(ids: number[]): Promise<{ id: number; name: string }[]> {
+    if (ids.length === 0) return [];
+    return await this.repository.find({ where: { id: In(ids) }, select: { id: true, name: true }, withDeleted: true });
+  }
+
   async findByIdWithRole(id: number): Promise<UserEntity | null> {
     return await this.repository.findOne({ where: { id }, relations: { role: true } });
   }
