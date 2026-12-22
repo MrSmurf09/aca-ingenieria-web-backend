@@ -111,6 +111,7 @@ describe('Permissions administration (integration)', () => {
         'FILES_ADMINISTRATION',
         'RESERVATIONS',
         'COMMON_AREAS',
+        'INCIDENTS',
       ]);
       const users = tree.find((node) => node.key === 'USERS_ADMINISTRATION')!;
       expect(users.permissions.map((permission) => permission.actionKey).sort()).toEqual([
@@ -197,7 +198,7 @@ describe('Permissions administration (integration)', () => {
       const permissions = await getPermissions(targetId);
       expect(permissions.roleKey).toBe('admin');
       expect(permissions.overrides).toEqual([{ permissionId: manage, effect: 'revoke' }]);
-      expect(permissions.effectivePermissionIds).toHaveLength(25);
+      expect(permissions.effectivePermissionIds).toHaveLength(30);
       expect(permissions.effectivePermissionIds).not.toContain(manage);
     });
 

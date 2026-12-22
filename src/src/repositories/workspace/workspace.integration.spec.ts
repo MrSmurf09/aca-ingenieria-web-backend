@@ -90,6 +90,7 @@ describe('Workspace catalog (integration)', () => {
         'FILES_ADMINISTRATION',
         'RESERVATIONS',
         'COMMON_AREAS',
+        'INCIDENTS',
       ]);
     });
 
@@ -246,7 +247,7 @@ describe('Workspace catalog (integration)', () => {
         .set('Authorization', `Bearer ${adminToken}`)
         .expect(200);
       const all = response.body as { key: string; isActive: boolean }[];
-      expect(all).toHaveLength(8);
+      expect(all).toHaveLength(9);
       expect(all.find((workspace) => workspace.key === 'HOME')).toMatchObject({ isActive: false });
 
       await request(server())

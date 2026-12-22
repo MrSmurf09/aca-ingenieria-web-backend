@@ -41,6 +41,15 @@ export const workspaceCatalog: WorkspaceSeedItem[] = [
   // No route: it only grants permissions; the screen is a tab of Reservas.
   { key: 'COMMON_AREAS', label: 'Zonas comunes', route: '', icon: 'FiGrid', group: 0, sortOrder: 4, parentKey: null },
   {
+    key: 'INCIDENTS',
+    label: 'Incidencias',
+    route: '/incidents',
+    icon: 'FiAlertTriangle',
+    group: 0,
+    sortOrder: 5,
+    parentKey: null,
+  },
+  {
     key: 'USERS_ADMINISTRATION',
     label: 'Usuarios',
     route: '/admin/users',
@@ -102,6 +111,11 @@ export const permissionCatalog: PermissionSeedItem[] = [
   { workspaceKey: 'RESERVATIONS', actionKey: 'EDIT' },
   { workspaceKey: 'RESERVATIONS', actionKey: 'DELETE' },
   { workspaceKey: 'RESERVATIONS', actionKey: 'MANAGE' },
+  { workspaceKey: 'INCIDENTS', actionKey: 'VIEW' },
+  { workspaceKey: 'INCIDENTS', actionKey: 'CREATE' },
+  { workspaceKey: 'INCIDENTS', actionKey: 'EDIT' },
+  { workspaceKey: 'INCIDENTS', actionKey: 'DELETE' },
+  { workspaceKey: 'INCIDENTS', actionKey: 'MANAGE' },
 ];
 
 export const roleCatalog: RoleSeedItem[] = [
@@ -123,6 +137,8 @@ export const roleCatalog: RoleSeedItem[] = [
       { workspaceKey: 'VISITS', actionKey: 'MANAGE' },
       { workspaceKey: 'RESERVATIONS', actionKey: 'VIEW' },
       { workspaceKey: 'RESERVATIONS', actionKey: 'MANAGE' },
+      { workspaceKey: 'INCIDENTS', actionKey: 'VIEW' },
+      { workspaceKey: 'INCIDENTS', actionKey: 'CREATE' },
     ],
   },
   {
@@ -138,6 +154,9 @@ export const roleCatalog: RoleSeedItem[] = [
       { workspaceKey: 'RESERVATIONS', actionKey: 'VIEW' },
       { workspaceKey: 'RESERVATIONS', actionKey: 'CREATE' },
       { workspaceKey: 'RESERVATIONS', actionKey: 'EDIT' },
+      { workspaceKey: 'INCIDENTS', actionKey: 'VIEW' },
+      { workspaceKey: 'INCIDENTS', actionKey: 'CREATE' },
+      { workspaceKey: 'INCIDENTS', actionKey: 'EDIT' },
     ],
   },
 ];

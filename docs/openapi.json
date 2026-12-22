@@ -38,7 +38,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -152,7 +154,9 @@
           }
         ],
         "summary": "Update a user",
-        "tags": ["user"]
+        "tags": [
+          "user"
+        ]
       }
     },
     "/api/v1/user/me": {
@@ -182,7 +186,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -278,7 +284,9 @@
           }
         ],
         "summary": "Get my profile",
-        "tags": ["user"]
+        "tags": [
+          "user"
+        ]
       }
     },
     "/api/v1/user/list-users": {
@@ -316,7 +324,10 @@
             "schema": {
               "default": "ASC",
               "type": "string",
-              "enum": ["ASC", "DESC"]
+              "enum": [
+                "ASC",
+                "DESC"
+              ]
             }
           },
           {
@@ -335,7 +346,9 @@
             "in": "query",
             "description": "Role keys to keep (repeat the parameter for several: ?roleKeys=admin&roleKeys=member).",
             "schema": {
-              "example": ["admin"],
+              "example": [
+                "admin"
+              ],
               "type": "array",
               "items": {
                 "type": "string"
@@ -350,7 +363,11 @@
             "schema": {
               "default": "name",
               "type": "string",
-              "enum": ["name", "email", "createdAt"]
+              "enum": [
+                "name",
+                "email",
+                "createdAt"
+              ]
             }
           }
         ],
@@ -373,7 +390,9 @@
                           }
                         }
                       },
-                      "required": ["items"]
+                      "required": [
+                        "items"
+                      ]
                     }
                   ]
                 }
@@ -391,7 +410,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -457,7 +478,9 @@
           }
         ],
         "summary": "List every user",
-        "tags": ["user"]
+        "tags": [
+          "user"
+        ]
       }
     },
     "/api/v1/user/find-one/{id}": {
@@ -496,7 +519,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -592,7 +617,9 @@
           }
         ],
         "summary": "Find one user",
-        "tags": ["user"]
+        "tags": [
+          "user"
+        ]
       }
     },
     "/api/v1/user/admin-update/{id}": {
@@ -641,7 +668,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -785,7 +814,9 @@
           }
         ],
         "summary": "Admin-update another user's basic info",
-        "tags": ["user"]
+        "tags": [
+          "user"
+        ]
       }
     },
     "/api/v1/apartment/list": {
@@ -823,7 +854,10 @@
             "schema": {
               "default": "ASC",
               "type": "string",
-              "enum": ["ASC", "DESC"]
+              "enum": [
+                "ASC",
+                "DESC"
+              ]
             }
           },
           {
@@ -855,7 +889,9 @@
                           }
                         }
                       },
-                      "required": ["items"]
+                      "required": [
+                        "items"
+                      ]
                     }
                   ]
                 }
@@ -873,7 +909,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -939,7 +977,9 @@
           }
         ],
         "summary": "List apartments",
-        "tags": ["apartment"]
+        "tags": [
+          "apartment"
+        ]
       }
     },
     "/api/v1/apartment/available-residents": {
@@ -972,7 +1012,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -1038,7 +1080,9 @@
           }
         ],
         "summary": "List free residents",
-        "tags": ["apartment"]
+        "tags": [
+          "apartment"
+        ]
       }
     },
     "/api/v1/apartment/create": {
@@ -1071,7 +1115,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -1167,7 +1213,9 @@
           }
         ],
         "summary": "Create an apartment",
-        "tags": ["apartment"]
+        "tags": [
+          "apartment"
+        ]
       }
     },
     "/api/v1/apartment/update/{id}": {
@@ -1216,7 +1264,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -1342,7 +1392,9 @@
           }
         ],
         "summary": "Update an apartment",
-        "tags": ["apartment"]
+        "tags": [
+          "apartment"
+        ]
       }
     },
     "/api/v1/apartment/{id}": {
@@ -1381,7 +1433,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -1507,7 +1561,9 @@
           }
         ],
         "summary": "Delete an apartment",
-        "tags": ["apartment"]
+        "tags": [
+          "apartment"
+        ]
       }
     },
     "/api/v1/apartment/{id}/residents": {
@@ -1556,7 +1612,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -1700,7 +1758,9 @@
           }
         ],
         "summary": "Assign a resident",
-        "tags": ["apartment"]
+        "tags": [
+          "apartment"
+        ]
       }
     },
     "/api/v1/apartment/{id}/residents/{userId}": {
@@ -1747,7 +1807,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -1843,7 +1905,9 @@
           }
         ],
         "summary": "Remove a resident",
-        "tags": ["apartment"]
+        "tags": [
+          "apartment"
+        ]
       }
     },
     "/api/v1/visit/list": {
@@ -1881,7 +1945,10 @@
             "schema": {
               "default": "ASC",
               "type": "string",
-              "enum": ["ASC", "DESC"]
+              "enum": [
+                "ASC",
+                "DESC"
+              ]
             }
           },
           {
@@ -1898,7 +1965,12 @@
             "in": "query",
             "schema": {
               "type": "string",
-              "enum": ["expected", "inside", "left", "cancelled"]
+              "enum": [
+                "expected",
+                "inside",
+                "left",
+                "cancelled"
+              ]
             }
           },
           {
@@ -1930,7 +2002,9 @@
                           }
                         }
                       },
-                      "required": ["items"]
+                      "required": [
+                        "items"
+                      ]
                     }
                   ]
                 }
@@ -1948,7 +2022,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -2014,7 +2090,9 @@
           }
         ],
         "summary": "List visits",
-        "tags": ["visit"]
+        "tags": [
+          "visit"
+        ]
       }
     },
     "/api/v1/visit/create": {
@@ -2047,7 +2125,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -2179,7 +2259,9 @@
           }
         ],
         "summary": "Announce a visit",
-        "tags": ["visit"]
+        "tags": [
+          "visit"
+        ]
       }
     },
     "/api/v1/visit/update/{id}": {
@@ -2228,7 +2310,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -2372,7 +2456,9 @@
           }
         ],
         "summary": "Update a visit",
-        "tags": ["visit"]
+        "tags": [
+          "visit"
+        ]
       }
     },
     "/api/v1/visit/{id}/cancel": {
@@ -2411,7 +2497,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -2537,7 +2625,9 @@
           }
         ],
         "summary": "Cancel a visit",
-        "tags": ["visit"]
+        "tags": [
+          "visit"
+        ]
       }
     },
     "/api/v1/visit/{id}/check-in": {
@@ -2576,7 +2666,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -2720,7 +2812,9 @@
           }
         ],
         "summary": "Register the entry",
-        "tags": ["visit"]
+        "tags": [
+          "visit"
+        ]
       }
     },
     "/api/v1/visit/{id}/check-out": {
@@ -2759,7 +2853,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -2885,7 +2981,9 @@
           }
         ],
         "summary": "Register the exit",
-        "tags": ["visit"]
+        "tags": [
+          "visit"
+        ]
       }
     },
     "/api/v1/visit/{id}": {
@@ -2924,7 +3022,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -3050,7 +3150,9 @@
           }
         ],
         "summary": "Delete a visit",
-        "tags": ["visit"]
+        "tags": [
+          "visit"
+        ]
       }
     },
     "/api/v1/common-area/list": {
@@ -3083,7 +3185,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -3149,7 +3253,9 @@
           }
         ],
         "summary": "List",
-        "tags": ["common-area"]
+        "tags": [
+          "common-area"
+        ]
       }
     },
     "/api/v1/common-area/create": {
@@ -3182,7 +3288,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -3296,7 +3404,9 @@
           }
         ],
         "summary": "Create",
-        "tags": ["common-area"]
+        "tags": [
+          "common-area"
+        ]
       }
     },
     "/api/v1/common-area/update/{id}": {
@@ -3345,7 +3455,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -3489,7 +3601,9 @@
           }
         ],
         "summary": "Update",
-        "tags": ["common-area"]
+        "tags": [
+          "common-area"
+        ]
       }
     },
     "/api/v1/common-area/{id}": {
@@ -3528,7 +3642,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -3654,7 +3770,9 @@
           }
         ],
         "summary": "Delete",
-        "tags": ["common-area"]
+        "tags": [
+          "common-area"
+        ]
       }
     },
     "/api/v1/reservation/list": {
@@ -3692,7 +3810,10 @@
             "schema": {
               "default": "ASC",
               "type": "string",
-              "enum": ["ASC", "DESC"]
+              "enum": [
+                "ASC",
+                "DESC"
+              ]
             }
           },
           {
@@ -3701,7 +3822,12 @@
             "in": "query",
             "schema": {
               "type": "string",
-              "enum": ["pending", "approved", "rejected", "cancelled"]
+              "enum": [
+                "pending",
+                "approved",
+                "rejected",
+                "cancelled"
+              ]
             }
           }
         ],
@@ -3724,7 +3850,9 @@
                           }
                         }
                       },
-                      "required": ["items"]
+                      "required": [
+                        "items"
+                      ]
                     }
                   ]
                 }
@@ -3742,7 +3870,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -3808,7 +3938,9 @@
           }
         ],
         "summary": "List",
-        "tags": ["reservation"]
+        "tags": [
+          "reservation"
+        ]
       }
     },
     "/api/v1/reservation/create": {
@@ -3841,7 +3973,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -4027,7 +4161,9 @@
           }
         ],
         "summary": "Create",
-        "tags": ["reservation"]
+        "tags": [
+          "reservation"
+        ]
       }
     },
     "/api/v1/reservation/{id}/cancel": {
@@ -4066,7 +4202,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -4192,7 +4330,9 @@
           }
         ],
         "summary": "Cancel",
-        "tags": ["reservation"]
+        "tags": [
+          "reservation"
+        ]
       }
     },
     "/api/v1/reservation/{id}/approve": {
@@ -4231,7 +4371,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -4357,7 +4499,9 @@
           }
         ],
         "summary": "Approve",
-        "tags": ["reservation"]
+        "tags": [
+          "reservation"
+        ]
       }
     },
     "/api/v1/reservation/{id}/reject": {
@@ -4396,7 +4540,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -4522,7 +4668,9 @@
           }
         ],
         "summary": "Reject",
-        "tags": ["reservation"]
+        "tags": [
+          "reservation"
+        ]
       }
     },
     "/api/v1/reservation/{id}": {
@@ -4561,7 +4709,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -4657,7 +4807,1285 @@
           }
         ],
         "summary": "Delete",
-        "tags": ["reservation"]
+        "tags": [
+          "reservation"
+        ]
+      }
+    },
+    "/api/v1/incident/list": {
+      "get": {
+        "description": "Every incident with INCIDENTS.MANAGE, otherwise only those the caller reported.",
+        "operationId": "IssueTrackingController_list_v1",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number, from 1.",
+            "schema": {
+              "default": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Items per page, from 1 to 100.",
+            "schema": {
+              "default": 20,
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction.",
+            "schema": {
+              "default": "ASC",
+              "type": "string",
+              "enum": [
+                "ASC",
+                "DESC"
+              ]
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "open",
+                "in_progress",
+                "resolved",
+                "closed"
+              ]
+            }
+          },
+          {
+            "name": "priority",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/PaginatedResponseDto"
+                    },
+                    {
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/IncidentResponseDto"
+                          }
+                        }
+                      },
+                      "required": [
+                        "items"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": [
+                        "email must be an email"
+                      ],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "List incidents",
+        "tags": [
+          "incident"
+        ]
+      }
+    },
+    "/api/v1/incident/{id}": {
+      "get": {
+        "description": "With its comments, oldest first.",
+        "operationId": "IssueTrackingController_findOne_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IncidentDetailDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": [
+                        "email must be an email"
+                      ],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found\n\nCodes:\n- `INCIDENT-001`: The incident was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "INCIDENT-001 (en)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "INCIDENT-001",
+                      "message": "The incident was not found.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "INCIDENT-001 (es)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "INCIDENT-001",
+                      "message": "No se encontró la incidencia.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Get an incident",
+        "tags": [
+          "incident"
+        ]
+      },
+      "delete": {
+        "description": "Not while it is in progress.",
+        "operationId": "IssueTrackingController_remove_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": [
+                        "email must be an email"
+                      ],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found\n\nCodes:\n- `INCIDENT-001`: The incident was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "INCIDENT-001 (en)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "INCIDENT-001",
+                      "message": "The incident was not found.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "INCIDENT-001 (es)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "INCIDENT-001",
+                      "message": "No se encontró la incidencia.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict\n\nCodes:\n- `INCIDENT-002`: The status of the incident does not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "INCIDENT-002 (en)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "INCIDENT-002",
+                      "message": "The status of the incident does not allow this.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "INCIDENT-002 (es)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "INCIDENT-002",
+                      "message": "El estado de la incidencia no permite esta acción.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Delete an incident",
+        "tags": [
+          "incident"
+        ]
+      }
+    },
+    "/api/v1/incident/create": {
+      "post": {
+        "description": "Creates an open incident.",
+        "operationId": "IssueTrackingController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IncidentBodyDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": [
+                        "email must be an email"
+                      ],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found\n\nCodes:\n- `APARTMENT-002`: The apartment was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "APARTMENT-002 (en)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "APARTMENT-002",
+                      "message": "The apartment was not found.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "APARTMENT-002 (es)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "APARTMENT-002",
+                      "message": "No se encontró el apartamento.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Report an incident",
+        "tags": [
+          "incident"
+        ]
+      }
+    },
+    "/api/v1/incident/update/{id}": {
+      "put": {
+        "description": "Only while open.",
+        "operationId": "IssueTrackingController_update_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IncidentBodyDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": [
+                        "email must be an email"
+                      ],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found\n\nCodes:\n- `INCIDENT-001`: The incident was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "INCIDENT-001 (en)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "INCIDENT-001",
+                      "message": "The incident was not found.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "INCIDENT-001 (es)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "INCIDENT-001",
+                      "message": "No se encontró la incidencia.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict\n\nCodes:\n- `INCIDENT-002`: The status of the incident does not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "INCIDENT-002 (en)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "INCIDENT-002",
+                      "message": "The status of the incident does not allow this.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "INCIDENT-002 (es)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "INCIDENT-002",
+                      "message": "El estado de la incidencia no permite esta acción.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Update an incident",
+        "tags": [
+          "incident"
+        ]
+      }
+    },
+    "/api/v1/incident/{id}/status": {
+      "post": {
+        "description": "Only with INCIDENTS.MANAGE, by the allowed transitions.",
+        "operationId": "IssueTrackingController_changeStatus_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangeStatusDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": [
+                        "email must be an email"
+                      ],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found\n\nCodes:\n- `INCIDENT-001`: The incident was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "INCIDENT-001 (en)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "INCIDENT-001",
+                      "message": "The incident was not found.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "INCIDENT-001 (es)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "INCIDENT-001",
+                      "message": "No se encontró la incidencia.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict\n\nCodes:\n- `INCIDENT-003`: The incident cannot go from its status to the requested one.\n- `INCIDENT-002`: The status of the incident does not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "INCIDENT-003 (en)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "INCIDENT-003",
+                      "message": "The incident cannot go from its status to the requested one.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "INCIDENT-003 (es)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "INCIDENT-003",
+                      "message": "La incidencia no puede pasar de su estado al solicitado.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "INCIDENT-002 (en)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "INCIDENT-002",
+                      "message": "The status of the incident does not allow this.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "INCIDENT-002 (es)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "INCIDENT-002",
+                      "message": "El estado de la incidencia no permite esta acción.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Change the status",
+        "tags": [
+          "incident"
+        ]
+      }
+    },
+    "/api/v1/incident/{id}/comment": {
+      "post": {
+        "description": "Not on a closed incident.",
+        "operationId": "IssueTrackingController_comment_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommentBodyDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": [
+                        "email must be an email"
+                      ],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found\n\nCodes:\n- `INCIDENT-001`: The incident was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "INCIDENT-001 (en)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "INCIDENT-001",
+                      "message": "The incident was not found.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "INCIDENT-001 (es)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "INCIDENT-001",
+                      "message": "No se encontró la incidencia.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict\n\nCodes:\n- `INCIDENT-002`: The status of the incident does not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "INCIDENT-002 (en)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "INCIDENT-002",
+                      "message": "The status of the incident does not allow this.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "INCIDENT-002 (es)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "INCIDENT-002",
+                      "message": "El estado de la incidencia no permite esta acción.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Comment on an incident",
+        "tags": [
+          "incident"
+        ]
+      }
+    },
+    "/api/v1/dashboard/summary": {
+      "get": {
+        "description": "What needs attention, by section. A section is present only if the caller has VIEW on its module; with MANAGE it counts everything, otherwise only the caller’s own apartment or reports.",
+        "operationId": "DashboardController_summary_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashboardSummaryDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": [
+                        "email must be an email"
+                      ],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Home summary",
+        "tags": [
+          "dashboard"
+        ]
       }
     },
     "/api/v1/authentication/validate-email": {
@@ -4697,7 +6125,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -4776,7 +6206,9 @@
           }
         },
         "summary": "Validate email address",
-        "tags": ["authentication"],
+        "tags": [
+          "authentication"
+        ],
         "security": []
       }
     },
@@ -4821,7 +6253,9 @@
                     },
                     {
                       "type": "boolean",
-                      "enum": [false],
+                      "enum": [
+                        false
+                      ],
                       "description": "Wrong credentials."
                     }
                   ]
@@ -4840,7 +6274,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -4919,7 +6355,9 @@
           }
         },
         "summary": "Send verification code",
-        "tags": ["authentication"],
+        "tags": [
+          "authentication"
+        ],
         "security": []
       }
     },
@@ -4974,7 +6412,9 @@
                     },
                     {
                       "type": "boolean",
-                      "enum": [false],
+                      "enum": [
+                        false
+                      ],
                       "description": "Wrong credentials."
                     }
                   ]
@@ -4993,7 +6433,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -5090,7 +6532,9 @@
           }
         },
         "summary": "User login",
-        "tags": ["authentication"],
+        "tags": [
+          "authentication"
+        ],
         "security": []
       }
     },
@@ -5121,7 +6565,9 @@
                     },
                     {
                       "type": "boolean",
-                      "enum": [false],
+                      "enum": [
+                        false
+                      ],
                       "description": "Wrong code."
                     }
                   ]
@@ -5140,7 +6586,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -5249,7 +6697,9 @@
           }
         },
         "summary": "Complete a login with two-step verification",
-        "tags": ["authentication"],
+        "tags": [
+          "authentication"
+        ],
         "security": []
       }
     },
@@ -5290,7 +6740,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -5381,7 +6833,9 @@
           }
         },
         "summary": "Refresh the session",
-        "tags": ["authentication"],
+        "tags": [
+          "authentication"
+        ],
         "security": []
       }
     },
@@ -5422,7 +6876,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -5488,7 +6944,9 @@
           }
         ],
         "summary": "Log out",
-        "tags": ["authentication"]
+        "tags": [
+          "authentication"
+        ]
       }
     },
     "/api/v1/authentication/change-password": {
@@ -5549,7 +7007,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -5651,7 +7111,9 @@
           }
         ],
         "summary": "Change user password",
-        "tags": ["authentication"]
+        "tags": [
+          "authentication"
+        ]
       }
     },
     "/api/v1/authentication/recover-password": {
@@ -5702,7 +7164,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -5816,7 +7280,9 @@
           }
         ],
         "summary": "Recover password",
-        "tags": ["authentication"]
+        "tags": [
+          "authentication"
+        ]
       }
     },
     "/api/v1/authentication/validate-session": {
@@ -5846,7 +7312,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -5912,7 +7380,9 @@
           }
         ],
         "summary": "Validate the current access token",
-        "tags": ["authentication"]
+        "tags": [
+          "authentication"
+        ]
       }
     },
     "/api/v1/mfa/status": {
@@ -5942,7 +7412,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -6008,7 +7480,9 @@
           }
         ],
         "summary": "Two-step verification status",
-        "tags": ["mfa"]
+        "tags": [
+          "mfa"
+        ]
       }
     },
     "/api/v1/mfa/setup": {
@@ -6059,7 +7533,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -6209,7 +7685,9 @@
           }
         ],
         "summary": "Start the two-step verification setup",
-        "tags": ["mfa"]
+        "tags": [
+          "mfa"
+        ]
       }
     },
     "/api/v1/mfa/confirm": {
@@ -6249,7 +7727,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -6381,7 +7861,9 @@
           }
         ],
         "summary": "Confirm the two-step verification setup",
-        "tags": ["mfa"]
+        "tags": [
+          "mfa"
+        ]
       }
     },
     "/api/v1/mfa/disable": {
@@ -6442,7 +7924,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -6562,7 +8046,9 @@
           }
         ],
         "summary": "Disable two-step verification",
-        "tags": ["mfa"]
+        "tags": [
+          "mfa"
+        ]
       }
     },
     "/api/v1/mfa/recovery-codes": {
@@ -6623,7 +8109,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -6743,7 +8231,9 @@
           }
         ],
         "summary": "Regenerate the recovery codes",
-        "tags": ["mfa"]
+        "tags": [
+          "mfa"
+        ]
       }
     },
     "/api/v1/health": {
@@ -6773,7 +8263,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -6834,7 +8326,9 @@
           }
         },
         "summary": "Liveness check",
-        "tags": ["health"],
+        "tags": [
+          "health"
+        ],
         "security": []
       }
     },
@@ -6865,7 +8359,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -6936,7 +8432,9 @@
           }
         },
         "summary": "Readiness check",
-        "tags": ["health"],
+        "tags": [
+          "health"
+        ],
         "security": []
       }
     },
@@ -7005,7 +8503,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -7071,7 +8571,9 @@
           }
         ],
         "summary": "List every action",
-        "tags": ["action"]
+        "tags": [
+          "action"
+        ]
       }
     },
     "/api/v1/action/create": {
@@ -7111,7 +8613,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -7207,7 +8711,9 @@
           }
         ],
         "summary": "Create an action",
-        "tags": ["action"]
+        "tags": [
+          "action"
+        ]
       }
     },
     "/api/v1/action/update/{id}": {
@@ -7256,7 +8762,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -7382,7 +8890,9 @@
           }
         ],
         "summary": "Update an action",
-        "tags": ["action"]
+        "tags": [
+          "action"
+        ]
       }
     },
     "/api/v1/action/remove/{id}": {
@@ -7421,7 +8931,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -7517,7 +9029,9 @@
           }
         ],
         "summary": "Deactivate an action",
-        "tags": ["action"]
+        "tags": [
+          "action"
+        ]
       }
     },
     "/api/v1/workspace/get-tree": {
@@ -7550,7 +9064,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -7616,7 +9132,9 @@
           }
         ],
         "summary": "Get the active workspace menu tree",
-        "tags": ["workspace"]
+        "tags": [
+          "workspace"
+        ]
       }
     },
     "/api/v1/workspace/get-all": {
@@ -7649,7 +9167,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -7715,7 +9235,9 @@
           }
         ],
         "summary": "List every workspace, inactive ones included",
-        "tags": ["workspace"]
+        "tags": [
+          "workspace"
+        ]
       }
     },
     "/api/v1/workspace/create": {
@@ -7755,7 +9277,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -7869,7 +9393,9 @@
           }
         ],
         "summary": "Create a workspace",
-        "tags": ["workspace"]
+        "tags": [
+          "workspace"
+        ]
       }
     },
     "/api/v1/workspace/update/{id}": {
@@ -7918,7 +9444,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -8062,7 +9590,9 @@
           }
         ],
         "summary": "Update a workspace",
-        "tags": ["workspace"]
+        "tags": [
+          "workspace"
+        ]
       }
     },
     "/api/v1/workspace/remove/{id}": {
@@ -8101,7 +9631,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -8227,7 +9759,9 @@
           }
         ],
         "summary": "Deactivate a workspace",
-        "tags": ["workspace"]
+        "tags": [
+          "workspace"
+        ]
       }
     },
     "/api/v1/permission/get-all": {
@@ -8291,7 +9825,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -8357,7 +9893,9 @@
           }
         ],
         "summary": "List every permission",
-        "tags": ["permission"]
+        "tags": [
+          "permission"
+        ]
       }
     },
     "/api/v1/permission/create": {
@@ -8397,7 +9935,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -8511,7 +10051,9 @@
           }
         ],
         "summary": "Create a permission",
-        "tags": ["permission"]
+        "tags": [
+          "permission"
+        ]
       }
     },
     "/api/v1/permission/remove/{id}": {
@@ -8550,7 +10092,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -8646,7 +10190,9 @@
           }
         ],
         "summary": "Deactivate a permission",
-        "tags": ["permission"]
+        "tags": [
+          "permission"
+        ]
       }
     },
     "/api/v1/role/get-all": {
@@ -8679,7 +10225,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -8745,7 +10293,9 @@
           }
         ],
         "summary": "List every role",
-        "tags": ["role"]
+        "tags": [
+          "role"
+        ]
       }
     },
     "/api/v1/role/create": {
@@ -8785,7 +10335,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -8881,7 +10433,9 @@
           }
         ],
         "summary": "Create a role",
-        "tags": ["role"]
+        "tags": [
+          "role"
+        ]
       }
     },
     "/api/v1/role/update/{id}": {
@@ -8930,7 +10484,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -9026,7 +10582,9 @@
           }
         ],
         "summary": "Update a role",
-        "tags": ["role"]
+        "tags": [
+          "role"
+        ]
       }
     },
     "/api/v1/role/{id}/permissions": {
@@ -9075,7 +10633,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -9189,7 +10749,9 @@
           }
         ],
         "summary": "Replace a role's permission set",
-        "tags": ["role"]
+        "tags": [
+          "role"
+        ]
       }
     },
     "/api/v1/permissions-resolver/me": {
@@ -9219,7 +10781,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -9285,7 +10849,9 @@
           }
         ],
         "summary": "Get the caller's own effective permission keys",
-        "tags": ["permissions-resolver"]
+        "tags": [
+          "permissions-resolver"
+        ]
       }
     },
     "/api/v1/permissions-administration/workspace-tree": {
@@ -9318,7 +10884,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -9384,7 +10952,9 @@
           }
         ],
         "summary": "Get the workspace tree with its grantable permissions",
-        "tags": ["permissions-administration"]
+        "tags": [
+          "permissions-administration"
+        ]
       }
     },
     "/api/v1/permissions-administration/users/{userId}": {
@@ -9423,7 +10993,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -9519,7 +11091,9 @@
           }
         ],
         "summary": "Get a user's role and permission overrides",
-        "tags": ["permissions-administration"]
+        "tags": [
+          "permissions-administration"
+        ]
       },
       "put": {
         "description": "This endpoint sets the user's role and replaces their full set of permission overrides with the one sent in the request body.",
@@ -9566,7 +11140,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -9698,7 +11274,9 @@
           }
         ],
         "summary": "Replace a user's role and permission overrides",
-        "tags": ["permissions-administration"]
+        "tags": [
+          "permissions-administration"
+        ]
       }
     },
     "/api/v1/file/upload": {
@@ -9738,7 +11316,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -9882,7 +11462,9 @@
           }
         ],
         "summary": "Upload a file",
-        "tags": ["file"]
+        "tags": [
+          "file"
+        ]
       }
     },
     "/api/v1/file/{id}": {
@@ -9921,7 +11503,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -10017,7 +11601,9 @@
           }
         ],
         "summary": "Get the metadata of a file",
-        "tags": ["file"]
+        "tags": [
+          "file"
+        ]
       },
       "delete": {
         "description": "Soft-deletes a file: it stops being readable at once and its object is removed later by the nightly cleanup. Files that another feature manages (the profile photo) are refused with 409: they are removed through that feature.",
@@ -10054,7 +11640,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -10180,7 +11768,9 @@
           }
         ],
         "summary": "Delete a file",
-        "tags": ["file"]
+        "tags": [
+          "file"
+        ]
       }
     },
     "/api/v1/file/{id}/content": {
@@ -10212,7 +11802,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -10308,7 +11900,9 @@
           }
         ],
         "summary": "Download the content of a file",
-        "tags": ["file"]
+        "tags": [
+          "file"
+        ]
       }
     },
     "/api/v1/user-avatar/me": {
@@ -10348,7 +11942,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -10492,7 +12088,9 @@
           }
         ],
         "summary": "Set my profile photo",
-        "tags": ["user-avatar"]
+        "tags": [
+          "user-avatar"
+        ]
       },
       "delete": {
         "description": "Removes the authenticated user's photo. Removing a photo that does not exist is not an error.",
@@ -10520,7 +12118,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -10586,7 +12186,9 @@
           }
         ],
         "summary": "Remove my profile photo",
-        "tags": ["user-avatar"]
+        "tags": [
+          "user-avatar"
+        ]
       }
     },
     "/api/v1/user-avatar/{userId}": {
@@ -10618,7 +12220,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -10732,7 +12336,9 @@
           }
         ],
         "summary": "Get a user's profile photo",
-        "tags": ["user-avatar"]
+        "tags": [
+          "user-avatar"
+        ]
       },
       "delete": {
         "description": "Moderation: removes the photo of any user. Needs USERS_ADMINISTRATION.EDIT.",
@@ -10769,7 +12375,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -10865,7 +12473,9 @@
           }
         ],
         "summary": "Remove a user's profile photo",
-        "tags": ["user-avatar"]
+        "tags": [
+          "user-avatar"
+        ]
       }
     },
     "/api/v1/user/create-user": {
@@ -10905,7 +12515,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -11067,7 +12679,9 @@
           }
         ],
         "summary": "Create a new user",
-        "tags": ["user"]
+        "tags": [
+          "user"
+        ]
       }
     },
     "/api/v1/user/{id}": {
@@ -11106,7 +12720,9 @@
                   "Validation": {
                     "value": {
                       "statusCode": 400,
-                      "message": ["email must be an email"],
+                      "message": [
+                        "email must be an email"
+                      ],
                       "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
                       "timestamp": "2026-10-21T14:30:00.000Z"
                     }
@@ -11250,7 +12866,9 @@
           }
         ],
         "summary": "Delete a user",
-        "tags": ["user"]
+        "tags": [
+          "user"
+        ]
       }
     }
   },
@@ -11312,7 +12930,11 @@
             "example": "2026-10-21T14:30:00.000Z"
           }
         },
-        "required": ["statusCode", "message", "timestamp"]
+        "required": [
+          "statusCode",
+          "message",
+          "timestamp"
+        ]
       },
       "UpdateUserDto": {
         "type": "object",
@@ -11417,7 +13039,11 @@
             "example": 20
           }
         },
-        "required": ["total", "page", "limit"]
+        "required": [
+          "total",
+          "page",
+          "limit"
+        ]
       },
       "UserListItemDto": {
         "type": "object",
@@ -11515,10 +13141,18 @@
           },
           "relation": {
             "type": "string",
-            "enum": ["owner", "tenant"]
+            "enum": [
+              "owner",
+              "tenant"
+            ]
           }
         },
-        "required": ["userId", "name", "email", "relation"]
+        "required": [
+          "userId",
+          "name",
+          "email",
+          "relation"
+        ]
       },
       "ApartmentResponseDto": {
         "type": "object",
@@ -11545,7 +13179,14 @@
             }
           }
         },
-        "required": ["id", "tower", "number", "floor", "isActive", "residents"]
+        "required": [
+          "id",
+          "tower",
+          "number",
+          "floor",
+          "isActive",
+          "residents"
+        ]
       },
       "AvailableResidentDto": {
         "type": "object",
@@ -11560,7 +13201,11 @@
             "type": "string"
           }
         },
-        "required": ["id", "name", "email"]
+        "required": [
+          "id",
+          "name",
+          "email"
+        ]
       },
       "ApartmentBodyDto": {
         "type": "object",
@@ -11582,7 +13227,11 @@
             "example": true
           }
         },
-        "required": ["tower", "number", "floor"]
+        "required": [
+          "tower",
+          "number",
+          "floor"
+        ]
       },
       "AssignResidentDto": {
         "type": "object",
@@ -11593,11 +13242,17 @@
           },
           "relation": {
             "type": "string",
-            "enum": ["owner", "tenant"],
+            "enum": [
+              "owner",
+              "tenant"
+            ],
             "example": "owner"
           }
         },
-        "required": ["userId", "relation"]
+        "required": [
+          "userId",
+          "relation"
+        ]
       },
       "VisitResponseDto": {
         "type": "object",
@@ -11629,7 +13284,12 @@
           },
           "status": {
             "type": "string",
-            "enum": ["expected", "inside", "left", "cancelled"]
+            "enum": [
+              "expected",
+              "inside",
+              "left",
+              "cancelled"
+            ]
           },
           "checkedInAt": {
             "type": "string",
@@ -11678,7 +13338,11 @@
             "description": "Only for accounts with VISITS.MANAGE; ignored for residents."
           }
         },
-        "required": ["visitorName", "visitorDocument", "visitDate"]
+        "required": [
+          "visitorName",
+          "visitorDocument",
+          "visitDate"
+        ]
       },
       "CommonAreaResponseDto": {
         "type": "object",
@@ -11793,7 +13457,12 @@
           },
           "status": {
             "type": "string",
-            "enum": ["pending", "approved", "rejected", "cancelled"]
+            "enum": [
+              "pending",
+              "approved",
+              "rejected",
+              "cancelled"
+            ]
           }
         },
         "required": [
@@ -11832,7 +13501,456 @@
             "description": "Only for accounts with RESERVATIONS.MANAGE."
           }
         },
-        "required": ["commonAreaId", "date", "startTime", "endTime"]
+        "required": [
+          "commonAreaId",
+          "date",
+          "startTime",
+          "endTime"
+        ]
+      },
+      "IncidentResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "in_progress",
+              "resolved",
+              "closed"
+            ]
+          },
+          "apartmentId": {
+            "type": "number",
+            "nullable": true
+          },
+          "tower": {
+            "type": "string",
+            "nullable": true
+          },
+          "number": {
+            "type": "string",
+            "nullable": true
+          },
+          "reportedById": {
+            "type": "number"
+          },
+          "reporterName": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "description",
+          "priority",
+          "status",
+          "apartmentId",
+          "tower",
+          "number",
+          "reportedById",
+          "reporterName",
+          "createdAt"
+        ]
+      },
+      "CommentResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "authorId": {
+            "type": "number"
+          },
+          "authorName": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "authorId",
+          "authorName",
+          "body",
+          "createdAt"
+        ]
+      },
+      "IncidentDetailDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "in_progress",
+              "resolved",
+              "closed"
+            ]
+          },
+          "apartmentId": {
+            "type": "number",
+            "nullable": true
+          },
+          "tower": {
+            "type": "string",
+            "nullable": true
+          },
+          "number": {
+            "type": "string",
+            "nullable": true
+          },
+          "reportedById": {
+            "type": "number"
+          },
+          "reporterName": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "comments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CommentResponseDto"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "description",
+          "priority",
+          "status",
+          "apartmentId",
+          "tower",
+          "number",
+          "reportedById",
+          "reporterName",
+          "createdAt",
+          "comments"
+        ]
+      },
+      "IncidentBodyDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "Bombillo dañado en el pasillo"
+          },
+          "description": {
+            "type": "string",
+            "example": "El bombillo del pasillo del piso 3 no enciende."
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "apartmentId": {
+            "type": "number",
+            "description": "Only for accounts with INCIDENTS.MANAGE; ignored for the rest."
+          }
+        },
+        "required": [
+          "title",
+          "description",
+          "priority"
+        ]
+      },
+      "ChangeStatusDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "in_progress",
+              "resolved",
+              "closed"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "CommentBodyDto": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "type": "string",
+            "example": "Ya enviamos al electricista."
+          }
+        },
+        "required": [
+          "body"
+        ]
+      },
+      "UpcomingVisitDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "visitorName": {
+            "type": "string"
+          },
+          "visitDate": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "expected",
+              "inside",
+              "left",
+              "cancelled"
+            ]
+          },
+          "tower": {
+            "type": "string"
+          },
+          "number": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "visitorName",
+          "visitDate",
+          "status",
+          "tower",
+          "number"
+        ]
+      },
+      "VisitsSummaryDto": {
+        "type": "object",
+        "properties": {
+          "today": {
+            "type": "number",
+            "description": "Announced for today and not yet inside."
+          },
+          "inside": {
+            "type": "number",
+            "description": "Inside right now."
+          },
+          "upcoming": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UpcomingVisitDto"
+            }
+          }
+        },
+        "required": [
+          "today",
+          "inside",
+          "upcoming"
+        ]
+      },
+      "UpcomingReservationDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "commonAreaName": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "startTime": {
+            "type": "string"
+          },
+          "endTime": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "approved",
+              "rejected",
+              "cancelled"
+            ]
+          },
+          "tower": {
+            "type": "string"
+          },
+          "number": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "commonAreaName",
+          "date",
+          "startTime",
+          "endTime",
+          "status",
+          "tower",
+          "number"
+        ]
+      },
+      "ReservationsSummaryDto": {
+        "type": "object",
+        "properties": {
+          "pending": {
+            "type": "number",
+            "description": "Waiting for approval."
+          },
+          "today": {
+            "type": "number",
+            "description": "Only with RESERVATIONS.MANAGE: the day’s reservations."
+          },
+          "upcoming": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UpcomingReservationDto"
+            }
+          }
+        },
+        "required": [
+          "pending",
+          "upcoming"
+        ]
+      },
+      "RecentIncidentDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "title": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "in_progress",
+              "resolved",
+              "closed"
+            ]
+          },
+          "createdAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "priority",
+          "status",
+          "createdAt"
+        ]
+      },
+      "IncidentsSummaryDto": {
+        "type": "object",
+        "properties": {
+          "open": {
+            "type": "number"
+          },
+          "inProgress": {
+            "type": "number"
+          },
+          "recent": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecentIncidentDto"
+            }
+          }
+        },
+        "required": [
+          "open",
+          "inProgress",
+          "recent"
+        ]
+      },
+      "ApartmentsSummaryDto": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number"
+          },
+          "withoutResidents": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "total",
+          "withoutResidents"
+        ]
+      },
+      "DashboardSummaryDto": {
+        "type": "object",
+        "properties": {
+          "visits": {
+            "$ref": "#/components/schemas/VisitsSummaryDto"
+          },
+          "reservations": {
+            "$ref": "#/components/schemas/ReservationsSummaryDto"
+          },
+          "incidents": {
+            "$ref": "#/components/schemas/IncidentsSummaryDto"
+          },
+          "apartments": {
+            "$ref": "#/components/schemas/ApartmentsSummaryDto"
+          }
+        }
       },
       "UserResponseDto": {
         "type": "object",
@@ -11861,7 +13979,12 @@
             "example": 1
           }
         },
-        "required": ["name", "nickName", "email", "id"]
+        "required": [
+          "name",
+          "nickName",
+          "email",
+          "id"
+        ]
       },
       "LoginResponse": {
         "type": "object",
@@ -11890,7 +14013,12 @@
             "example": false
           }
         },
-        "required": ["user", "token", "refreshToken", "mustChangePassword"]
+        "required": [
+          "user",
+          "token",
+          "refreshToken",
+          "mustChangePassword"
+        ]
       },
       "MfaRequiredResponse": {
         "type": "object",
@@ -11911,7 +14039,11 @@
             "example": 300
           }
         },
-        "required": ["mfaRequired", "challengeToken", "expiresInSeconds"]
+        "required": [
+          "mfaRequired",
+          "challengeToken",
+          "expiresInSeconds"
+        ]
       },
       "ValidateEmailDto": {
         "type": "object",
@@ -11923,7 +14055,9 @@
             "format": "email"
           }
         },
-        "required": ["email"]
+        "required": [
+          "email"
+        ]
       },
       "ValidateEmailResponse": {
         "type": "object",
@@ -11937,7 +14071,10 @@
             "example": "ODQ4YWE1ZWQtMjNhMC00NmNjLTg0YjEtYWQ2YWRmM2RlNDYw"
           }
         },
-        "required": ["userExist", "credential"]
+        "required": [
+          "userExist",
+          "credential"
+        ]
       },
       "VerificationCodeDto": {
         "type": "object",
@@ -11948,7 +14085,9 @@
             "example": "ABC123"
           }
         },
-        "required": ["code"]
+        "required": [
+          "code"
+        ]
       },
       "MfaVerifyDto": {
         "type": "object",
@@ -11964,7 +14103,10 @@
             "example": "123456"
           }
         },
-        "required": ["challengeToken", "code"]
+        "required": [
+          "challengeToken",
+          "code"
+        ]
       },
       "RefreshTokenDto": {
         "type": "object",
@@ -11975,7 +14117,9 @@
             "example": "<refresh-token>"
           }
         },
-        "required": ["refreshToken"]
+        "required": [
+          "refreshToken"
+        ]
       },
       "RefreshResponse": {
         "type": "object",
@@ -11991,7 +14135,10 @@
             "example": "<refresh-token>"
           }
         },
-        "required": ["token", "refreshToken"]
+        "required": [
+          "token",
+          "refreshToken"
+        ]
       },
       "ValidateSessionResponse": {
         "type": "object",
@@ -12002,7 +14149,9 @@
             "example": true
           }
         },
-        "required": ["status"]
+        "required": [
+          "status"
+        ]
       },
       "MfaStatusResponse": {
         "type": "object",
@@ -12018,7 +14167,10 @@
             "example": 10
           }
         },
-        "required": ["enabled", "recoveryCodesRemaining"]
+        "required": [
+          "enabled",
+          "recoveryCodesRemaining"
+        ]
       },
       "MfaSetupResponse": {
         "type": "object",
@@ -12036,7 +14188,10 @@
             "nullable": true
           }
         },
-        "required": ["secret", "otpauthUri"]
+        "required": [
+          "secret",
+          "otpauthUri"
+        ]
       },
       "MfaCodeDto": {
         "type": "object",
@@ -12047,14 +14202,18 @@
             "example": "123456"
           }
         },
-        "required": ["code"]
+        "required": [
+          "code"
+        ]
       },
       "MfaRecoveryCodesResponse": {
         "type": "object",
         "properties": {
           "recoveryCodes": {
             "description": "Ten single-use recovery codes. Shown only in this answer; a replay answers null.",
-            "example": ["XXXXX-XXXXX"],
+            "example": [
+              "XXXXX-XXXXX"
+            ],
             "nullable": true,
             "type": "array",
             "items": {
@@ -12062,7 +14221,9 @@
             }
           }
         },
-        "required": ["recoveryCodes"]
+        "required": [
+          "recoveryCodes"
+        ]
       },
       "HealthResponse": {
         "type": "object",
@@ -12072,7 +14233,9 @@
             "example": "ok"
           }
         },
-        "required": ["status"]
+        "required": [
+          "status"
+        ]
       },
       "ReadyResponse": {
         "type": "object",
@@ -12092,7 +14255,11 @@
             "description": "Whether Redis (queues and cache) answers PING."
           }
         },
-        "required": ["status", "database", "redis"]
+        "required": [
+          "status",
+          "database",
+          "redis"
+        ]
       },
       "UnavailableResponse": {
         "type": "object",
@@ -12100,7 +14267,10 @@
           "status": {
             "type": "string",
             "example": "unavailable",
-            "enum": ["unavailable", "shutting-down"],
+            "enum": [
+              "unavailable",
+              "shutting-down"
+            ],
             "description": "`shutting-down` while the app drains requests before stopping."
           },
           "database": {
@@ -12114,7 +14284,9 @@
             "description": "Whether Redis answers PING."
           }
         },
-        "required": ["status"]
+        "required": [
+          "status"
+        ]
       },
       "ActionResponseDto": {
         "type": "object",
@@ -12144,7 +14316,11 @@
             "example": 1
           }
         },
-        "required": ["key", "label", "id"]
+        "required": [
+          "key",
+          "label",
+          "id"
+        ]
       },
       "CreateActionDto": {
         "type": "object",
@@ -12169,7 +14345,10 @@
             "example": true
           }
         },
-        "required": ["key", "label"]
+        "required": [
+          "key",
+          "label"
+        ]
       },
       "UpdateActionBodyDto": {
         "type": "object",
@@ -12258,7 +14437,13 @@
             }
           }
         },
-        "required": ["key", "label", "group", "id", "children"]
+        "required": [
+          "key",
+          "label",
+          "group",
+          "id",
+          "children"
+        ]
       },
       "WorkspaceResponseDto": {
         "type": "object",
@@ -12316,7 +14501,12 @@
             "example": 1
           }
         },
-        "required": ["key", "label", "group", "id"]
+        "required": [
+          "key",
+          "label",
+          "group",
+          "id"
+        ]
       },
       "CreateWorkspaceDto": {
         "type": "object",
@@ -12369,7 +14559,11 @@
             "example": true
           }
         },
-        "required": ["key", "label", "group"]
+        "required": [
+          "key",
+          "label",
+          "group"
+        ]
       },
       "UpdateWorkspaceBodyDto": {
         "type": "object",
@@ -12439,7 +14633,11 @@
             "example": "Inicio"
           }
         },
-        "required": ["id", "key", "label"]
+        "required": [
+          "id",
+          "key",
+          "label"
+        ]
       },
       "PermissionActionSummaryDto": {
         "type": "object",
@@ -12457,7 +14655,11 @@
             "example": "View"
           }
         },
-        "required": ["id", "key", "label"]
+        "required": [
+          "id",
+          "key",
+          "label"
+        ]
       },
       "PermissionWithRelationsResponseDto": {
         "type": "object",
@@ -12499,7 +14701,13 @@
             ]
           }
         },
-        "required": ["workspaceId", "actionId", "id", "workspace", "action"]
+        "required": [
+          "workspaceId",
+          "actionId",
+          "id",
+          "workspace",
+          "action"
+        ]
       },
       "CreatePermissionDto": {
         "type": "object",
@@ -12520,7 +14728,10 @@
             "example": true
           }
         },
-        "required": ["workspaceId", "actionId"]
+        "required": [
+          "workspaceId",
+          "actionId"
+        ]
       },
       "PermissionResponseDto": {
         "type": "object",
@@ -12546,7 +14757,11 @@
             "example": 1
           }
         },
-        "required": ["workspaceId", "actionId", "id"]
+        "required": [
+          "workspaceId",
+          "actionId",
+          "id"
+        ]
       },
       "RoleResponseDto": {
         "type": "object",
@@ -12577,14 +14792,23 @@
           },
           "permissionIds": {
             "description": "IDs of the permissions currently assigned to this role.",
-            "example": [1, 2, 3],
+            "example": [
+              1,
+              2,
+              3
+            ],
             "type": "array",
             "items": {
               "type": "number"
             }
           }
         },
-        "required": ["key", "label", "id", "permissionIds"]
+        "required": [
+          "key",
+          "label",
+          "id",
+          "permissionIds"
+        ]
       },
       "CreateRoleDto": {
         "type": "object",
@@ -12609,7 +14833,10 @@
             "example": true
           }
         },
-        "required": ["key", "label"]
+        "required": [
+          "key",
+          "label"
+        ]
       },
       "UpdateRoleBodyDto": {
         "type": "object",
@@ -12633,14 +14860,20 @@
         "properties": {
           "permissionIds": {
             "description": "Full set of permission IDs this role should have (replaces the existing set).",
-            "example": [1, 2, 3],
+            "example": [
+              1,
+              2,
+              3
+            ],
             "type": "array",
             "items": {
               "type": "number"
             }
           }
         },
-        "required": ["permissionIds"]
+        "required": [
+          "permissionIds"
+        ]
       },
       "MyPermissionsResponse": {
         "type": "object",
@@ -12658,7 +14891,9 @@
             }
           }
         },
-        "required": ["permissionKeys"]
+        "required": [
+          "permissionKeys"
+        ]
       },
       "WorkspacePermissionItemDto": {
         "type": "object",
@@ -12679,7 +14914,11 @@
             "example": "View"
           }
         },
-        "required": ["permissionId", "actionKey", "actionLabel"]
+        "required": [
+          "permissionId",
+          "actionKey",
+          "actionLabel"
+        ]
       },
       "WorkspaceAdminTreeDto": {
         "type": "object",
@@ -12751,7 +14990,14 @@
             }
           }
         },
-        "required": ["key", "label", "group", "id", "permissions", "children"]
+        "required": [
+          "key",
+          "label",
+          "group",
+          "id",
+          "permissions",
+          "children"
+        ]
       },
       "OverrideResponseItemDto": {
         "type": "object",
@@ -12763,10 +15009,16 @@
           "effect": {
             "type": "string",
             "example": "grant",
-            "enum": ["grant", "revoke"]
+            "enum": [
+              "grant",
+              "revoke"
+            ]
           }
         },
-        "required": ["permissionId", "effect"]
+        "required": [
+          "permissionId",
+          "effect"
+        ]
       },
       "UserPermissionsDto": {
         "type": "object",
@@ -12785,7 +15037,11 @@
           },
           "effectivePermissionIds": {
             "description": "Effective permission IDs for this user (role permissions plus grant overrides, minus revoke overrides).",
-            "example": [1, 2, 3],
+            "example": [
+              1,
+              2,
+              3
+            ],
             "type": "array",
             "items": {
               "type": "number"
@@ -12799,7 +15055,12 @@
             }
           }
         },
-        "required": ["roleId", "roleKey", "effectivePermissionIds", "overrides"]
+        "required": [
+          "roleId",
+          "roleKey",
+          "effectivePermissionIds",
+          "overrides"
+        ]
       },
       "OverrideItemDto": {
         "type": "object",
@@ -12813,10 +15074,16 @@
             "type": "string",
             "description": "Whether this override grants or revokes the permission.",
             "example": "grant",
-            "enum": ["grant", "revoke"]
+            "enum": [
+              "grant",
+              "revoke"
+            ]
           }
         },
-        "required": ["permissionId", "effect"]
+        "required": [
+          "permissionId",
+          "effect"
+        ]
       },
       "AssignUserPermissionsDto": {
         "type": "object",
@@ -12834,7 +15101,10 @@
             }
           }
         },
-        "required": ["roleId", "overrides"]
+        "required": [
+          "roleId",
+          "overrides"
+        ]
       },
       "UploadFileBodyDto": {
         "type": "object",
@@ -12845,7 +15115,9 @@
             "description": "The file to upload."
           }
         },
-        "required": ["file"]
+        "required": [
+          "file"
+        ]
       },
       "UploadedFileDto": {
         "type": "object",
@@ -12871,7 +15143,12 @@
             "example": 20480
           }
         },
-        "required": ["id", "name", "mime", "size"]
+        "required": [
+          "id",
+          "name",
+          "mime",
+          "size"
+        ]
       },
       "FileMetadataDto": {
         "type": "object",
@@ -12908,7 +15185,14 @@
             "nullable": true
           }
         },
-        "required": ["id", "name", "mime", "size", "url", "expiresAt"]
+        "required": [
+          "id",
+          "name",
+          "mime",
+          "size",
+          "url",
+          "expiresAt"
+        ]
       },
       "UploadAvatarBodyDto": {
         "type": "object",
@@ -12919,7 +15203,9 @@
             "description": "The photo: png, jpeg, webp or gif, up to 5 MB."
           }
         },
-        "required": ["file"]
+        "required": [
+          "file"
+        ]
       },
       "AvatarResultDto": {
         "type": "object",
@@ -12931,7 +15217,9 @@
             "nullable": true
           }
         },
-        "required": ["avatarFileId"]
+        "required": [
+          "avatarFileId"
+        ]
       },
       "CreateUserDto": {
         "type": "object",
@@ -12961,7 +15249,12 @@
             "minimum": 1
           }
         },
-        "required": ["name", "nickName", "email", "roleId"]
+        "required": [
+          "name",
+          "nickName",
+          "email",
+          "roleId"
+        ]
       },
       "CreatedUserResponseDto": {
         "type": "object",
@@ -12978,7 +15271,10 @@
             "nullable": true
           }
         },
-        "required": ["id", "temporaryPassword"]
+        "required": [
+          "id",
+          "temporaryPassword"
+        ]
       }
     }
   },

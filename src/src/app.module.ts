@@ -35,6 +35,10 @@ import { VisitControlModule } from './core/visit-control/visit-control.module';
 
 import { BookingModule } from './core/booking/booking.module';
 
+import { IssueTrackingModule } from './core/issue-tracking/issue-tracking.module';
+
+import { DashboardModule } from './core/dashboard/dashboard.module';
+
 // config
 import { throttlerOptions } from './common/config/throttler.config';
 
@@ -65,6 +69,8 @@ import { GlobalExceptionFilter } from './common/filters/global-exception.filter'
     ResidencyModule,
     VisitControlModule,
     BookingModule,
+    IssueTrackingModule,
+    DashboardModule,
     CodeSmsModule,
     AuthenticationModule,
     HealthModule,

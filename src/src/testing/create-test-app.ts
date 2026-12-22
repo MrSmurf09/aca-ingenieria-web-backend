@@ -180,7 +180,7 @@ export async function resetDatabase(dataSource: DataSource): Promise<void> {
   const name = (dataSource.options as { database?: string }).database ?? '';
   if (!name.endsWith('_test')) throw new Error(`Refusing to empty a database that is not a test one: ${name}`);
   await dataSource.query(
-    'TRUNCATE TABLE "reservation", "common_area", "visit", "apartment_resident", "apartment", "idempotency_key", "refresh_token", "code_sms", "log", "log_error", "users", "system_constants", ' +
+    'TRUNCATE TABLE "incident_comment", "incident", "reservation", "common_area", "visit", "apartment_resident", "apartment", "idempotency_key", "refresh_token", "code_sms", "log", "log_error", "users", "system_constants", ' +
       '"user_identity", "user_mfa", "mfa_recovery_code", ' +
       '"user_permission_override", "role_permission", "permission", "role", "action", "workspace" RESTART IDENTITY CASCADE'
   );
