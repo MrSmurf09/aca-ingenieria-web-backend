@@ -788,6 +788,3878 @@
         "tags": ["user"]
       }
     },
+    "/api/v1/apartment/list": {
+      "get": {
+        "description": "Paged apartments with their residents, searchable by tower or number.",
+        "operationId": "ResidencyController_list_v1",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number, from 1.",
+            "schema": {
+              "default": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Items per page, from 1 to 100.",
+            "schema": {
+              "default": 20,
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction.",
+            "schema": {
+              "default": "ASC",
+              "type": "string",
+              "enum": ["ASC", "DESC"]
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Matches the tower or the number.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/PaginatedResponseDto"
+                    },
+                    {
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/ApartmentResponseDto"
+                          }
+                        }
+                      },
+                      "required": ["items"]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": ["email must be an email"],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "List apartments",
+        "tags": ["apartment"]
+      }
+    },
+    "/api/v1/apartment/available-residents": {
+      "get": {
+        "description": "Users with the resident role and no apartment.",
+        "operationId": "ResidencyController_availableResidents_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AvailableResidentDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": ["email must be an email"],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "List free residents",
+        "tags": ["apartment"]
+      }
+    },
+    "/api/v1/apartment/create": {
+      "post": {
+        "description": "Creates an apartment.",
+        "operationId": "ResidencyController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApartmentBodyDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": ["email must be an email"],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict\n\nCodes:\n- `APARTMENT-001`: That apartment already exists in the tower.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "APARTMENT-001 (en)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "APARTMENT-001",
+                      "message": "That apartment already exists in the tower.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "APARTMENT-001 (es)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "APARTMENT-001",
+                      "message": "Ese apartamento ya existe en la torre.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Create an apartment",
+        "tags": ["apartment"]
+      }
+    },
+    "/api/v1/apartment/update/{id}": {
+      "put": {
+        "description": "Replaces the data of an apartment.",
+        "operationId": "ResidencyController_update_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApartmentBodyDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": ["email must be an email"],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found\n\nCodes:\n- `APARTMENT-002`: The apartment was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "APARTMENT-002 (en)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "APARTMENT-002",
+                      "message": "The apartment was not found.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "APARTMENT-002 (es)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "APARTMENT-002",
+                      "message": "No se encontró el apartamento.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict\n\nCodes:\n- `APARTMENT-001`: That apartment already exists in the tower.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "APARTMENT-001 (en)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "APARTMENT-001",
+                      "message": "That apartment already exists in the tower.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "APARTMENT-001 (es)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "APARTMENT-001",
+                      "message": "Ese apartamento ya existe en la torre.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Update an apartment",
+        "tags": ["apartment"]
+      }
+    },
+    "/api/v1/apartment/{id}": {
+      "delete": {
+        "description": "Soft-deletes an apartment without residents.",
+        "operationId": "ResidencyController_remove_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": ["email must be an email"],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found\n\nCodes:\n- `APARTMENT-002`: The apartment was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "APARTMENT-002 (en)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "APARTMENT-002",
+                      "message": "The apartment was not found.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "APARTMENT-002 (es)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "APARTMENT-002",
+                      "message": "No se encontró el apartamento.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict\n\nCodes:\n- `APARTMENT-003`: Remove its residents before deleting the apartment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "APARTMENT-003 (en)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "APARTMENT-003",
+                      "message": "Remove its residents before deleting the apartment.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "APARTMENT-003 (es)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "APARTMENT-003",
+                      "message": "Quita sus residentes antes de eliminar el apartamento.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Delete an apartment",
+        "tags": ["apartment"]
+      }
+    },
+    "/api/v1/apartment/{id}/residents": {
+      "post": {
+        "description": "Links a user with the resident role to the apartment.",
+        "operationId": "ResidencyController_assign_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignResidentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.\n\nCodes:\n- `APARTMENT-004`: The user does not have the resident role.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": ["email must be an email"],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "APARTMENT-004 (en)": {
+                    "value": {
+                      "statusCode": 400,
+                      "errorCode": "APARTMENT-004",
+                      "message": "The user does not have the resident role.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "APARTMENT-004 (es)": {
+                    "value": {
+                      "statusCode": 400,
+                      "errorCode": "APARTMENT-004",
+                      "message": "El usuario no tiene el rol de residente.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found\n\nCodes:\n- `APARTMENT-002`: The apartment was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "APARTMENT-002 (en)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "APARTMENT-002",
+                      "message": "The apartment was not found.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "APARTMENT-002 (es)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "APARTMENT-002",
+                      "message": "No se encontró el apartamento.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict\n\nCodes:\n- `APARTMENT-005`: The user already lives in an apartment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "APARTMENT-005 (en)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "APARTMENT-005",
+                      "message": "The user already lives in an apartment.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "APARTMENT-005 (es)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "APARTMENT-005",
+                      "message": "El usuario ya vive en un apartamento.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Assign a resident",
+        "tags": ["apartment"]
+      }
+    },
+    "/api/v1/apartment/{id}/residents/{userId}": {
+      "delete": {
+        "description": "Removes the link between a user and the apartment.",
+        "operationId": "ResidencyController_unassign_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "userId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": ["email must be an email"],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found\n\nCodes:\n- `APARTMENT-006`: The user does not live in that apartment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "APARTMENT-006 (en)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "APARTMENT-006",
+                      "message": "The user does not live in that apartment.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "APARTMENT-006 (es)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "APARTMENT-006",
+                      "message": "El usuario no vive en ese apartamento.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Remove a resident",
+        "tags": ["apartment"]
+      }
+    },
+    "/api/v1/visit/list": {
+      "get": {
+        "description": "Visits the caller can see: every one with VISITS.MANAGE, otherwise those of their apartment.",
+        "operationId": "VisitControlController_list_v1",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number, from 1.",
+            "schema": {
+              "default": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Items per page, from 1 to 100.",
+            "schema": {
+              "default": 20,
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction.",
+            "schema": {
+              "default": "ASC",
+              "type": "string",
+              "enum": ["ASC", "DESC"]
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["expected", "inside", "left", "cancelled"]
+            }
+          },
+          {
+            "name": "date",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "2026-12-24",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/PaginatedResponseDto"
+                    },
+                    {
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/VisitResponseDto"
+                          }
+                        }
+                      },
+                      "required": ["items"]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": ["email must be an email"],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "List visits",
+        "tags": ["visit"]
+      }
+    },
+    "/api/v1/visit/create": {
+      "post": {
+        "description": "Creates an expected visit.",
+        "operationId": "VisitControlController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VisitBodyDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.\n\nCodes:\n- `VISIT-004`: The visit date cannot be in the past.\n- `VISIT-006`: Choose the apartment being visited.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": ["email must be an email"],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "VISIT-004 (en)": {
+                    "value": {
+                      "statusCode": 400,
+                      "errorCode": "VISIT-004",
+                      "message": "The visit date cannot be in the past.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "VISIT-004 (es)": {
+                    "value": {
+                      "statusCode": 400,
+                      "errorCode": "VISIT-004",
+                      "message": "La fecha de la visita no puede ser pasada.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "VISIT-006 (en)": {
+                    "value": {
+                      "statusCode": 400,
+                      "errorCode": "VISIT-006",
+                      "message": "Choose the apartment being visited.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "VISIT-006 (es)": {
+                    "value": {
+                      "statusCode": 400,
+                      "errorCode": "VISIT-006",
+                      "message": "Elige el apartamento que se visita.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict\n\nCodes:\n- `VISIT-005`: Your account has no apartment yet.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "VISIT-005 (en)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "VISIT-005",
+                      "message": "Your account has no apartment yet.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "VISIT-005 (es)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "VISIT-005",
+                      "message": "Tu cuenta aún no tiene apartamento.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Announce a visit",
+        "tags": ["visit"]
+      }
+    },
+    "/api/v1/visit/update/{id}": {
+      "put": {
+        "description": "Only while expected.",
+        "operationId": "VisitControlController_update_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VisitBodyDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.\n\nCodes:\n- `VISIT-004`: The visit date cannot be in the past.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": ["email must be an email"],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "VISIT-004 (en)": {
+                    "value": {
+                      "statusCode": 400,
+                      "errorCode": "VISIT-004",
+                      "message": "The visit date cannot be in the past.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "VISIT-004 (es)": {
+                    "value": {
+                      "statusCode": 400,
+                      "errorCode": "VISIT-004",
+                      "message": "La fecha de la visita no puede ser pasada.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found\n\nCodes:\n- `VISIT-001`: The visit was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "VISIT-001 (en)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "VISIT-001",
+                      "message": "The visit was not found.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "VISIT-001 (es)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "VISIT-001",
+                      "message": "No se encontró la visita.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict\n\nCodes:\n- `VISIT-002`: The visit is not in a status that allows this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "VISIT-002 (en)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "VISIT-002",
+                      "message": "The visit is not in a status that allows this.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "VISIT-002 (es)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "VISIT-002",
+                      "message": "El estado de la visita no permite esta acción.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Update a visit",
+        "tags": ["visit"]
+      }
+    },
+    "/api/v1/visit/{id}/cancel": {
+      "post": {
+        "description": "Only while expected.",
+        "operationId": "VisitControlController_cancel_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": ["email must be an email"],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found\n\nCodes:\n- `VISIT-001`: The visit was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "VISIT-001 (en)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "VISIT-001",
+                      "message": "The visit was not found.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "VISIT-001 (es)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "VISIT-001",
+                      "message": "No se encontró la visita.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict\n\nCodes:\n- `VISIT-002`: The visit is not in a status that allows this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "VISIT-002 (en)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "VISIT-002",
+                      "message": "The visit is not in a status that allows this.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "VISIT-002 (es)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "VISIT-002",
+                      "message": "El estado de la visita no permite esta acción.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Cancel a visit",
+        "tags": ["visit"]
+      }
+    },
+    "/api/v1/visit/{id}/check-in": {
+      "post": {
+        "description": "On the day of the visit, from expected to inside.",
+        "operationId": "VisitControlController_checkIn_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": ["email must be an email"],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found\n\nCodes:\n- `VISIT-001`: The visit was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "VISIT-001 (en)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "VISIT-001",
+                      "message": "The visit was not found.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "VISIT-001 (es)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "VISIT-001",
+                      "message": "No se encontró la visita.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict\n\nCodes:\n- `VISIT-002`: The visit is not in a status that allows this.\n- `VISIT-003`: Entry is only allowed on the day of the visit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "VISIT-002 (en)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "VISIT-002",
+                      "message": "The visit is not in a status that allows this.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "VISIT-002 (es)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "VISIT-002",
+                      "message": "El estado de la visita no permite esta acción.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "VISIT-003 (en)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "VISIT-003",
+                      "message": "Entry is only allowed on the day of the visit.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "VISIT-003 (es)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "VISIT-003",
+                      "message": "El ingreso solo se permite el día de la visita.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Register the entry",
+        "tags": ["visit"]
+      }
+    },
+    "/api/v1/visit/{id}/check-out": {
+      "post": {
+        "description": "From inside to left.",
+        "operationId": "VisitControlController_checkOut_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": ["email must be an email"],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found\n\nCodes:\n- `VISIT-001`: The visit was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "VISIT-001 (en)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "VISIT-001",
+                      "message": "The visit was not found.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "VISIT-001 (es)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "VISIT-001",
+                      "message": "No se encontró la visita.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict\n\nCodes:\n- `VISIT-002`: The visit is not in a status that allows this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "VISIT-002 (en)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "VISIT-002",
+                      "message": "The visit is not in a status that allows this.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "VISIT-002 (es)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "VISIT-002",
+                      "message": "El estado de la visita no permite esta acción.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Register the exit",
+        "tags": ["visit"]
+      }
+    },
+    "/api/v1/visit/{id}": {
+      "delete": {
+        "description": "Not while the visitor is inside.",
+        "operationId": "VisitControlController_remove_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": ["email must be an email"],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found\n\nCodes:\n- `VISIT-001`: The visit was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "VISIT-001 (en)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "VISIT-001",
+                      "message": "The visit was not found.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "VISIT-001 (es)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "VISIT-001",
+                      "message": "No se encontró la visita.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict\n\nCodes:\n- `VISIT-002`: The visit is not in a status that allows this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "VISIT-002 (en)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "VISIT-002",
+                      "message": "The visit is not in a status that allows this.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "VISIT-002 (es)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "VISIT-002",
+                      "message": "El estado de la visita no permite esta acción.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Delete a visit",
+        "tags": ["visit"]
+      }
+    },
+    "/api/v1/common-area/list": {
+      "get": {
+        "description": "Returns the records the caller may see.",
+        "operationId": "CommonAreaController_list_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CommonAreaResponseDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": ["email must be an email"],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "List",
+        "tags": ["common-area"]
+      }
+    },
+    "/api/v1/common-area/create": {
+      "post": {
+        "description": "Creates a record.",
+        "operationId": "CommonAreaController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommonAreaBodyDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.\n\nCodes:\n- `AREA-003`: The closing time must be after the opening time.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": ["email must be an email"],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "AREA-003 (en)": {
+                    "value": {
+                      "statusCode": 400,
+                      "errorCode": "AREA-003",
+                      "message": "The closing time must be after the opening time.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "AREA-003 (es)": {
+                    "value": {
+                      "statusCode": 400,
+                      "errorCode": "AREA-003",
+                      "message": "La hora de cierre debe ser posterior a la de apertura.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict\n\nCodes:\n- `AREA-001`: A common area with that name already exists.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "AREA-001 (en)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "AREA-001",
+                      "message": "A common area with that name already exists.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "AREA-001 (es)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "AREA-001",
+                      "message": "Ya existe una zona con ese nombre.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Create",
+        "tags": ["common-area"]
+      }
+    },
+    "/api/v1/common-area/update/{id}": {
+      "put": {
+        "description": "Replaces the data of a record.",
+        "operationId": "CommonAreaController_update_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommonAreaBodyDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.\n\nCodes:\n- `AREA-003`: The closing time must be after the opening time.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": ["email must be an email"],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "AREA-003 (en)": {
+                    "value": {
+                      "statusCode": 400,
+                      "errorCode": "AREA-003",
+                      "message": "The closing time must be after the opening time.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "AREA-003 (es)": {
+                    "value": {
+                      "statusCode": 400,
+                      "errorCode": "AREA-003",
+                      "message": "La hora de cierre debe ser posterior a la de apertura.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found\n\nCodes:\n- `AREA-002`: The common area was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "AREA-002 (en)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "AREA-002",
+                      "message": "The common area was not found.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "AREA-002 (es)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "AREA-002",
+                      "message": "No se encontró la zona.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict\n\nCodes:\n- `AREA-001`: A common area with that name already exists.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "AREA-001 (en)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "AREA-001",
+                      "message": "A common area with that name already exists.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "AREA-001 (es)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "AREA-001",
+                      "message": "Ya existe una zona con ese nombre.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Update",
+        "tags": ["common-area"]
+      }
+    },
+    "/api/v1/common-area/{id}": {
+      "delete": {
+        "description": "Soft-deletes a record.",
+        "operationId": "CommonAreaController_remove_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": ["email must be an email"],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found\n\nCodes:\n- `AREA-002`: The common area was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "AREA-002 (en)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "AREA-002",
+                      "message": "The common area was not found.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "AREA-002 (es)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "AREA-002",
+                      "message": "No se encontró la zona.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict\n\nCodes:\n- `AREA-004`: It has upcoming reservations.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "AREA-004 (en)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "AREA-004",
+                      "message": "It has upcoming reservations.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "AREA-004 (es)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "AREA-004",
+                      "message": "Tiene reservas pendientes por usar.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Delete",
+        "tags": ["common-area"]
+      }
+    },
+    "/api/v1/reservation/list": {
+      "get": {
+        "description": "Returns the records the caller may see.",
+        "operationId": "ReservationController_list_v1",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number, from 1.",
+            "schema": {
+              "default": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Items per page, from 1 to 100.",
+            "schema": {
+              "default": 20,
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction.",
+            "schema": {
+              "default": "ASC",
+              "type": "string",
+              "enum": ["ASC", "DESC"]
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["pending", "approved", "rejected", "cancelled"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/PaginatedResponseDto"
+                    },
+                    {
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/ReservationResponseDto"
+                          }
+                        }
+                      },
+                      "required": ["items"]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": ["email must be an email"],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "List",
+        "tags": ["reservation"]
+      }
+    },
+    "/api/v1/reservation/create": {
+      "post": {
+        "description": "Creates a record.",
+        "operationId": "ReservationController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReservationBodyDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.\n\nCodes:\n- `RESERVATION-003`: The time is outside the opening hours of the area.\n- `RESERVATION-004`: The time has already passed.\n- `RESERVATION-008`: Choose the apartment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": ["email must be an email"],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "RESERVATION-003 (en)": {
+                    "value": {
+                      "statusCode": 400,
+                      "errorCode": "RESERVATION-003",
+                      "message": "The time is outside the opening hours of the area.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "RESERVATION-003 (es)": {
+                    "value": {
+                      "statusCode": 400,
+                      "errorCode": "RESERVATION-003",
+                      "message": "El horario está fuera de la atención de la zona.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "RESERVATION-004 (en)": {
+                    "value": {
+                      "statusCode": 400,
+                      "errorCode": "RESERVATION-004",
+                      "message": "The time has already passed.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "RESERVATION-004 (es)": {
+                    "value": {
+                      "statusCode": 400,
+                      "errorCode": "RESERVATION-004",
+                      "message": "Ese horario ya pasó.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "RESERVATION-008 (en)": {
+                    "value": {
+                      "statusCode": 400,
+                      "errorCode": "RESERVATION-008",
+                      "message": "Choose the apartment.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "RESERVATION-008 (es)": {
+                    "value": {
+                      "statusCode": 400,
+                      "errorCode": "RESERVATION-008",
+                      "message": "Elige el apartamento.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict\n\nCodes:\n- `RESERVATION-002`: That time is already taken.\n- `RESERVATION-005`: The area is not available.\n- `RESERVATION-007`: Your account has no apartment yet.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "RESERVATION-002 (en)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "RESERVATION-002",
+                      "message": "That time is already taken.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "RESERVATION-002 (es)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "RESERVATION-002",
+                      "message": "Ese horario ya está ocupado.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "RESERVATION-005 (en)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "RESERVATION-005",
+                      "message": "The area is not available.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "RESERVATION-005 (es)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "RESERVATION-005",
+                      "message": "La zona no está disponible.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "RESERVATION-007 (en)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "RESERVATION-007",
+                      "message": "Your account has no apartment yet.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "RESERVATION-007 (es)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "RESERVATION-007",
+                      "message": "Tu cuenta aún no tiene apartamento.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Create",
+        "tags": ["reservation"]
+      }
+    },
+    "/api/v1/reservation/{id}/cancel": {
+      "post": {
+        "description": "Cancels a pending or approved reservation.",
+        "operationId": "ReservationController_cancel_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": ["email must be an email"],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found\n\nCodes:\n- `RESERVATION-001`: The reservation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "RESERVATION-001 (en)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "RESERVATION-001",
+                      "message": "The reservation was not found.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "RESERVATION-001 (es)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "RESERVATION-001",
+                      "message": "No se encontró la reserva.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict\n\nCodes:\n- `RESERVATION-006`: The reservation status does not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "RESERVATION-006 (en)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "RESERVATION-006",
+                      "message": "The reservation status does not allow this.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "RESERVATION-006 (es)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "RESERVATION-006",
+                      "message": "El estado de la reserva no permite esta acción.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Cancel",
+        "tags": ["reservation"]
+      }
+    },
+    "/api/v1/reservation/{id}/approve": {
+      "post": {
+        "description": "Approves a pending reservation.",
+        "operationId": "ReservationController_approve_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": ["email must be an email"],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found\n\nCodes:\n- `RESERVATION-001`: The reservation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "RESERVATION-001 (en)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "RESERVATION-001",
+                      "message": "The reservation was not found.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "RESERVATION-001 (es)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "RESERVATION-001",
+                      "message": "No se encontró la reserva.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict\n\nCodes:\n- `RESERVATION-006`: The reservation status does not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "RESERVATION-006 (en)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "RESERVATION-006",
+                      "message": "The reservation status does not allow this.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "RESERVATION-006 (es)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "RESERVATION-006",
+                      "message": "El estado de la reserva no permite esta acción.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Approve",
+        "tags": ["reservation"]
+      }
+    },
+    "/api/v1/reservation/{id}/reject": {
+      "post": {
+        "description": "Rejects a pending reservation.",
+        "operationId": "ReservationController_reject_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": ["email must be an email"],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found\n\nCodes:\n- `RESERVATION-001`: The reservation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "RESERVATION-001 (en)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "RESERVATION-001",
+                      "message": "The reservation was not found.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "RESERVATION-001 (es)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "RESERVATION-001",
+                      "message": "No se encontró la reserva.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict\n\nCodes:\n- `RESERVATION-006`: The reservation status does not allow this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "RESERVATION-006 (en)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "RESERVATION-006",
+                      "message": "The reservation status does not allow this.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "RESERVATION-006 (es)": {
+                    "value": {
+                      "statusCode": 409,
+                      "errorCode": "RESERVATION-006",
+                      "message": "El estado de la reserva no permite esta acción.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Reject",
+        "tags": ["reservation"]
+      }
+    },
+    "/api/v1/reservation/{id}": {
+      "delete": {
+        "description": "Soft-deletes a record.",
+        "operationId": "ReservationController_remove_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": ["email must be an email"],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found\n\nCodes:\n- `RESERVATION-001`: The reservation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "RESERVATION-001 (en)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "RESERVATION-001",
+                      "message": "The reservation was not found.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "RESERVATION-001 (es)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "RESERVATION-001",
+                      "message": "No se encontró la reserva.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Delete",
+        "tags": ["reservation"]
+      }
+    },
     "/api/v1/authentication/validate-email": {
       "post": {
         "description": "This endpoint checks if an email address is valid and available for registration.",
@@ -7628,6 +11500,339 @@
             "example": true
           }
         }
+      },
+      "ResidentDto": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "relation": {
+            "type": "string",
+            "enum": ["owner", "tenant"]
+          }
+        },
+        "required": ["userId", "name", "email", "relation"]
+      },
+      "ApartmentResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "tower": {
+            "type": "string"
+          },
+          "number": {
+            "type": "string"
+          },
+          "floor": {
+            "type": "number"
+          },
+          "isActive": {
+            "type": "boolean"
+          },
+          "residents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResidentDto"
+            }
+          }
+        },
+        "required": ["id", "tower", "number", "floor", "isActive", "residents"]
+      },
+      "AvailableResidentDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          }
+        },
+        "required": ["id", "name", "email"]
+      },
+      "ApartmentBodyDto": {
+        "type": "object",
+        "properties": {
+          "tower": {
+            "type": "string",
+            "example": "A"
+          },
+          "number": {
+            "type": "string",
+            "example": "402"
+          },
+          "floor": {
+            "type": "number",
+            "example": 4
+          },
+          "isActive": {
+            "type": "boolean",
+            "example": true
+          }
+        },
+        "required": ["tower", "number", "floor"]
+      },
+      "AssignResidentDto": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "number",
+            "example": 7
+          },
+          "relation": {
+            "type": "string",
+            "enum": ["owner", "tenant"],
+            "example": "owner"
+          }
+        },
+        "required": ["userId", "relation"]
+      },
+      "VisitResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "apartmentId": {
+            "type": "number"
+          },
+          "tower": {
+            "type": "string"
+          },
+          "number": {
+            "type": "string"
+          },
+          "visitorName": {
+            "type": "string"
+          },
+          "visitorDocument": {
+            "type": "string"
+          },
+          "vehiclePlate": {
+            "type": "string",
+            "nullable": true
+          },
+          "visitDate": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["expected", "inside", "left", "cancelled"]
+          },
+          "checkedInAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "checkedOutAt": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "apartmentId",
+          "tower",
+          "number",
+          "visitorName",
+          "visitorDocument",
+          "vehiclePlate",
+          "visitDate",
+          "status",
+          "checkedInAt",
+          "checkedOutAt"
+        ]
+      },
+      "VisitBodyDto": {
+        "type": "object",
+        "properties": {
+          "visitorName": {
+            "type": "string",
+            "example": "Carlos Pérez"
+          },
+          "visitorDocument": {
+            "type": "string",
+            "example": "1000000000"
+          },
+          "vehiclePlate": {
+            "type": "string",
+            "example": "ABC123"
+          },
+          "visitDate": {
+            "type": "string",
+            "example": "2026-12-24"
+          },
+          "apartmentId": {
+            "type": "number",
+            "description": "Only for accounts with VISITS.MANAGE; ignored for residents."
+          }
+        },
+        "required": ["visitorName", "visitorDocument", "visitDate"]
+      },
+      "CommonAreaResponseDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Salón comunal"
+          },
+          "description": {
+            "type": "string"
+          },
+          "capacity": {
+            "type": "number",
+            "example": 40
+          },
+          "openTime": {
+            "type": "string",
+            "example": "08:00"
+          },
+          "closeTime": {
+            "type": "string",
+            "example": "22:00"
+          },
+          "requiresApproval": {
+            "type": "boolean",
+            "example": true
+          },
+          "isActive": {
+            "type": "boolean",
+            "example": true
+          },
+          "id": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "name",
+          "capacity",
+          "openTime",
+          "closeTime",
+          "requiresApproval",
+          "isActive",
+          "id"
+        ]
+      },
+      "CommonAreaBodyDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Salón comunal"
+          },
+          "description": {
+            "type": "string"
+          },
+          "capacity": {
+            "type": "number",
+            "example": 40
+          },
+          "openTime": {
+            "type": "string",
+            "example": "08:00"
+          },
+          "closeTime": {
+            "type": "string",
+            "example": "22:00"
+          },
+          "requiresApproval": {
+            "type": "boolean",
+            "example": true
+          },
+          "isActive": {
+            "type": "boolean",
+            "example": true
+          }
+        },
+        "required": [
+          "name",
+          "capacity",
+          "openTime",
+          "closeTime",
+          "requiresApproval",
+          "isActive"
+        ]
+      },
+      "ReservationResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "commonAreaId": {
+            "type": "number"
+          },
+          "commonAreaName": {
+            "type": "string"
+          },
+          "tower": {
+            "type": "string"
+          },
+          "number": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "startTime": {
+            "type": "string"
+          },
+          "endTime": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["pending", "approved", "rejected", "cancelled"]
+          }
+        },
+        "required": [
+          "id",
+          "commonAreaId",
+          "commonAreaName",
+          "tower",
+          "number",
+          "date",
+          "startTime",
+          "endTime",
+          "status"
+        ]
+      },
+      "ReservationBodyDto": {
+        "type": "object",
+        "properties": {
+          "commonAreaId": {
+            "type": "number",
+            "example": 1
+          },
+          "date": {
+            "type": "string",
+            "example": "2026-12-24"
+          },
+          "startTime": {
+            "type": "string",
+            "example": "14:00"
+          },
+          "endTime": {
+            "type": "string",
+            "example": "16:00"
+          },
+          "apartmentId": {
+            "type": "number",
+            "description": "Only for accounts with RESERVATIONS.MANAGE."
+          }
+        },
+        "required": ["commonAreaId", "date", "startTime", "endTime"]
       },
       "UserResponseDto": {
         "type": "object",

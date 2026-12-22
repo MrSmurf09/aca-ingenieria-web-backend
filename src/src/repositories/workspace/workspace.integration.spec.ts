@@ -84,8 +84,12 @@ describe('Workspace catalog (integration)', () => {
       expect((await getTree()).map((node) => node.key)).toEqual([
         'HOME',
         'USERS_ADMINISTRATION',
+        'APARTMENTS',
         'PERMISSIONS_ADMINISTRATION',
+        'VISITS',
         'FILES_ADMINISTRATION',
+        'RESERVATIONS',
+        'COMMON_AREAS',
       ]);
     });
 
@@ -242,7 +246,7 @@ describe('Workspace catalog (integration)', () => {
         .set('Authorization', `Bearer ${adminToken}`)
         .expect(200);
       const all = response.body as { key: string; isActive: boolean }[];
-      expect(all).toHaveLength(4);
+      expect(all).toHaveLength(8);
       expect(all.find((workspace) => workspace.key === 'HOME')).toMatchObject({ isActive: false });
 
       await request(server())

@@ -22,7 +22,9 @@
     "hset",
     "hincrby",
     "tonumber",
-    "perez"
+    "perez",
+    "timestamptz",
+    "xact"
   ],
   "ignoreRegExpList": [
     "GHSA(-[0-9a-z]{4}){3}"

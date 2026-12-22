@@ -29,6 +29,12 @@ import { UserAvatarModule } from './core/user-avatar/user-avatar.module';
 import { UserIdentityModule } from './repositories/user-identity/user-identity.module';
 import { UserMfaModule } from './repositories/user-mfa/user-mfa.module';
 
+import { ResidencyModule } from './core/residency/residency.module';
+
+import { VisitControlModule } from './core/visit-control/visit-control.module';
+
+import { BookingModule } from './core/booking/booking.module';
+
 // config
 import { throttlerOptions } from './common/config/throttler.config';
 
@@ -56,6 +62,9 @@ import { GlobalExceptionFilter } from './common/filters/global-exception.filter'
     DatabaseModule,
     UserModule,
     CommonModule,
+    ResidencyModule,
+    VisitControlModule,
+    BookingModule,
     CodeSmsModule,
     AuthenticationModule,
     HealthModule,
