@@ -97,9 +97,10 @@ export class VisitControlService {
   }
 
   async remove(userId: number, id: number): Promise<boolean> {
-    const visit = await this.findReachable(userId, id);
-    if (visit.status === 'inside') throw new AppException(ERRORS.wrongStatus, HttpStatus.CONFLICT);
-    await this.visitService.remove(id);
+    await this.findReachable(userId, id);
+    // Never with the visitor inside. Only the gate and admins may erase a finished visit: it is their entry and exit record.
+    const scope = await this.scopeOf(userId);
+    await this.visitService.remove(id, scope.manages ? ['expected', 'cancelled', 'left'] : ['expected', 'cancelled']);
     return true;
   }
 

@@ -1,6 +1,6 @@
 // libraries
 import { Injectable } from '@nestjs/common';
-import { DataSource, FindOptionsWhere, ILike, QueryDeepPartialEntity } from 'typeorm';
+import { DataSource, FindOptionsWhere, ILike, In, QueryDeepPartialEntity } from 'typeorm';
 
 // repositories
 import { BaseRepository } from '../../../common/repositories/base.repository';
@@ -41,6 +41,12 @@ export class VisitRepository extends BaseRepository<VisitEntity, Partial<VisitEn
   // Changes the row only while it is still in `from`; answers whether it did.
   async transition(id: number, from: VisitStatus, data: QueryDeepPartialEntity<VisitEntity>): Promise<boolean> {
     const result = await this.repository.update({ id, status: from }, data);
+    return result.affected === 1;
+  }
+
+  // One statement: the status is checked in the same query that deletes, so a gate action in between cannot slip past.
+  async removeWhenIn(id: number, statuses: VisitStatus[]): Promise<boolean> {
+    const result = await this.repository.softDelete({ id, status: In(statuses) });
     return result.affected === 1;
   }
 }

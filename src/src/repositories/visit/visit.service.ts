@@ -38,7 +38,9 @@ export class VisitService {
     }
   }
 
-  async remove(id: number): Promise<void> {
-    await this.visitRepository.softDelete({ id });
+  async remove(id: number, allowedStatuses: VisitStatus[]): Promise<void> {
+    if (!(await this.visitRepository.removeWhenIn(id, allowedStatuses))) {
+      throw new AppException(ERRORS.wrongStatus, HttpStatus.CONFLICT);
+    }
   }
 }

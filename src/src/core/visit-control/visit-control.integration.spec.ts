@@ -78,6 +78,7 @@ describe('Visits (integration)', () => {
       apartments.push(id);
     }
     const people = [
+      ['admin', 'admin'],
       ['porter', 'porter'],
       ['resident', 'resident'],
       ['neighbor', 'resident'],
@@ -144,6 +145,19 @@ describe('Visits (integration)', () => {
       .expect(409);
     await act('porter', id, 'check-out').expect(201);
     expect((await list('porter')).items[0]?.status).toBe('left');
+    // Only an administrator can erase the gate's record of a finished visit; the resident (409) and the gate (403) cannot.
+    await request(server())
+      .delete(url(String(id)))
+      .set(as('resident'))
+      .expect(409);
+    await request(server())
+      .delete(url(String(id)))
+      .set(as('porter'))
+      .expect(403);
+    await request(server())
+      .delete(url(String(id)))
+      .set(as('admin'))
+      .expect(200);
   });
 
   it('refuses an entry on another day, past dates and bad data (AC4, AC6)', async () => {
