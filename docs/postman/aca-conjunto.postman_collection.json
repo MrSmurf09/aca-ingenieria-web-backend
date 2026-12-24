@@ -1,0 +1,2654 @@
+{
+  "info": {
+    "name": "Vecindo - API del conjunto residencial",
+    "description": "Coleccion de pruebas de la API (ACA Ingenieria Web). Ejecutar de arriba abajo: cada carpeta usa lo creado por la anterior y la ultima limpia. Variables del entorno: baseUrl, adminEmail, porterEmail, residentEmail y password (sin valor en el archivo).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Fechas de Bogota para que la coleccion se pueda repetir cualquier dia.",
+          "const DAY = 24 * 60 * 60 * 1000;",
+          "const fmt = (offset) => new Date(Date.now() + offset * DAY).toLocaleDateString('en-CA', { timeZone: 'America/Bogota' });",
+          "pm.collectionVariables.set('yesterday', fmt(-1));",
+          "pm.collectionVariables.set('today', fmt(0));",
+          "pm.collectionVariables.set('tomorrow', fmt(1));",
+          "pm.collectionVariables.set('inTwoDays', fmt(2));",
+          "if (!pm.collectionVariables.get('runId')) pm.collectionVariables.set('runId', String(Date.now()).slice(-6));"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Autenticacion",
+      "description": "Inicio de sesion por rol y casos sin credenciales.",
+      "item": [
+        {
+          "name": "Login administrador",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/authentication/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["authentication", "login"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{adminEmail}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({ key: \"credential-auth\", value: CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(pm.environment.get(\"password\"))) });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Login administrador: responde 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"devuelve token y usuario\", () => { pm.expect(b.token).to.be.a(\"string\"); pm.expect(b.user.email).to.eql(pm.environment.get(\"adminEmail\")); });",
+                  "pm.collectionVariables.set(\"adminToken\", b.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login porteria",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/authentication/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["authentication", "login"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{porterEmail}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({ key: \"credential-auth\", value: CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(pm.environment.get(\"password\"))) });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Login porteria: responde 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"devuelve token y usuario\", () => { pm.expect(b.token).to.be.a(\"string\"); pm.expect(b.user.email).to.eql(pm.environment.get(\"porterEmail\")); });",
+                  "pm.collectionVariables.set(\"porterToken\", b.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login residente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/authentication/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["authentication", "login"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{residentEmail}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({ key: \"credential-auth\", value: CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(pm.environment.get(\"password\"))) });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Login residente: responde 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"devuelve token y usuario\", () => { pm.expect(b.token).to.be.a(\"string\"); pm.expect(b.user.email).to.eql(pm.environment.get(\"residentEmail\")); });",
+                  "pm.collectionVariables.set(\"residentToken\", b.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login con contrasena incorrecta (la API responde 201 con false)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/authentication/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["authentication", "login"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{adminEmail}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({ key: \"credential-auth\", value: CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(\"contrasena-incorrecta\")) });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Login con contrasena incorrecta (la API responde 201 con false): responde 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"el cuerpo es false y no hay token\", () => pm.expect(pm.response.text().trim()).to.eql(\"false\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login sin la cabecera credential-auth",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/authentication/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["authentication", "login"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{adminEmail}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Login sin la cabecera credential-auth: responde 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 400); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar apartamentos sin token",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/apartment/list",
+              "host": ["{{baseUrl}}"],
+              "path": ["apartment", "list"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Listar apartamentos sin token: responde 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 401); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Apartamentos",
+      "description": "CRUD y asignacion de residentes.",
+      "item": [
+        {
+          "name": "Crear apartamento (admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/apartment/create",
+              "host": ["{{baseUrl}}"],
+              "path": ["apartment", "create"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tower\": \"QA\",\n  \"number\": \"{{runId}}\",\n  \"floor\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Crear apartamento (admin): responde 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"devuelve el id\", () => pm.expect(b.id).to.be.a(\"number\"));",
+                  "pm.collectionVariables.set(\"aptId\", b.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Crear apartamento duplicado en la torre",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/apartment/create",
+              "host": ["{{baseUrl}}"],
+              "path": ["apartment", "create"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tower\": \"QA\",\n  \"number\": \"{{runId}}\",\n  \"floor\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Crear apartamento duplicado en la torre: responde 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 409); pm.expect(b).to.have.property(\"requestId\"); });",
+                  "pm.test(\"errorCode APARTMENT-001\", () => pm.expect(pm.response.json().errorCode).to.eql(\"APARTMENT-001\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Crear apartamento con piso invalido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/apartment/create",
+              "host": ["{{baseUrl}}"],
+              "path": ["apartment", "create"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tower\": \"QA\",\n  \"number\": \"x{{runId}}\",\n  \"floor\": \"abc\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Crear apartamento con piso invalido: responde 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 400); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Crear apartamento como residente (sin permiso)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{residentToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/apartment/create",
+              "host": ["{{baseUrl}}"],
+              "path": ["apartment", "create"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tower\": \"QA\",\n  \"number\": \"r{{runId}}\",\n  \"floor\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Crear apartamento como residente (sin permiso): responde 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 403); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar apartamentos con busqueda",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/apartment/list?search={{runId}}&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["apartment", "list"],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "{{runId}}"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Listar apartamentos con busqueda: responde 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"la lista incluye el apartamento creado\", () => { pm.expect(b.items).to.be.an(\"array\"); pm.expect(b.items.some((a) => a.id === Number(pm.collectionVariables.get(\"aptId\")))).to.eql(true); });",
+                  "pm.test(\"trae total, page y limit\", () => { pm.expect(b).to.have.keys(\"items\", \"total\", \"page\", \"limit\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Editar apartamento",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/apartment/update/{{aptId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["apartment", "update", "{{aptId}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tower\": \"QA\",\n  \"number\": \"{{runId}}\",\n  \"floor\": 4,\n  \"isActive\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Editar apartamento: responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Editar apartamento inexistente",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/apartment/update/99999999",
+              "host": ["{{baseUrl}}"],
+              "path": ["apartment", "update", "99999999"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tower\": \"QA\",\n  \"number\": \"zz{{runId}}\",\n  \"floor\": 1,\n  \"isActive\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Editar apartamento inexistente: responde 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 404); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar roles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/role/get-all",
+              "host": ["{{baseUrl}}"],
+              "path": ["role", "get-all"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Listar roles: responde 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json(); const role = b.find((r) => r.key === \"resident\");",
+                  "pm.test(\"existe el rol resident\", () => pm.expect(role).to.be.an(\"object\"));",
+                  "pm.collectionVariables.set(\"residentRoleId\", role.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Crear un usuario residente de prueba",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/user/create-user",
+              "host": ["{{baseUrl}}"],
+              "path": ["user", "create-user"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Residente QA\",\n  \"nickName\": \"qa.{{runId}}\",\n  \"email\": \"qa.{{runId}}@example.com\",\n  \"roleId\": {{residentRoleId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Crear un usuario residente de prueba: responde 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"devuelve el id\", () => pm.expect(b.id).to.be.a(\"number\"));",
+                  "pm.collectionVariables.set(\"qaUserId\", b.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Residentes disponibles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/apartment/available-residents",
+              "host": ["{{baseUrl}}"],
+              "path": ["apartment", "available-residents"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Residentes disponibles: responde 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json(); const list = Array.isArray(b) ? b : b.items;",
+                  "pm.test(\"el residente de prueba esta libre\", () => pm.expect(list.some((u) => (u.userId ?? u.id) === Number(pm.collectionVariables.get(\"qaUserId\")))).to.eql(true));",
+                  "pm.collectionVariables.set(\"freeResidentId\", Number(pm.collectionVariables.get('qaUserId')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Asignar residente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/apartment/{{aptId}}/residents",
+              "host": ["{{baseUrl}}"],
+              "path": ["apartment", "{{aptId}}", "residents"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": {{freeResidentId}},\n  \"relation\": \"tenant\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Asignar residente: responde 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Asignar el mismo residente otra vez",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/apartment/{{aptId}}/residents",
+              "host": ["{{baseUrl}}"],
+              "path": ["apartment", "{{aptId}}", "residents"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": {{freeResidentId}},\n  \"relation\": \"tenant\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Asignar el mismo residente otra vez: responde 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 409); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Quitar residente",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/apartment/{{aptId}}/residents/{{freeResidentId}}",
+              "host": ["{{baseUrl}}"],
+              "path": [
+                "apartment",
+                "{{aptId}}",
+                "residents",
+                "{{freeResidentId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Quitar residente: responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Visitas",
+      "description": "Anuncio por el residente, ingreso y salida por porteria.",
+      "item": [
+        {
+          "name": "Anunciar visita de hoy (residente)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{residentToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/visit/create",
+              "host": ["{{baseUrl}}"],
+              "path": ["visit", "create"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"visitorName\": \"Visitante QA\",\n  \"visitorDocument\": \"QA{{runId}}\",\n  \"visitDate\": \"{{today}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Anunciar visita de hoy (residente): responde 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.collectionVariables.set(\"visitTodayId\", b.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Anunciar visita con fecha pasada",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{residentToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/visit/create",
+              "host": ["{{baseUrl}}"],
+              "path": ["visit", "create"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"visitorName\": \"Visitante QA\",\n  \"visitorDocument\": \"QA{{runId}}\",\n  \"visitDate\": \"{{yesterday}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Anunciar visita con fecha pasada: responde 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 400); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Anunciar visita sin nombre",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{residentToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/visit/create",
+              "host": ["{{baseUrl}}"],
+              "path": ["visit", "create"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"visitorDocument\": \"QA{{runId}}\",\n  \"visitDate\": \"{{today}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Anunciar visita sin nombre: responde 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 400); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Registrar ingreso (porteria)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{porterToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/visit/{{visitTodayId}}/check-in",
+              "host": ["{{baseUrl}}"],
+              "path": ["visit", "{{visitTodayId}}", "check-in"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Registrar ingreso (porteria): responde 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Registrar ingreso otra vez",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{porterToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/visit/{{visitTodayId}}/check-in",
+              "host": ["{{baseUrl}}"],
+              "path": ["visit", "{{visitTodayId}}", "check-in"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Registrar ingreso otra vez: responde 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 409); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar visitas dentro ahora (porteria)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{porterToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/visit/list?status=inside&limit=50",
+              "host": ["{{baseUrl}}"],
+              "path": ["visit", "list"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "inside"
+                },
+                {
+                  "key": "limit",
+                  "value": "50"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Listar visitas dentro ahora (porteria): responde 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"la visita aparece como dentro\", () => pm.expect(pm.response.json().items.some((v) => v.id === Number(pm.collectionVariables.get(\"visitTodayId\")))).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Registrar salida (porteria)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{porterToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/visit/{{visitTodayId}}/check-out",
+              "host": ["{{baseUrl}}"],
+              "path": ["visit", "{{visitTodayId}}", "check-out"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Registrar salida (porteria): responde 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Residente intenta borrar una visita que ya salio",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{residentToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/visit/{{visitTodayId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["visit", "{{visitTodayId}}"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Residente intenta borrar una visita que ya salio: responde 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 409); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Anunciar visita para manana (residente)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{residentToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/visit/create",
+              "host": ["{{baseUrl}}"],
+              "path": ["visit", "create"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"visitorName\": \"Visitante QA\",\n  \"visitorDocument\": \"QB{{runId}}\",\n  \"visitDate\": \"{{tomorrow}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Anunciar visita para manana (residente): responde 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.collectionVariables.set(\"visitFutureId\", b.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ingreso de una visita que no es de hoy",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{porterToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/visit/{{visitFutureId}}/check-in",
+              "host": ["{{baseUrl}}"],
+              "path": ["visit", "{{visitFutureId}}", "check-in"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ingreso de una visita que no es de hoy: responde 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 409); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Residente intenta registrar un ingreso (sin permiso)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{residentToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/visit/{{visitFutureId}}/check-in",
+              "host": ["{{baseUrl}}"],
+              "path": ["visit", "{{visitFutureId}}", "check-in"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Residente intenta registrar un ingreso (sin permiso): responde 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 403); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cancelar visita (residente)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{residentToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/visit/{{visitFutureId}}/cancel",
+              "host": ["{{baseUrl}}"],
+              "path": ["visit", "{{visitFutureId}}", "cancel"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Cancelar visita (residente): responde 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ingreso de una visita cancelada",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{porterToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/visit/{{visitFutureId}}/check-in",
+              "host": ["{{baseUrl}}"],
+              "path": ["visit", "{{visitFutureId}}", "check-in"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ingreso de una visita cancelada: responde 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 409); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Residente borra su visita cancelada",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{residentToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/visit/{{visitFutureId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["visit", "{{visitFutureId}}"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Residente borra su visita cancelada: responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Administrador borra la visita que ya salio",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/visit/{{visitTodayId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["visit", "{{visitTodayId}}"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Administrador borra la visita que ya salio: responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. Zonas comunes y reservas",
+      "description": "Zonas, reservas sin cruces y aprobacion.",
+      "item": [
+        {
+          "name": "Crear zona comun (admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/common-area/create",
+              "host": ["{{baseUrl}}"],
+              "path": ["common-area", "create"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Zona QA {{runId}}\",\n  \"description\": \"Zona de pruebas\",\n  \"capacity\": 10,\n  \"openTime\": \"08:00\",\n  \"closeTime\": \"20:00\",\n  \"requiresApproval\": true,\n  \"isActive\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Crear zona comun (admin): responde 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.collectionVariables.set(\"areaId\", b.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Crear zona con cierre antes de la apertura",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/common-area/create",
+              "host": ["{{baseUrl}}"],
+              "path": ["common-area", "create"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Zona mala {{runId}}\",\n  \"capacity\": 10,\n  \"openTime\": \"20:00\",\n  \"closeTime\": \"08:00\",\n  \"requiresApproval\": false,\n  \"isActive\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Crear zona con cierre antes de la apertura: responde 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 400); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Editar zona comun",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/common-area/update/{{areaId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["common-area", "update", "{{areaId}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Zona QA {{runId}}\",\n  \"description\": \"Zona editada\",\n  \"capacity\": 12,\n  \"openTime\": \"08:00\",\n  \"closeTime\": \"20:00\",\n  \"requiresApproval\": true,\n  \"isActive\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Editar zona comun: responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar zonas comunes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{residentToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/common-area/list",
+              "host": ["{{baseUrl}}"],
+              "path": ["common-area", "list"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Listar zonas comunes: responde 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"la zona creada aparece\", () => { const b = pm.response.json(); const list = Array.isArray(b) ? b : b.items; pm.expect(list.some((a) => a.id === Number(pm.collectionVariables.get(\"areaId\")))).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reservar la zona (residente)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{residentToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reservation/create",
+              "host": ["{{baseUrl}}"],
+              "path": ["reservation", "create"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"commonAreaId\": {{areaId}},\n  \"date\": \"{{inTwoDays}}\",\n  \"startTime\": \"10:00\",\n  \"endTime\": \"11:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Reservar la zona (residente): responde 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.collectionVariables.set(\"reservationId\", b.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reserva que se cruza con otra",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{residentToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reservation/create",
+              "host": ["{{baseUrl}}"],
+              "path": ["reservation", "create"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"commonAreaId\": {{areaId}},\n  \"date\": \"{{inTwoDays}}\",\n  \"startTime\": \"10:30\",\n  \"endTime\": \"11:30\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Reserva que se cruza con otra: responde 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 409); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reserva fuera del horario de la zona",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{residentToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reservation/create",
+              "host": ["{{baseUrl}}"],
+              "path": ["reservation", "create"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"commonAreaId\": {{areaId}},\n  \"date\": \"{{inTwoDays}}\",\n  \"startTime\": \"21:00\",\n  \"endTime\": \"22:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Reserva fuera del horario de la zona: responde 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 400); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reserva en una fecha pasada",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{residentToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reservation/create",
+              "host": ["{{baseUrl}}"],
+              "path": ["reservation", "create"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"commonAreaId\": {{areaId}},\n  \"date\": \"{{yesterday}}\",\n  \"startTime\": \"10:00\",\n  \"endTime\": \"11:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Reserva en una fecha pasada: responde 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 400); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Residente intenta aprobar su reserva (sin permiso)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{residentToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reservation/{{reservationId}}/approve",
+              "host": ["{{baseUrl}}"],
+              "path": ["reservation", "{{reservationId}}", "approve"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Residente intenta aprobar su reserva (sin permiso): responde 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 403); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Aprobar reserva (admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reservation/{{reservationId}}/approve",
+              "host": ["{{baseUrl}}"],
+              "path": ["reservation", "{{reservationId}}", "approve"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Aprobar reserva (admin): responde 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Aprobar una reserva ya aprobada",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reservation/{{reservationId}}/approve",
+              "host": ["{{baseUrl}}"],
+              "path": ["reservation", "{{reservationId}}", "approve"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Aprobar una reserva ya aprobada: responde 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 409); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cancelar reserva (residente)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{residentToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reservation/{{reservationId}}/cancel",
+              "host": ["{{baseUrl}}"],
+              "path": ["reservation", "{{reservationId}}", "cancel"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Cancelar reserva (residente): responde 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Borrar reserva cancelada (admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reservation/{{reservationId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["reservation", "{{reservationId}}"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Borrar reserva cancelada (admin): responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5. Incidencias",
+      "description": "Reporte, estados, comentarios y alcance por dueno.",
+      "item": [
+        {
+          "name": "Reportar incidencia (residente)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{residentToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/incident/create",
+              "host": ["{{baseUrl}}"],
+              "path": ["incident", "create"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Fuga QA {{runId}}\",\n  \"description\": \"Fuga de agua en el pasillo\",\n  \"priority\": \"high\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Reportar incidencia (residente): responde 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.collectionVariables.set(\"incidentId\", b.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reportar incidencia sin titulo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{residentToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/incident/create",
+              "host": ["{{baseUrl}}"],
+              "path": ["incident", "create"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Sin titulo\",\n  \"priority\": \"low\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Reportar incidencia sin titulo: responde 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 400); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reportar incidencia con prioridad invalida",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{residentToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/incident/create",
+              "host": ["{{baseUrl}}"],
+              "path": ["incident", "create"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Mala\",\n  \"description\": \"x\",\n  \"priority\": \"urgente\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Reportar incidencia con prioridad invalida: responde 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 400); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Editar incidencia (residente, dueno)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{residentToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/incident/update/{{incidentId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["incident", "update", "{{incidentId}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Fuga QA {{runId}} editada\",\n  \"description\": \"Fuga de agua en el pasillo\",\n  \"priority\": \"medium\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Editar incidencia (residente, dueno): responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ver el detalle (admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/incident/{{incidentId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["incident", "{{incidentId}}"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ver el detalle (admin): responde 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"estado open y comentarios vacios\", () => { pm.expect(b.status).to.eql(\"open\"); pm.expect(b.comments).to.be.an(\"array\").that.is.empty; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Portero no ve una incidencia ajena",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{porterToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/incident/{{incidentId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["incident", "{{incidentId}}"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Portero no ve una incidencia ajena: responde 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 404); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Pasar a en progreso (admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/incident/{{incidentId}}/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["incident", "{{incidentId}}", "status"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"in_progress\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Pasar a en progreso (admin): responde 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Transicion no permitida (de en progreso a cerrada)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/incident/{{incidentId}}/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["incident", "{{incidentId}}", "status"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"closed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Transicion no permitida (de en progreso a cerrada): responde 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 409); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Residente intenta cambiar el estado (sin permiso)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{residentToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/incident/{{incidentId}}/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["incident", "{{incidentId}}", "status"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"resolved\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Residente intenta cambiar el estado (sin permiso): responde 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 403); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Comentar (residente)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{residentToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/incident/{{incidentId}}/comment",
+              "host": ["{{baseUrl}}"],
+              "path": ["incident", "{{incidentId}}", "comment"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"body\": \"Sigue goteando\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Comentar (residente): responde 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Comentar sin texto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{residentToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/incident/{{incidentId}}/comment",
+              "host": ["{{baseUrl}}"],
+              "path": ["incident", "{{incidentId}}", "comment"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"body\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Comentar sin texto: responde 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 400); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Marcar como resuelta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/incident/{{incidentId}}/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["incident", "{{incidentId}}", "status"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"resolved\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Marcar como resuelta: responde 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cerrar incidencia",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/incident/{{incidentId}}/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["incident", "{{incidentId}}", "status"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"closed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Cerrar incidencia: responde 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Comentar en una incidencia cerrada",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{residentToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/incident/{{incidentId}}/comment",
+              "host": ["{{baseUrl}}"],
+              "path": ["incident", "{{incidentId}}", "comment"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"body\": \"Gracias\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Comentar en una incidencia cerrada: responde 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 409); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar incidencias cerradas (admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/incident/list?status=closed&search={{runId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["incident", "list"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "closed"
+                },
+                {
+                  "key": "search",
+                  "value": "{{runId}}"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Listar incidencias cerradas (admin): responde 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"incluye la incidencia\", () => pm.expect(pm.response.json().items.some((i) => i.id === Number(pm.collectionVariables.get(\"incidentId\")))).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Borrar incidencia cerrada (admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/incident/{{incidentId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["incident", "{{incidentId}}"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Borrar incidencia cerrada (admin): responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ver una incidencia ya borrada",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/incident/{{incidentId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["incident", "{{incidentId}}"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ver una incidencia ya borrada: responde 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 404); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6. Panel de inicio",
+      "description": "Resumen por rol.",
+      "item": [
+        {
+          "name": "Resumen del administrador",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/dashboard/summary",
+              "host": ["{{baseUrl}}"],
+              "path": ["dashboard", "summary"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Resumen del administrador: responde 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"trae las cuatro secciones\", () => pm.expect(b).to.include.all.keys(\"visits\", \"reservations\", \"incidents\", \"apartments\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Resumen de porteria (sin apartamentos)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{porterToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/dashboard/summary",
+              "host": ["{{baseUrl}}"],
+              "path": ["dashboard", "summary"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Resumen de porteria (sin apartamentos): responde 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"no trae la seccion de apartamentos\", () => { pm.expect(b).to.include.all.keys(\"visits\", \"reservations\", \"incidents\"); pm.expect(b).to.not.have.property(\"apartments\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Resumen sin token",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/dashboard/summary",
+              "host": ["{{baseUrl}}"],
+              "path": ["dashboard", "summary"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Resumen sin token: responde 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 401); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "7. Limpieza",
+      "description": "Borra lo que creo la coleccion; permite ejecutarla varias veces.",
+      "item": [
+        {
+          "name": "Borrar zona comun",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/common-area/{{areaId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["common-area", "{{areaId}}"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Borrar zona comun: responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Borrar apartamento",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/apartment/{{aptId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["apartment", "{{aptId}}"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Borrar apartamento: responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Borrar el usuario de prueba",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/user/{{qaUserId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["user", "{{qaUserId}}"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Borrar el usuario de prueba: responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Borrar apartamento ya borrado",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/apartment/{{aptId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["apartment", "{{aptId}}"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Borrar apartamento ya borrado: responde 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 404); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
