@@ -105,7 +105,7 @@ export class AuthenticationService {
     if (userId === null) return false;
     const user = await this.userService.findById(userId);
     if (!user || !(await this.codeSmsService.verifyCode(user.id, code))) {
-      await this.recoveryTicketService.registerFailure(credentialIdentifier, userId);
+      await this.recoveryTicketService.registerFailure(credentialIdentifier);
       return false;
     }
     // The ticket works once: of two simultaneous right codes only one gets a session.

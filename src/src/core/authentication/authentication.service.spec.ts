@@ -202,7 +202,7 @@ describe('AuthenticationService', () => {
       codeSmsService.verifyCode.mockResolvedValue(false);
 
       await expect(service.verifyCode('ticket', '000000')).resolves.toBe(false);
-      expect(recoveryTicketService.registerFailure).toHaveBeenCalledWith('ticket', 1);
+      expect(recoveryTicketService.registerFailure).toHaveBeenCalledWith('ticket');
       expect(recoveryTicketService.consume).not.toHaveBeenCalled();
     });
 

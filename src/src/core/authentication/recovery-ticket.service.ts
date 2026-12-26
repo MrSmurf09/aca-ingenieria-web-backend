@@ -24,6 +24,16 @@ if attempts > tonumber(ARGV[1]) then return 0 end
 return 1
 `;
 
+// Reserves one of the account's attempts of the window BEFORE the code is checked, in one atomic step, so parallel
+// requests with different tickets cannot evaluate more codes than the budget. The window starts at the first attempt.
+// Answers 1 when the attempt is granted, 0 when the account spent its budget.
+const RESERVE_USER_ATTEMPT_SCRIPT = `
+local attempts = redis.call('INCR', KEYS[1])
+if attempts == 1 then redis.call('EXPIRE', KEYS[1], tonumber(ARGV[2])) end
+if attempts > tonumber(ARGV[1]) then return 0 end
+return 1
+`;
+
 // After a wrong code: deletes the ticket once every attempt is spent. Never creates a key that expired.
 const REGISTER_FAILURE_SCRIPT = `
 if redis.call('EXISTS', KEYS[1]) == 0 then return 0 end
@@ -39,8 +49,8 @@ const TICKET_TTL_SECONDS = CONSTANTS_CODE_SMS.CODE_TTL_MINUTES * 60;
  * travel there: it is random and opaque, so it neither tells whether the email exists nor leaks an account id. Only its
  * SHA-256 lives in Redis. It lives as long as the emailed code, works once and dies at the fifth wrong code. The ticket
  * is generated before anyone looks the account up and only stored for a real, active account, so an unknown email gets
- * a ticket that looks the same and points to nothing. On top of the per-ticket limit, an account tolerates a few wrong
- * codes per hour across all its tickets. Redis errors propagate: fail closed.
+ * a ticket that looks the same and points to nothing. On top of the per-ticket limit, an account tolerates a few attempts
+ * per hour across all its tickets. Redis errors propagate: fail closed.
  */
 @Injectable()
 export class RecoveryTicketService {
@@ -67,15 +77,20 @@ export class RecoveryTicketService {
     const stored = await this.redis.hgetall(key);
     if (!stored.userId) return null;
     const userId = Number(stored.userId);
-    // The account spent its budget of wrong codes: no ticket, old or new, can try more until the window passes.
-    const failures = Number(await this.redis.get(this.failuresKeyOf(userId)));
-    return failures >= RECOVERY_USER_MAX_FAILURES ? null : userId;
+    // The account spent its budget of attempts: no ticket, old or new, can try more until the window passes.
+    const reserved = await this.redis.eval(
+      RESERVE_USER_ATTEMPT_SCRIPT,
+      1,
+      this.failuresKeyOf(userId),
+      RECOVERY_USER_MAX_FAILURES,
+      RECOVERY_USER_FAILURES_WINDOW_SECONDS
+    );
+    return reserved === 1 ? userId : null;
   }
 
-  async registerFailure(ticket: string, userId: number): Promise<void> {
+  // The account's attempt was already counted by `startAttempt`; this only burns the ticket once its attempts are spent.
+  async registerFailure(ticket: string): Promise<void> {
     await this.redis.eval(REGISTER_FAILURE_SCRIPT, 1, this.keyOf(ticket), RECOVERY_TICKET_MAX_ATTEMPTS);
-    const key = this.failuresKeyOf(userId);
-    await this.redis.multi().incr(key).expire(key, RECOVERY_USER_FAILURES_WINDOW_SECONDS, 'NX').exec();
   }
 
   // After a right code the account starts over.
