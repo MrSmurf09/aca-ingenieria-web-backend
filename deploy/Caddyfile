@@ -1,0 +1,13 @@
+# Public entry point (ports 80 and 443). Caddy gets and renews the Let's Encrypt certificate for SITE_ADDRESS by itself.
+# One origin for the whole app: /api goes to the backend, everything else to the static frontend.
+{$SITE_ADDRESS} {
+	encode gzip
+
+	handle /api/* {
+		reverse_proxy backend:8080
+	}
+
+	handle {
+		reverse_proxy web:8080
+	}
+}
