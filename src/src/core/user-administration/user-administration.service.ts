@@ -10,6 +10,7 @@ import { ArgonService } from '../../common/service/argon2.service';
 import { EmailQueueService } from '../../common/queue/email-queue.service';
 import { UserService } from '../../repositories/user/user.service';
 import { RoleService } from '../../repositories/role/role.service';
+import { ApartmentResidentService } from '../../repositories/apartment-resident/apartment-resident.service';
 import { RefreshTokenService } from '../../repositories/refresh-token/refresh-token.service';
 import { PermissionsCacheService } from '../../common/service/permissions-cache.service';
 import { PermissionsResolverService } from '../permissions-resolver/permissions-resolver.service';
@@ -38,6 +39,7 @@ export class UserAdministrationService {
     private readonly roleService: RoleService,
     private readonly argonService: ArgonService,
     private readonly refreshTokenService: RefreshTokenService,
+    private readonly apartmentResidentService: ApartmentResidentService,
     private readonly emailQueueService: EmailQueueService,
     private readonly permissionsCacheService: PermissionsCacheService,
     private readonly permissionsResolverService: PermissionsResolverService
@@ -97,6 +99,7 @@ export class UserAdministrationService {
     }
 
     await this.refreshTokenService.revokeAllForUser(id);
+    await this.apartmentResidentService.unassignAllForUser(id);
     await this.permissionsCacheService.invalidateUser(id);
     return true;
   }

@@ -44,6 +44,12 @@ export class ApartmentResidentService {
     }
   }
 
+  // The person left the system: nothing may keep them in an apartment (the list would try to read a deleted user).
+  async unassignAllForUser(userId: number): Promise<void> {
+    const link = await this.repository.findById({ userId });
+    if (link) await this.repository.delete({ id: link.id });
+  }
+
   async unassign(apartmentId: number, userId: number): Promise<void> {
     const link = await this.repository.findById({ apartmentId, userId });
     if (!link) throw new AppException(ERRORS.notAssigned, HttpStatus.NOT_FOUND);

@@ -121,4 +121,15 @@ describe('Apartments and residents (integration)', () => {
       .expect(404);
     await create().expect(201);
   });
+
+  it('still lists the apartments after a resident user is deleted and frees the apartment', async () => {
+    const id = await createId();
+    await assign(id, ids['resident']).expect(201);
+    await request(server()).delete(`/api/v1/user/${ids['resident']}`).set(as('admin')).expect(200);
+
+    const list = await request(server()).get(url('list')).set(as('admin')).expect(200);
+
+    const { items } = list.body as { items: { id: number; residents: unknown[] }[] };
+    expect(items.find((apartment) => apartment.id === id)?.residents).toEqual([]);
+  });
 });
