@@ -18,7 +18,7 @@ Plantilla base para APIs REST con NestJS: TypeScript, TypeORM y PostgreSQL, con 
 | Auth         | JWT (Passport) y hash de contraseñas con argon2                             |
 | Docs de API  | OpenAPI (`@nestjs/swagger`) renderizado por Scalar, tras un login de sesión |
 | Logs         | Winston (archivos y consola en `local`, JSON por stdout en el resto)        |
-| Herramientas | mise, lefthook                                                      |
+| Herramientas | mise, lefthook                                                              |
 
 Las versiones exactas están fijadas en `mise.toml` y `src/package.json`.
 
@@ -95,7 +95,7 @@ Todas las rutas viven bajo el prefijo `/api/v1`. Las rutas marcadas con candado 
 | ------ | ----------------------------------- | ------------------------------------------------------------ | ---- |
 | `GET`  | `/health`                           | Probe de liveness                                            |      |
 | `GET`  | `/ready`                            | Probe de readiness (revisa la BD)                            |      |
-| `POST` | `/authentication/validate-email`    | Comprueba si un correo existe                                |      |
+| `POST` | `/authentication/validate-email`    | Inicia la recuperación: siempre responde un ticket           |      |
 | `POST` | `/authentication/verification-code` | Verifica un código y entrega una sesión                      |      |
 | `POST` | `/authentication/login`             | Inicia sesión (access y refresh token)                       |      |
 | `POST` | `/authentication/mfa`               | Termina un login con el segundo factor                       |      |

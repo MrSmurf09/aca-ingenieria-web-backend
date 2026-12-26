@@ -149,7 +149,7 @@ describe('Email queue (integration)', () => {
 
     const response = await requestCode(user.email).expect(201);
 
-    expect(response.body).toMatchObject({ userExist: true });
+    expect(Object.keys(response.body as object)).toEqual(['credential']);
     expect(errors).toHaveBeenCalled();
     expect(sentEmails).toHaveLength(0);
   });

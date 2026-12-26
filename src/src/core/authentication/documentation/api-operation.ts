@@ -1,7 +1,8 @@
 export const API_OPERATION = {
   VALIDATE_EMAIL: {
-    summary: 'Validate email address',
-    description: 'This endpoint checks if an email address is valid and available for registration.',
+    summary: 'Start password recovery',
+    description:
+      'Emails a verification code when the address belongs to an active account and always answers an opaque ticket to send as the credential-identifier header of verification-code. The answer is the same for an unknown address, so it never reveals whether an account exists.',
   },
   VERIFICATION_CODE: {
     summary: 'Send verification code',

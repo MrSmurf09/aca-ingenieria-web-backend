@@ -46,6 +46,13 @@ describe('AuthenticationService', () => {
   };
   const userMfaService = { isEnrolled: vi.fn().mockResolvedValue(false), verifySecondFactor: vi.fn() };
   const environmentService = { getBoolean: vi.fn().mockReturnValue(false) };
+  const recoveryTicketService = {
+    issue: vi.fn(),
+    decoy: vi.fn().mockReturnValue('decoy-ticket'),
+    startAttempt: vi.fn(),
+    registerFailure: vi.fn(),
+    consume: vi.fn(),
+  };
 
   const service = new AuthenticationService(
     userService as never,
@@ -57,7 +64,8 @@ describe('AuthenticationService', () => {
     refreshTokenService as never,
     mfaChallengeService as never,
     userMfaService as never,
-    environmentService as never
+    environmentService as never,
+    recoveryTicketService as never
   );
 
   beforeEach(() => {
@@ -126,14 +134,76 @@ describe('AuthenticationService', () => {
     });
   });
 
+  describe('validateEmail', () => {
+    it('sends a code and answers a real ticket for an active account', async () => {
+      userService.findByEmail.mockResolvedValue(user);
+      recoveryTicketService.issue.mockResolvedValue('real-ticket');
+
+      await expect(service.validateEmail('user@example.com')).resolves.toEqual({ credential: 'real-ticket' });
+      expect(codeSmsService.createCode).toHaveBeenCalledWith(1, expect.any(String));
+      expect(emailQueueService.enqueue).toHaveBeenCalledTimes(1);
+      expect(recoveryTicketService.issue).toHaveBeenCalledWith(1);
+    });
+
+    it('answers the same shape and sends nothing for an unknown email', async () => {
+      userService.findByEmail.mockResolvedValue(null);
+
+      await expect(service.validateEmail('nobody@example.com')).resolves.toEqual({ credential: 'decoy-ticket' });
+      expect(codeSmsService.createCode).not.toHaveBeenCalled();
+      expect(emailQueueService.enqueue).not.toHaveBeenCalled();
+      expect(recoveryTicketService.issue).not.toHaveBeenCalled();
+    });
+
+    it('answers the same shape and sends nothing for a disabled account', async () => {
+      userService.findByEmail.mockResolvedValue({ ...user, isState: false });
+
+      await expect(service.validateEmail('disabled@example.com')).resolves.toEqual({ credential: 'decoy-ticket' });
+      expect(emailQueueService.enqueue).not.toHaveBeenCalled();
+    });
+  });
+
   describe('verifyCode', () => {
-    it('opens an otp session when the code is right and consumes it', async () => {
+    it('opens an otp session when the code is right and consumes the ticket and the code', async () => {
+      recoveryTicketService.startAttempt.mockResolvedValue(1);
+      recoveryTicketService.consume.mockResolvedValue(true);
       userService.findById.mockResolvedValue(user);
       codeSmsService.verifyCode.mockResolvedValue(true);
 
-      await expect(service.verifyCode('MQ==', '123456')).resolves.toMatchObject({ refreshToken: 'refresh-token' });
+      await expect(service.verifyCode('ticket', '123456')).resolves.toMatchObject({ refreshToken: 'refresh-token' });
       expect(jsonWebTokenService.getJwtToken).toHaveBeenCalledWith({ id: 1 }, 'otp');
       expect(codeSmsService.deleteCodes).toHaveBeenCalledWith(1);
+      expect(recoveryTicketService.consume).toHaveBeenCalledWith('ticket');
+    });
+
+    it('answers false for an unknown, expired or decoy ticket without touching the code', async () => {
+      recoveryTicketService.startAttempt.mockResolvedValue(null);
+
+      await expect(service.verifyCode('decoy-ticket', '123456')).resolves.toBe(false);
+      expect(codeSmsService.verifyCode).not.toHaveBeenCalled();
+    });
+
+    it('counts a wrong code against the ticket', async () => {
+      recoveryTicketService.startAttempt.mockResolvedValue(1);
+      userService.findById.mockResolvedValue(user);
+      codeSmsService.verifyCode.mockResolvedValue(false);
+
+      await expect(service.verifyCode('ticket', '000000')).resolves.toBe(false);
+      expect(recoveryTicketService.registerFailure).toHaveBeenCalledWith('ticket');
+      expect(recoveryTicketService.consume).not.toHaveBeenCalled();
+    });
+
+    it('lets only one of two simultaneous right codes through', async () => {
+      recoveryTicketService.startAttempt.mockResolvedValue(1);
+      recoveryTicketService.consume.mockResolvedValue(false);
+      userService.findById.mockResolvedValue(user);
+      codeSmsService.verifyCode.mockResolvedValue(true);
+
+      await expect(service.verifyCode('ticket', '123456')).resolves.toBe(false);
+      expect(jsonWebTokenService.getJwtToken).not.toHaveBeenCalled();
+    });
+
+    it('rejects a missing credential-identifier header', async () => {
+      await expect(service.verifyCode(undefined, '123456')).rejects.toBeDefined();
     });
   });
 

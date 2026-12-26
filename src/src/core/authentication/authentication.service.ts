@@ -13,6 +13,7 @@ import { CodeSmsService } from '../../repositories/code-sms/code-sms.service';
 import { RefreshTokenService } from '../../repositories/refresh-token/refresh-token.service';
 import { UserMfaService } from '../../repositories/user-mfa/user-mfa.service';
 import { MfaChallengeService } from '../mfa/mfa-challenge.service';
+import { RecoveryTicketService } from './recovery-ticket.service';
 
 // interface
 import { MfaFirstFactor, MfaRequiredResponse } from '../mfa/mfa.interface';
@@ -50,7 +51,8 @@ export class AuthenticationService {
     private readonly refreshTokenService: RefreshTokenService,
     private readonly mfaChallengeService: MfaChallengeService,
     private readonly userMfaService: UserMfaService,
-    private readonly environmentService: EnvironmentService
+    private readonly environmentService: EnvironmentService,
+    private readonly recoveryTicketService: RecoveryTicketService
   ) {}
 
   getRandomCode(): string {
@@ -66,26 +68,33 @@ export class AuthenticationService {
 
   async validateEmail(email: string) {
     const user = await this.userService.findByEmail(email);
-    // A disabled account gets no code and the same answer as an unknown email.
-    if (!user?.isState) return false;
+    // An unknown email and a disabled account get no code and the same answer as a real account: a ticket that looks the
+    // same and points to nothing. The answer never tells whether an account exists.
+    if (!user?.isState) return { credential: this.recoveryTicketService.decoy() };
     const code = this.getRandomCode();
     await this.codeSmsService.createCode(user.id, code);
-    const credential = this.base64Service.encodeBase64(user.id.toString());
     await this.emailQueueService.enqueue(
       CONSTANTS_NODEMAILER.templateSendCode,
       user.email,
       { code, name: user.name, minutes: CONSTANTS_CODE_SMS.CODE_TTL_MINUTES },
       CONSTANTS_CODE_SMS.CODE_TTL_MINUTES
     );
-    return { userExist: true, credential };
+    return { credential: await this.recoveryTicketService.issue(user.id) };
   }
 
   async verifyCode(credentialIdentifier: string | undefined, code: string) {
     if (!credentialIdentifier)
       throw new AppException(CONSTANTS_GLOBAL_ERROR.credentialIdentifier, HttpStatus.BAD_REQUEST);
-    const id = Number(this.base64Service.decodeBase64(credentialIdentifier));
-    const user = await this.userService.findById(id);
-    if (!user || !(await this.codeSmsService.verifyCode(user.id, code))) return false;
+    // A ticket that is unknown, expired, used up or a decoy answers like a wrong code.
+    const userId = await this.recoveryTicketService.startAttempt(credentialIdentifier);
+    if (userId === null) return false;
+    const user = await this.userService.findById(userId);
+    if (!user || !(await this.codeSmsService.verifyCode(user.id, code))) {
+      await this.recoveryTicketService.registerFailure(credentialIdentifier);
+      return false;
+    }
+    // The ticket works once: of two simultaneous right codes only one gets a session.
+    if (!(await this.recoveryTicketService.consume(credentialIdentifier))) return false;
     await this.codeSmsService.deleteCodes(user.id);
     // A code issued before the account was disabled must not open a session: false, like a wrong code.
     if (!user.isState) return false;

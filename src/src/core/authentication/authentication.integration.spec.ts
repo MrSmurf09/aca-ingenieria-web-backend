@@ -19,6 +19,9 @@ interface Session {
   refreshToken: string;
 }
 
+// A recovery ticket: 32 random bytes in base64url.
+const TICKET_PATTERN = /^[A-Za-z0-9_-]{43}$/;
+
 describe('Authentication (integration)', () => {
   let app: INestApplication;
   let dataSource: DataSource;
@@ -135,7 +138,8 @@ describe('Authentication (integration)', () => {
 
         const response = await request(server()).post(url(ENDPOINTS.VALIDATE_EMAIL)).send({ email }).expect(201);
 
-        expect(response.text).toBe('false');
+        expect(Object.keys(response.body as object)).toEqual(['credential']);
+        expect((response.body as { credential: string }).credential).toMatch(TICKET_PATTERN);
         await new Promise((resolve) => setTimeout(resolve, 300));
         expect(sentEmails).toHaveLength(0);
       });
@@ -211,9 +215,64 @@ describe('Authentication (integration)', () => {
         .send({ email: 'nobody@example.com' })
         .expect(201);
 
-      expect(response.text).toBe('false');
+      expect(Object.keys(response.body as object)).toEqual(['credential']);
+      expect((response.body as { credential: string }).credential).toMatch(TICKET_PATTERN);
       await new Promise((resolve) => setImmediate(resolve));
       expect(sentEmails).toHaveLength(0);
+    });
+
+    it('answers an existing and an unknown email with the same shape and no id (no account enumeration)', async () => {
+      const { id, email } = await insertUser(dataSource);
+
+      const known = await request(server()).post(url(ENDPOINTS.VALIDATE_EMAIL)).send({ email }).expect(201);
+      const unknown = await request(server())
+        .post(url(ENDPOINTS.VALIDATE_EMAIL))
+        .send({ email: 'nobody@example.com' })
+        .expect(201);
+
+      for (const response of [known, unknown]) {
+        expect(Object.keys(response.body as object)).toEqual(['credential']);
+        expect((response.body as { credential: string }).credential).toMatch(TICKET_PATTERN);
+      }
+      const { credential } = known.body as { credential: string };
+      expect(Buffer.from(credential, 'base64').toString()).not.toBe(String(id));
+    });
+
+    it('answers false when a code is checked with the ticket of an unknown email', async () => {
+      const unknown = await request(server())
+        .post(url(ENDPOINTS.VALIDATE_EMAIL))
+        .send({ email: 'nobody@example.com' })
+        .expect(201);
+      const { credential } = unknown.body as { credential: string };
+
+      const response = await request(server())
+        .post(url(ENDPOINTS.VERIFICATION_CODE))
+        .set('credential-identifier', credential)
+        .send({ code: '123456' })
+        .expect(201);
+
+      expect(response.text).toBe('false');
+    });
+
+    it('kills the ticket after five wrong codes, even for the right code', async () => {
+      const { email } = await insertUser(dataSource);
+      const validation = await request(server()).post(url(ENDPOINTS.VALIDATE_EMAIL)).send({ email }).expect(201);
+      const { credential } = validation.body as { credential: string };
+      await vi.waitFor(() => expect(sentEmails).toHaveLength(1));
+      const { code } = JSON.parse(sentEmails[0].html) as { code: string };
+      const wrong = code === '000000' ? '111111' : '000000';
+      const exchange = (attempt: string) =>
+        request(server())
+          .post(url(ENDPOINTS.VERIFICATION_CODE))
+          .set('credential-identifier', credential)
+          .send({ code: attempt });
+
+      for (let attempt = 0; attempt < 5; attempt += 1) {
+        expect((await exchange(wrong).expect(201)).text).toBe('false');
+      }
+      const lateRightCode = await exchange(code).expect(201);
+
+      expect(lateRightCode.text).toBe('false');
     });
 
     it('answers false for a wrong code and keeps the right one valid', async () => {

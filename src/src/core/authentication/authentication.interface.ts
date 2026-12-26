@@ -5,10 +5,11 @@ import { ApiProperty } from '@nestjs/swagger';
 import { UserResponseDto } from '../../repositories/user/dto/user.controller.dto';
 
 export class ValidateEmailResponse {
-  @ApiProperty({ example: true })
-  userExist!: boolean;
-
-  @ApiProperty({ example: 'ODQ4YWE1ZWQtMjNhMC00NmNjLTg0YjEtYWQ2YWRmM2RlNDYw' })
+  @ApiProperty({
+    description:
+      'Opaque ticket to send as the credential-identifier header of verification-code. The answer is the same whether or not the email belongs to an account.',
+    example: 'k3X9m2Qw0pLr7ZcT5vYb1HnJ8aDfGe4UiOs6RtMyEKA',
+  })
   credential!: string;
 }
 
