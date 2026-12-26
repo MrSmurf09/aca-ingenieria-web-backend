@@ -9,6 +9,9 @@ import {
   RECOVERY_TICKET_BYTES,
   RECOVERY_TICKET_MAX_ATTEMPTS,
   RECOVERY_TICKET_PREFIX,
+  RECOVERY_USER_FAILURES_PREFIX,
+  RECOVERY_USER_FAILURES_WINDOW_SECONDS,
+  RECOVERY_USER_MAX_FAILURES,
 } from '../../common/constants/global/recovery.constants';
 import * as CONSTANTS_CODE_SMS from '../../repositories/code-sms/constants/code-sms.constants.json';
 
@@ -34,27 +37,26 @@ const TICKET_TTL_SECONDS = CONSTANTS_CODE_SMS.CODE_TTL_MINUTES * 60;
 /**
  * The ticket validate-email hands back and verification-code asks for. It replaces the user id in base64 that used to
  * travel there: it is random and opaque, so it neither tells whether the email exists nor leaks an account id. Only its
- * SHA-256 lives in Redis. It lives as long as the emailed code, works once and dies at the fifth wrong code. An unknown
- * or disabled email gets a `decoy()` that looks the same and points to nothing. Redis errors propagate: fail closed.
+ * SHA-256 lives in Redis. It lives as long as the emailed code, works once and dies at the fifth wrong code. The ticket
+ * is generated before anyone looks the account up and only stored for a real, active account, so an unknown email gets
+ * a ticket that looks the same and points to nothing. On top of the per-ticket limit, an account tolerates a few wrong
+ * codes per hour across all its tickets. Redis errors propagate: fail closed.
  */
 @Injectable()
 export class RecoveryTicketService {
   constructor(@Inject(REDIS_CLIENT) private readonly redis: Redis) {}
 
-  async issue(userId: number): Promise<string> {
-    const ticket = this.newToken();
+  newTicket(): string {
+    return randomBytes(RECOVERY_TICKET_BYTES).toString('base64url');
+  }
+
+  async store(ticket: string, userId: number): Promise<void> {
     const key = this.keyOf(ticket);
     await this.redis
       .multi()
       .hset(key, { userId: String(userId), attempts: '0' })
       .expire(key, TICKET_TTL_SECONDS)
       .exec();
-    return ticket;
-  }
-
-  // Same shape as a real ticket, stored nowhere: asking to verify a code with it answers like a wrong code.
-  decoy(): string {
-    return this.newToken();
   }
 
   // Reserves an attempt and answers the user it belongs to, or null when the ticket is unknown, expired or used up.
@@ -63,11 +65,22 @@ export class RecoveryTicketService {
     const granted = await this.redis.eval(RESERVE_ATTEMPT_SCRIPT, 1, key, RECOVERY_TICKET_MAX_ATTEMPTS);
     if (granted !== 1) return null;
     const stored = await this.redis.hgetall(key);
-    return stored.userId ? Number(stored.userId) : null;
+    if (!stored.userId) return null;
+    const userId = Number(stored.userId);
+    // The account spent its budget of wrong codes: no ticket, old or new, can try more until the window passes.
+    const failures = Number(await this.redis.get(this.failuresKeyOf(userId)));
+    return failures >= RECOVERY_USER_MAX_FAILURES ? null : userId;
   }
 
-  async registerFailure(ticket: string): Promise<void> {
+  async registerFailure(ticket: string, userId: number): Promise<void> {
     await this.redis.eval(REGISTER_FAILURE_SCRIPT, 1, this.keyOf(ticket), RECOVERY_TICKET_MAX_ATTEMPTS);
+    const key = this.failuresKeyOf(userId);
+    await this.redis.multi().incr(key).expire(key, RECOVERY_USER_FAILURES_WINDOW_SECONDS, 'NX').exec();
+  }
+
+  // After a right code the account starts over.
+  async clearFailures(userId: number): Promise<void> {
+    await this.redis.del(this.failuresKeyOf(userId));
   }
 
   // DEL answers how many keys it removed: of two simultaneous uses only one gets 1.
@@ -75,8 +88,8 @@ export class RecoveryTicketService {
     return (await this.redis.del(this.keyOf(ticket))) === 1;
   }
 
-  private newToken(): string {
-    return randomBytes(RECOVERY_TICKET_BYTES).toString('base64url');
+  private failuresKeyOf(userId: number): string {
+    return `${RECOVERY_USER_FAILURES_PREFIX}${userId}`;
   }
 
   private keyOf(ticket: string): string {

@@ -47,10 +47,11 @@ describe('AuthenticationService', () => {
   const userMfaService = { isEnrolled: vi.fn().mockResolvedValue(false), verifySecondFactor: vi.fn() };
   const environmentService = { getBoolean: vi.fn().mockReturnValue(false) };
   const recoveryTicketService = {
-    issue: vi.fn(),
-    decoy: vi.fn().mockReturnValue('decoy-ticket'),
+    newTicket: vi.fn().mockReturnValue('new-ticket'),
+    store: vi.fn(),
     startAttempt: vi.fn(),
     registerFailure: vi.fn(),
+    clearFailures: vi.fn(),
     consume: vi.fn(),
   };
 
@@ -135,29 +136,41 @@ describe('AuthenticationService', () => {
   });
 
   describe('validateEmail', () => {
-    it('sends a code and answers a real ticket for an active account', async () => {
-      userService.findByEmail.mockResolvedValue(user);
-      recoveryTicketService.issue.mockResolvedValue('real-ticket');
+    const settle = () => new Promise((resolve) => setImmediate(resolve));
 
-      await expect(service.validateEmail('user@example.com')).resolves.toEqual({ credential: 'real-ticket' });
+    it('answers the ticket at once and then sends the code and stores the ticket for an active account', async () => {
+      userService.findByEmail.mockResolvedValue(user);
+
+      expect(service.validateEmail('user@example.com')).toEqual({ credential: 'new-ticket' });
+      await vi.waitFor(() => expect(emailQueueService.enqueue).toHaveBeenCalledTimes(1));
       expect(codeSmsService.createCode).toHaveBeenCalledWith(1, expect.any(String));
-      expect(emailQueueService.enqueue).toHaveBeenCalledTimes(1);
-      expect(recoveryTicketService.issue).toHaveBeenCalledWith(1);
+      expect(recoveryTicketService.store).toHaveBeenCalledWith('new-ticket', 1);
     });
 
-    it('answers the same shape and sends nothing for an unknown email', async () => {
+    it('answers the same and sends and stores nothing for an unknown email', async () => {
       userService.findByEmail.mockResolvedValue(null);
 
-      await expect(service.validateEmail('nobody@example.com')).resolves.toEqual({ credential: 'decoy-ticket' });
+      expect(service.validateEmail('nobody@example.com')).toEqual({ credential: 'new-ticket' });
+      await settle();
       expect(codeSmsService.createCode).not.toHaveBeenCalled();
       expect(emailQueueService.enqueue).not.toHaveBeenCalled();
-      expect(recoveryTicketService.issue).not.toHaveBeenCalled();
+      expect(recoveryTicketService.store).not.toHaveBeenCalled();
     });
 
-    it('answers the same shape and sends nothing for a disabled account', async () => {
+    it('answers the same and sends and stores nothing for a disabled account', async () => {
       userService.findByEmail.mockResolvedValue({ ...user, isState: false });
 
-      await expect(service.validateEmail('disabled@example.com')).resolves.toEqual({ credential: 'decoy-ticket' });
+      expect(service.validateEmail('disabled@example.com')).toEqual({ credential: 'new-ticket' });
+      await settle();
+      expect(emailQueueService.enqueue).not.toHaveBeenCalled();
+      expect(recoveryTicketService.store).not.toHaveBeenCalled();
+    });
+
+    it('still answers when the lookup fails afterwards', async () => {
+      userService.findByEmail.mockRejectedValue(new Error('database down'));
+
+      expect(service.validateEmail('user@example.com')).toEqual({ credential: 'new-ticket' });
+      await settle();
       expect(emailQueueService.enqueue).not.toHaveBeenCalled();
     });
   });
@@ -173,12 +186,13 @@ describe('AuthenticationService', () => {
       expect(jsonWebTokenService.getJwtToken).toHaveBeenCalledWith({ id: 1 }, 'otp');
       expect(codeSmsService.deleteCodes).toHaveBeenCalledWith(1);
       expect(recoveryTicketService.consume).toHaveBeenCalledWith('ticket');
+      expect(recoveryTicketService.clearFailures).toHaveBeenCalledWith(1);
     });
 
     it('answers false for an unknown, expired or decoy ticket without touching the code', async () => {
       recoveryTicketService.startAttempt.mockResolvedValue(null);
 
-      await expect(service.verifyCode('decoy-ticket', '123456')).resolves.toBe(false);
+      await expect(service.verifyCode('unknown-ticket', '123456')).resolves.toBe(false);
       expect(codeSmsService.verifyCode).not.toHaveBeenCalled();
     });
 
@@ -188,7 +202,7 @@ describe('AuthenticationService', () => {
       codeSmsService.verifyCode.mockResolvedValue(false);
 
       await expect(service.verifyCode('ticket', '000000')).resolves.toBe(false);
-      expect(recoveryTicketService.registerFailure).toHaveBeenCalledWith('ticket');
+      expect(recoveryTicketService.registerFailure).toHaveBeenCalledWith('ticket', 1);
       expect(recoveryTicketService.consume).not.toHaveBeenCalled();
     });
 

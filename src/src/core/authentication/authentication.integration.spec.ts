@@ -254,6 +254,34 @@ describe('Authentication (integration)', () => {
       expect(response.text).toBe('false');
     });
 
+    it('spends one budget of wrong codes per account across new tickets', async () => {
+      const { email } = await insertUser(dataSource);
+      const askTicket = async () => {
+        const validation = await request(server()).post(url(ENDPOINTS.VALIDATE_EMAIL)).send({ email }).expect(201);
+        return (validation.body as { credential: string }).credential;
+      };
+      const exchange = (credential: string, code: string) =>
+        request(server())
+          .post(url(ENDPOINTS.VERIFICATION_CODE))
+          .set('credential-identifier', credential)
+          .send({ code });
+
+      // Two tickets, five wrong codes each: ten wrong codes in the window.
+      for (let ticket = 0; ticket < 2; ticket += 1) {
+        const credential = await askTicket();
+        await vi.waitFor(() => expect(sentEmails).toHaveLength(ticket + 1));
+        for (let attempt = 0; attempt < 5; attempt += 1) await exchange(credential, '000000').expect(201);
+      }
+      // A third, fresh ticket with the right code is refused: the account spent its budget.
+      const fresh = await askTicket();
+      await vi.waitFor(() => expect(sentEmails).toHaveLength(3));
+      const { code } = JSON.parse(sentEmails[2].html) as { code: string };
+
+      const refused = await exchange(fresh, code).expect(201);
+
+      expect(refused.text).toBe('false');
+    });
+
     it('kills the ticket after five wrong codes, even for the right code', async () => {
       const { email } = await insertUser(dataSource);
       const validation = await request(server()).post(url(ENDPOINTS.VALIDATE_EMAIL)).send({ email }).expect(201);

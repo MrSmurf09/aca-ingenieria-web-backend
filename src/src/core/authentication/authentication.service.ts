@@ -1,5 +1,5 @@
 // libraries
-import { HttpStatus, Injectable } from '@nestjs/common';
+import { HttpStatus, Injectable, Logger } from '@nestjs/common';
 import { randomInt } from 'crypto';
 
 // services
@@ -41,6 +41,8 @@ type SessionUser = NonNullable<Awaited<ReturnType<UserService['findById']>>>;
 
 @Injectable()
 export class AuthenticationService {
+  private readonly logger = new Logger(AuthenticationService.name);
+
   constructor(
     private readonly userService: UserService,
     private readonly codeSmsService: CodeSmsService,
@@ -66,35 +68,49 @@ export class AuthenticationService {
     }
   }
 
-  async validateEmail(email: string) {
+  validateEmail(email: string): { credential: string } {
+    // The answer does not depend on the account: the ticket is random, nothing is looked up before answering, and the
+    // lookup, the code and the email run afterwards. An unknown email and a real one take the same time to answer.
+    const credential = this.recoveryTicketService.newTicket();
+    void this.startRecovery(email, credential).catch((error: unknown) => {
+      this.logger.error(
+        `Could not start a password recovery: ${error instanceof Error ? error.message : String(error)}`
+      );
+    });
+    return { credential };
+  }
+
+  // An unknown email and a disabled account get no code and no stored ticket: the ticket they hold points to nothing.
+  private async startRecovery(email: string, ticket: string): Promise<void> {
     const user = await this.userService.findByEmail(email);
-    // An unknown email and a disabled account get no code and the same answer as a real account: a ticket that looks the
-    // same and points to nothing. The answer never tells whether an account exists.
-    if (!user?.isState) return { credential: this.recoveryTicketService.decoy() };
+    if (!user?.isState) return;
     const code = this.getRandomCode();
     await this.codeSmsService.createCode(user.id, code);
+    // The ticket exists before the email can be read, so the first code exchange never races it.
+    await this.recoveryTicketService.store(ticket, user.id);
     await this.emailQueueService.enqueue(
       CONSTANTS_NODEMAILER.templateSendCode,
       user.email,
       { code, name: user.name, minutes: CONSTANTS_CODE_SMS.CODE_TTL_MINUTES },
       CONSTANTS_CODE_SMS.CODE_TTL_MINUTES
     );
-    return { credential: await this.recoveryTicketService.issue(user.id) };
   }
 
   async verifyCode(credentialIdentifier: string | undefined, code: string) {
     if (!credentialIdentifier)
       throw new AppException(CONSTANTS_GLOBAL_ERROR.credentialIdentifier, HttpStatus.BAD_REQUEST);
-    // A ticket that is unknown, expired, used up or a decoy answers like a wrong code.
+    // A ticket that is unknown, expired, used up or points to nothing answers like a wrong code, and so does an account
+    // that spent its budget of wrong codes.
     const userId = await this.recoveryTicketService.startAttempt(credentialIdentifier);
     if (userId === null) return false;
     const user = await this.userService.findById(userId);
     if (!user || !(await this.codeSmsService.verifyCode(user.id, code))) {
-      await this.recoveryTicketService.registerFailure(credentialIdentifier);
+      await this.recoveryTicketService.registerFailure(credentialIdentifier, userId);
       return false;
     }
     // The ticket works once: of two simultaneous right codes only one gets a session.
     if (!(await this.recoveryTicketService.consume(credentialIdentifier))) return false;
+    await this.recoveryTicketService.clearFailures(user.id);
     await this.codeSmsService.deleteCodes(user.id);
     // A code issued before the account was disabled must not open a session: false, like a wrong code.
     if (!user.isState) return false;

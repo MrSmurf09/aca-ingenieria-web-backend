@@ -37,3 +37,14 @@ export async function clearTestPermissionsCache(): Promise<void> {
     await client.quit();
   }
 }
+
+// The per-account counters of wrong recovery codes are keyed by user id, and the tests restart the ids from 1.
+export async function clearTestRecoveryFailures(): Promise<void> {
+  const client = new Redis(getTestRedisUrl());
+  try {
+    const keys = await client.keys('recovery:failures:*');
+    if (keys.length > 0) await client.del(...keys);
+  } finally {
+    await client.quit();
+  }
+}

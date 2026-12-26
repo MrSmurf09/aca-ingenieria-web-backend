@@ -106,6 +106,8 @@ describe('Email queue (integration)', () => {
 
     await requestCode(user.email).expect(201);
 
+    // The code is enqueued right after the answer, not before it.
+    await vi.waitFor(async () => expect(await queue.getJobs(['wait'])).toHaveLength(1));
     const [job] = await queue.getJobs(['wait']);
     expect(job.name).toBe('send-verification-code');
     await queue.resume();
@@ -150,7 +152,7 @@ describe('Email queue (integration)', () => {
     const response = await requestCode(user.email).expect(201);
 
     expect(Object.keys(response.body as object)).toEqual(['credential']);
-    expect(errors).toHaveBeenCalled();
+    await vi.waitFor(() => expect(errors).toHaveBeenCalled());
     expect(sentEmails).toHaveLength(0);
   });
 });
