@@ -282,6 +282,133 @@
               }
             }
           ]
+        },
+        {
+          "name": "Recuperar contrasena con un correo registrado (responde un ticket)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/authentication/validate-email",
+              "host": ["{{baseUrl}}"],
+              "path": ["authentication", "validate-email"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{adminEmail}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Recuperar contrasena con un correo registrado (responde un ticket): responde 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"solo trae el ticket, sin revelar si la cuenta existe ni su id\", () => { pm.expect(Object.keys(b)).to.eql([\"credential\"]); pm.expect(b.credential).to.match(/^[A-Za-z0-9_-]{43}$/); });",
+                  "pm.collectionVariables.set(\"ticketKnown\", b.credential);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Recuperar contrasena con un correo que no existe (misma respuesta)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/authentication/validate-email",
+              "host": ["{{baseUrl}}"],
+              "path": ["authentication", "validate-email"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"nadie.registrado@example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Recuperar contrasena con un correo que no existe (misma respuesta): responde 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"misma forma y mismo largo que con un correo registrado\", () => { pm.expect(Object.keys(b)).to.eql([\"credential\"]); pm.expect(b.credential).to.match(/^[A-Za-z0-9_-]{43}$/); pm.expect(b.credential.length).to.eql(pm.collectionVariables.get(\"ticketKnown\").length); });",
+                  "pm.collectionVariables.set(\"ticketUnknown\", b.credential);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Verificar un codigo con el ticket de un correo inexistente (responde false)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/authentication/verification-code",
+              "host": ["{{baseUrl}}"],
+              "path": ["authentication", "verification-code"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({ key: \"credential-identifier\", value: pm.collectionVariables.get(\"ticketUnknown\") });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Verificar un codigo con el ticket de un correo inexistente (responde false): responde 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"el cuerpo es false, como con un codigo incorrecto\", () => pm.expect(pm.response.text().trim()).to.eql(\"false\"));"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
