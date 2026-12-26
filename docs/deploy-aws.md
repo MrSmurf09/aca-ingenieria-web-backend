@@ -66,7 +66,7 @@ when the backend starts.
 ## Checks
 
 - `curl https://<host>/api/v1/health` answers `{"status":"ok"}`.
-- `newman run backend/docs/postman/aca-conjunto.postman_collection.json -e backend/docs/postman/prod.postman_environment.json --env-var "password=<administrator password>"` passes all 74 requests.
+- `newman run backend/docs/postman/aca-conjunto.postman_collection.json -e backend/docs/postman/prod.postman_environment.json --env-var "adminPassword=<...>" --env-var "porterPassword=<...>" --env-var "residentPassword=<...>"` passes all 74 requests.
 - After `aws ec2 reboot-instances`, every service comes back by itself (`restart: unless-stopped`, Docker enabled at boot).
 
 ## Secrets

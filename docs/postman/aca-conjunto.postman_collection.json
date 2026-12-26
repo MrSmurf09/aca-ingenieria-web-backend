@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Vecindo - API del conjunto residencial",
-    "description": "Coleccion de pruebas de la API (ACA Ingenieria Web). Ejecutar de arriba abajo: cada carpeta usa lo creado por la anterior y la ultima limpia. Variables del entorno: baseUrl, adminEmail, porterEmail, residentEmail y password (sin valor en el archivo).",
+    "description": "Coleccion de pruebas de la API (ACA Ingenieria Web). Ejecutar de arriba abajo: cada carpeta usa lo creado por la anterior y la ultima limpia. Variables del entorno: baseUrl, adminEmail, porterEmail, residentEmail y una clave por rol (adminPassword, porterPassword, residentPassword), sin valor en el archivo.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "event": [
@@ -58,7 +58,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.request.headers.upsert({ key: \"credential-auth\", value: CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(pm.environment.get(\"password\"))) });"
+                  "pm.request.headers.upsert({ key: \"credential-auth\", value: CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(pm.environment.get(\"adminPassword\"))) });"
                 ]
               }
             },
@@ -107,7 +107,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.request.headers.upsert({ key: \"credential-auth\", value: CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(pm.environment.get(\"password\"))) });"
+                  "pm.request.headers.upsert({ key: \"credential-auth\", value: CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(pm.environment.get(\"porterPassword\"))) });"
                 ]
               }
             },
@@ -156,7 +156,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.request.headers.upsert({ key: \"credential-auth\", value: CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(pm.environment.get(\"password\"))) });"
+                  "pm.request.headers.upsert({ key: \"credential-auth\", value: CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(pm.environment.get(\"residentPassword\"))) });"
                 ]
               }
             },

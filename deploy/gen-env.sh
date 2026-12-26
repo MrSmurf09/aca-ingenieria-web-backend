@@ -55,8 +55,10 @@ MFA_ENABLED=true
 MFA_ENCRYPTION_KEY=$(openssl rand -base64 32)
 MFA_ISSUER=Vecindo
 
-# Demonstration accounts for reviewers (create-demo-users.sh): one password for them, never the owner's
-DEMO_USERS_PASSWORD=Vecindo-$(hex 5)
+# Demonstration accounts for reviewers (create-demo-users.sh): one password per role, none shared with the owner
+DEMO_ADMIN_PASSWORD=Vecindo-$(hex 5)
+DEMO_PORTER_PASSWORD=Vecindo-$(hex 5)
+DEMO_RESIDENT_PASSWORD=Vecindo-$(hex 5)
 
 # First administrator: used once by the user seed, then remove FIRST_ADMIN_PASSWORD from this file
 FIRST_ADMIN_EMAIL=${ADMIN_EMAIL}
