@@ -101,6 +101,36 @@ describe('redactUrl', () => {
       expect(redactText(input)).toBe(expected);
     });
 
+    it('masks a value with an escaped quote inside, and a value whose quote is never closed', () => {
+      expect(redactText('{"password":"ab\\"cd","email":"a@b.co"}')).toBe('{"password":"[REDACTED]","email":"a@b.co"}'); // pragma: allowlist secret
+      expect(redactText('{"password":"abc\nnext line')).toBe('{"password":"[REDACTED]\nnext line'); // pragma: allowlist secret
+    });
+
+    it('masks the key of any case and with a prefix, and ignores a key that only contains the word code', () => {
+      expect(redactText('RefreshToken=abc')).toBe('RefreshToken=[REDACTED]');
+      expect(redactText('errorCode: USER-004')).toBe('errorCode: USER-004');
+    });
+
+    it('stays fast on a long run of word characters and on a long text', () => {
+      const started = Date.now();
+      redactText('a'.repeat(50_000));
+      redactText(`password${'x'.repeat(50_000)}`);
+      redactText('"'.repeat(50_000));
+      redactText('a=b '.repeat(20_000));
+      redactText('a:'.repeat(5_000));
+      redactText(`a${' '.repeat(30_000)}`);
+
+      expect(Date.now() - started).toBeLessThan(500);
+    });
+
+    it('finds a secret key that follows a plain word and a colon', () => {
+      expect(redactText('Error: refreshToken=abc123 failed')).toBe('Error: refreshToken=[REDACTED] failed');
+    });
+
+    it('truncates a text longer than the limit before looking for secrets', () => {
+      expect(redactText('x'.repeat(10_050)).endsWith('[TRUNCATED]')).toBe(true);
+    });
+
     it('leaves text that has no secret as it is', () => {
       const text =
         'GET /api/v1/user/9 -> 404 The user was not found. errorCode: USER-004 at Object.<anonymous> (file.ts:10:5)';

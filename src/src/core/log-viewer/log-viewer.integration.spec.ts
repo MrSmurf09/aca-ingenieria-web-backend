@@ -360,6 +360,25 @@ describe('Log viewer (integration)', () => {
       expect((detail.body as { stack: string }).stack).toContain('at somewhere');
     });
 
+    it('stores a fixed text, and no stack, for a body the server could not read (never what it quotes)', async () => {
+      await request(server())
+        .post(`/api/v1/${AUTH_ENDPOINTS.CONTROLLER_PATH}/${AUTH_ENDPOINTS.LOGIN}`)
+        .set('Content-Type', 'application/json')
+        .send('{"email":"a@b.co","password":"hunter2" oops}') // pragma: allowlist secret
+        .expect(400);
+
+      await vi.waitFor(async () => {
+        const [{ total }] = await dataSource.query<{ total: string }[]>('SELECT COUNT(*) AS "total" FROM "log_error"');
+        expect(Number(total)).toBeGreaterThan(0);
+      });
+      const [stored] = await dataSource.query<{ message: string; stack: string | null }[]>(
+        'SELECT "message", "stack" FROM "log_error" ORDER BY "id" DESC LIMIT 1'
+      );
+
+      expect(stored?.message).toBe('The request body could not be read.');
+      expect(stored?.stack).toBeNull();
+    });
+
     it('answers the stack, the redacted request and the activity of the same request', async () => {
       const id = await insertError({
         requestId: 'req-5',

@@ -24,6 +24,9 @@ import { redactToJson, redactUrl, redactText } from '../utils/redact';
 // observability
 import { captureServerError } from '../observability/sentry';
 
+// Stands in for the text a body-parser failure repeats from the request.
+const BODY_PARSER_FAILURE_TEXT = 'The request body could not be read.';
+
 @Catch()
 export class GlobalExceptionFilter implements ExceptionFilter {
   private readonly logger = new Logger(GlobalExceptionFilter.name);
@@ -55,11 +58,15 @@ export class GlobalExceptionFilter implements ExceptionFilter {
     const requestId = requestContext?.requestId ?? null;
     const stack = exception instanceof Error ? exception.stack : undefined;
     // Logs are always in the default language so the team reads them the same whatever the client asked for.
-    const text = appError
-      ? this.errorMessageService.resolve(appError.entry, DEFAULT_LOCALE, appError.settings.params)
-      : Array.isArray(rawMessage)
-        ? rawMessage.join('; ')
-        : rawMessage;
+    // The reader of the body repeats the text around a failure: it is never stored or logged, a fixed text stands in.
+    const bodyParserFailure = bodyParserStatus !== undefined || this.isBodyParseFailure(exception);
+    const text = bodyParserFailure
+      ? BODY_PARSER_FAILURE_TEXT
+      : appError
+        ? this.errorMessageService.resolve(appError.entry, DEFAULT_LOCALE, appError.settings.params)
+        : Array.isArray(rawMessage)
+          ? rawMessage.join('; ')
+          : rawMessage;
     const errorCode = appError?.code ?? (unexpected ? CONSTANTS_GLOBAL_ERROR.internalServerError.code : null);
     const expected = appError?.settings.expected === true;
     const level = statusCode >= 500 && !expected ? 'error' : 'warn';
@@ -73,7 +80,7 @@ export class GlobalExceptionFilter implements ExceptionFilter {
         level,
         // Free text can quote the request (a JSON that fails to parse is echoed): mask what looks like a secret.
         message: redactText(text),
-        stack: stack ? redactText(stack) : null,
+        stack: bodyParserFailure || !stack ? null : redactText(stack),
         context:
           `${request.method} ${(request.route as { path?: string } | undefined)?.path ?? redactUrl(request.originalUrl)}`.slice(
             0,
@@ -144,6 +151,13 @@ export class GlobalExceptionFilter implements ExceptionFilter {
     if (exception instanceof HttpException || typeof exception !== 'object' || exception === null) return undefined;
     const { status, expose } = exception as { status?: unknown; expose?: unknown };
     return expose === true && typeof status === 'number' && status >= 400 && status < 500 ? status : undefined;
+  }
+
+  // The body reader reports malformed JSON as a 400 whose cause is its own `entity.parse.failed` error, and that error repeats
+  // the text around the failure.
+  private isBodyParseFailure(exception: unknown): boolean {
+    if (!(exception instanceof HttpException)) return false;
+    return (exception.cause as { type?: unknown } | undefined)?.type === 'entity.parse.failed';
   }
 
   // 5xx details are never sent to the client (they are in log_error under the same requestId).

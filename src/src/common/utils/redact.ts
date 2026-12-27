@@ -22,23 +22,41 @@ const isSensitiveKey = (key: string): boolean => {
 
 // Free text (an error message, a stack) can quote part of the request: a JSON that fails to parse is echoed back with the
 // text around the failure. These patterns mask what looks like a secret in text that is not structured data.
-const SECRET_FRAGMENTS = SENSITIVE_FRAGMENTS.join('|');
 const JWT_PATTERN = /eyJ[\w-]{8,}\.[\w-]{8,}\.[\w-]*/g;
 const BEARER_PATTERN = /\bBearer\s+[\w.~+/=-]+/gi;
-// `password=hunter2`, `"refreshToken": "abc"`, `code: 123456`: the key (any case, quoted or not) and the value after it.
-const KEY_VALUE_PATTERN = new RegExp(
-  `((?<![\\w-])["']?(?:[\\w-]*(?:${SECRET_FRAGMENTS})[\\w-]*|${SENSITIVE_EXACT.join('|')})["']?\\s*[:=]\\s*)((?:Bearer\\s+)?(?:"[^"]*"|'[^']*'|[^\\s,;&})\\]]+))`,
-  'gi'
-);
+// `password=hunter2`, `"refreshToken": "abc"`, `code: 123456`. Two steps keep it linear and keep a plain word before a secret
+// from hiding it (in `Error: refreshToken=abc` the key `Error` is not a secret, and `refreshToken` is still found): the first
+// pattern finds every key (at most 64 characters) followed by `:` or `=`; only for a secret key is its value read, with the
+// second one. A quoted value understands escapes, and a quote that is never closed masks up to the end of the line, so a cut
+// or malformed text cannot hide the rest of a value.
+const KEY_PATTERN = /(?<![\w-])(["']?)([\w-]{1,64})\1(\s*[:=]\s*)/g;
+const VALUE_PATTERN =
+  /(?:Bearer\s+)?(?:"(?:\\.|[^"\\\n])*(?:"|(?=\n)|$)|'(?:\\.|[^'\\\n])*(?:'|(?=\n)|$)|[^\s,;&})\]]+)/y;
 
 // The key stays, the value goes; a quoted value keeps its quotes so the text still reads as what it was.
-const maskValue = (_match: string, key: string, value: string): string => {
-  const quote = value.startsWith('"') || value.startsWith("'") ? value[0] : '';
-  return `${key}${quote}${MASK}${quote}`;
+const maskKeyValues = (text: string): string => {
+  let masked = '';
+  let copied = 0;
+  for (const found of text.matchAll(KEY_PATTERN)) {
+    const [whole, , key] = found;
+    const valueStart = found.index + whole.length;
+    if (found.index < copied || !key || !isSensitiveKey(key)) continue;
+    VALUE_PATTERN.lastIndex = valueStart;
+    const value = VALUE_PATTERN.exec(text)?.[0];
+    if (!value) continue;
+    const opening = value.startsWith('"') || value.startsWith("'") ? value[0] : '';
+    const closing = opening && value.length > 1 && value.endsWith(opening) ? opening : '';
+    masked += `${text.slice(copied, valueStart)}${opening}${MASK}${closing}`;
+    copied = valueStart + value.length;
+  }
+  return masked + text.slice(copied);
 };
 
-export const redactText = (text: string): string =>
-  text.replace(KEY_VALUE_PATTERN, maskValue).replace(JWT_PATTERN, MASK).replace(BEARER_PATTERN, `Bearer ${MASK}`);
+export const redactText = (text: string): string => {
+  // The patterns run on a bounded text: a message or a stack is never legitimately longer than this.
+  const bounded = text.length > MAX_STRING_LENGTH ? `${text.slice(0, MAX_STRING_LENGTH)}[TRUNCATED]` : text;
+  return maskKeyValues(bounded).replace(JWT_PATTERN, MASK).replace(BEARER_PATTERN, `Bearer ${MASK}`);
+};
 
 export const redact = (value: unknown, depth = 0): unknown => {
   if (typeof value === 'string') {
