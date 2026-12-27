@@ -2659,7 +2659,413 @@
       ]
     },
     {
-      "name": "7. Limpieza",
+      "name": "7. Registros",
+      "description": "Bitacora y errores del servidor, solo para administradores.",
+      "item": [
+        {
+          "name": "Listar la bitacora (admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/log/list?limit=5",
+              "host": ["{{baseUrl}}"],
+              "path": ["log", "list"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Listar la bitacora (admin): responde 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"trae items, total, page y limit\", () => { pm.expect(b.items).to.be.an(\"array\"); pm.expect(b.total).to.be.a(\"number\"); pm.expect(b.page).to.eql(1); pm.expect(b.limit).to.eql(5); });",
+                  "pm.test(\"nunca trae contrasenas ni tokens\", () => pm.expect(pm.response.text()).to.not.match(/password|refresh.?token|credential-auth/i));",
+                  "pm.collectionVariables.set(\"logId\", b.items.length ? b.items[0].id : 0);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Filtrar la bitacora por modulo y resultado",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/log/list?module=authentication&result=success&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["log", "list"],
+              "query": [
+                {
+                  "key": "module",
+                  "value": "authentication"
+                },
+                {
+                  "key": "result",
+                  "value": "success"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Filtrar la bitacora por modulo y resultado: responde 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"todas las filas son del modulo y exitosas\", () => b.items.forEach((i) => { pm.expect(i.module).to.eql(\"authentication\"); pm.expect(i.status).to.eql(\"success\"); }));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Filtrar la bitacora por rango de fechas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/log/list?from={{today}}&to={{today}}&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["log", "list"],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "{{today}}"
+                },
+                {
+                  "key": "to",
+                  "value": "{{today}}"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Filtrar la bitacora por rango de fechas: responde 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"responde una pagina valida\", () => pm.expect(pm.response.json().items).to.be.an(\"array\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar los modulos de la bitacora",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/log/modules",
+              "host": ["{{baseUrl}}"],
+              "path": ["log", "modules"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Listar los modulos de la bitacora: responde 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"es una lista de textos\", () => { const b = pm.response.json(); pm.expect(b).to.be.an(\"array\"); b.forEach((m) => pm.expect(m).to.be.a(\"string\")); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Leer una entrada de la bitacora",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/log/{{logId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["log", "{{logId}}"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Leer una entrada de la bitacora: responde 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"trae el detalle y los errores de la misma peticion\", () => { pm.expect(b).to.have.property(\"relatedErrors\"); pm.expect(b.id).to.eql(Number(pm.collectionVariables.get(\"logId\"))); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar los errores del servidor",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/log/errors?limit=5",
+              "host": ["{{baseUrl}}"],
+              "path": ["log", "errors"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Listar los errores del servidor: responde 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"trae items y total\", () => { const b = pm.response.json(); pm.expect(b.items).to.be.an(\"array\"); pm.expect(b.total).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Bitacora con un resultado invalido",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/log/list?result=maybe",
+              "host": ["{{baseUrl}}"],
+              "path": ["log", "list"],
+              "query": [
+                {
+                  "key": "result",
+                  "value": "maybe"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Bitacora con un resultado invalido: responde 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 400); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Bitacora con una fecha invalida",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/log/list?from=2026-02-31",
+              "host": ["{{baseUrl}}"],
+              "path": ["log", "list"],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2026-02-31"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Bitacora con una fecha invalida: responde 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 400); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Entrada de bitacora que no existe",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/log/999999999",
+              "host": ["{{baseUrl}}"],
+              "path": ["log", "999999999"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Entrada de bitacora que no existe: responde 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 404); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Bitacora sin token",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/log/list",
+              "host": ["{{baseUrl}}"],
+              "path": ["log", "list"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Bitacora sin token: responde 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 401); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Bitacora como residente (sin permiso)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{residentToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/log/list",
+              "host": ["{{baseUrl}}"],
+              "path": ["log", "list"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Bitacora como residente (sin permiso): responde 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 403); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Bitacora como porteria (sin permiso)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{porterToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/log/list",
+              "host": ["{{baseUrl}}"],
+              "path": ["log", "list"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Bitacora como porteria (sin permiso): responde 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 403); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "8. Limpieza",
       "description": "Borra lo que creo la coleccion; permite ejecutarla varias veces.",
       "item": [
         {

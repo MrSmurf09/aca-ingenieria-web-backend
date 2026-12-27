@@ -58,6 +58,20 @@ ssh ubuntu@<ip> 'cd /opt/aca-conjunto && bash create-demo-users.sh'
 BASE_URL=https://<host>/api/v1 ADMIN_EMAIL=<correo> ADMIN_PASSWORD=<clave> python3 backend/deploy/seed-demo-data.py
 ```
 
+## Publicar un permiso nuevo
+
+El sembrador del catálogo (espacios de trabajo, acciones, permisos y roles) se apaga solo tras su primera pasada. Una versión que agrega un permiso
+(por ejemplo, el visor de registros) necesita encenderlo otra vez y reiniciar el backend:
+
+```bash
+ssh ubuntu@<ip> 'cd /opt/aca-conjunto && set -a && . ./.env.production && set +a && \
+  docker compose --env-file .env.production -f compose.prod.yaml exec -T postgres psql -U "$USER_NAME_DB" -d "$NAME_DB" \
+  -c "UPDATE system_constants SET status = true WHERE key = '"'"'CATALOG_SEEDERS_ACTIVE'"'"';" && \
+  docker compose --env-file .env.production -f compose.prod.yaml restart backend'
+```
+
+El sembrador es idempotente: agrega lo que falta y deja lo demás como está.
+
 ## Actualizar
 
 Ejecuta `deploy.sh` otra vez. Compose recrea solo los servicios cuya imagen cambió; el volumen de la base se conserva y las migraciones
@@ -66,7 +80,7 @@ nuevas corren cuando arranca el backend.
 ## Comprobaciones
 
 - `curl https://<host>/api/v1/health` responde `{"status":"ok"}`.
-- `newman run backend/docs/postman/aca-conjunto.postman_collection.json -e backend/docs/postman/prod.postman_environment.json --env-var "adminPassword=<...>" --env-var "porterPassword=<...>" --env-var "residentPassword=<...>"` pasa las 74 peticiones.
+- `newman run backend/docs/postman/aca-conjunto.postman_collection.json -e backend/docs/postman/prod.postman_environment.json --env-var "adminPassword=<...>" --env-var "porterPassword=<...>" --env-var "residentPassword=<...>"` pasa las 86 peticiones.
 - Tras `aws ec2 reboot-instances`, cada servicio vuelve solo (`restart: unless-stopped`, Docker habilitado al arrancar).
 
 ## Secretos

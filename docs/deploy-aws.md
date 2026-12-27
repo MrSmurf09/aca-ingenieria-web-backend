@@ -58,6 +58,20 @@ ssh ubuntu@<ip> 'cd /opt/aca-conjunto && bash create-demo-users.sh'
 BASE_URL=https://<host>/api/v1 ADMIN_EMAIL=<email> ADMIN_PASSWORD=<password> python3 backend/deploy/seed-demo-data.py
 ```
 
+## Publishing a new permission
+
+The catalog seeder (workspaces, actions, permissions and roles) turns itself off after its first run. A release that adds a permission
+(for example the log viewer) needs it switched on again, then a backend restart:
+
+```bash
+ssh ubuntu@<ip> 'cd /opt/aca-conjunto && set -a && . ./.env.production && set +a && \
+  docker compose --env-file .env.production -f compose.prod.yaml exec -T postgres psql -U "$USER_NAME_DB" -d "$NAME_DB" \
+  -c "UPDATE system_constants SET status = true WHERE key = '"'"'CATALOG_SEEDERS_ACTIVE'"'"';" && \
+  docker compose --env-file .env.production -f compose.prod.yaml restart backend'
+```
+
+The seeder is idempotent: it adds what is missing and leaves the rest as it is.
+
 ## Updating
 
 Run `deploy.sh` again. Compose recreates only the services whose image changed; the database volume is kept and the new migrations run
@@ -66,7 +80,7 @@ when the backend starts.
 ## Checks
 
 - `curl https://<host>/api/v1/health` answers `{"status":"ok"}`.
-- `newman run backend/docs/postman/aca-conjunto.postman_collection.json -e backend/docs/postman/prod.postman_environment.json --env-var "adminPassword=<...>" --env-var "porterPassword=<...>" --env-var "residentPassword=<...>"` passes all 74 requests.
+- `newman run backend/docs/postman/aca-conjunto.postman_collection.json -e backend/docs/postman/prod.postman_environment.json --env-var "adminPassword=<...>" --env-var "porterPassword=<...>" --env-var "residentPassword=<...>"` passes all 86 requests.
 - After `aws ec2 reboot-instances`, every service comes back by itself (`restart: unless-stopped`, Docker enabled at boot).
 
 ## Secrets
