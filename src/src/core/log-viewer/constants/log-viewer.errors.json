@@ -1,0 +1,9 @@
+{
+  "logNotFound": {
+    "code": "LOG-001",
+    "messages": {
+      "en": "The log entry was not found.",
+      "es": "No se encontró el registro."
+    }
+  }
+}

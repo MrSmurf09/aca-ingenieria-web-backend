@@ -5890,6 +5890,803 @@
         "tags": ["dashboard"]
       }
     },
+    "/api/v1/log/list": {
+      "get": {
+        "description": "What the application recorded, newest first. Filter by module, action, method, result, account, day range and text. Administrators only; secrets are never returned.",
+        "operationId": "LogViewerController_list_v1",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number, from 1.",
+            "schema": {
+              "default": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Items per page, from 1 to 100.",
+            "schema": {
+              "default": 20,
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction by date.",
+            "schema": {
+              "default": "DESC",
+              "type": "string",
+              "enum": ["ASC", "DESC"]
+            }
+          },
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "description": "First day, included (YYYY-MM-DD, Bogota time).",
+            "schema": {
+              "example": "2026-12-01",
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "description": "Last day, included whole (YYYY-MM-DD, Bogota time).",
+            "schema": {
+              "example": "2026-12-31",
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Text to look for.",
+            "schema": {
+              "maxLength": 100,
+              "type": "string"
+            }
+          },
+          {
+            "name": "module",
+            "required": false,
+            "in": "query",
+            "description": "Module that wrote the entry.",
+            "schema": {
+              "example": "authentication",
+              "type": "string"
+            }
+          },
+          {
+            "name": "action",
+            "required": false,
+            "in": "query",
+            "description": "Part of the action name.",
+            "schema": {
+              "example": "login",
+              "type": "string"
+            }
+          },
+          {
+            "name": "method",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["GET", "POST", "PUT", "PATCH", "DELETE"]
+            }
+          },
+          {
+            "name": "result",
+            "required": false,
+            "in": "query",
+            "description": "Outcome of the action.",
+            "schema": {
+              "type": "string",
+              "enum": ["success", "failure"]
+            }
+          },
+          {
+            "name": "userId",
+            "required": false,
+            "in": "query",
+            "description": "Account that acted.",
+            "schema": {
+              "example": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/PaginatedResponseDto"
+                    },
+                    {
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/LogItemDto"
+                          }
+                        }
+                      },
+                      "required": ["items"]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": ["email must be an email"],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "List the audit trail",
+        "tags": ["log"]
+      }
+    },
+    "/api/v1/log/modules": {
+      "get": {
+        "description": "The distinct modules found in the audit trail, to fill a filter.",
+        "operationId": "LogViewerController_modules_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": ["email must be an email"],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "List the modules that wrote entries",
+        "tags": ["log"]
+      }
+    },
+    "/api/v1/log/errors": {
+      "get": {
+        "description": "Errors the server recorded, newest first. Filter by level, error code, route, day range and text.",
+        "operationId": "LogViewerController_listErrors_v1",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number, from 1.",
+            "schema": {
+              "default": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Items per page, from 1 to 100.",
+            "schema": {
+              "default": 20,
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction by date.",
+            "schema": {
+              "default": "DESC",
+              "type": "string",
+              "enum": ["ASC", "DESC"]
+            }
+          },
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "description": "First day, included (YYYY-MM-DD, Bogota time).",
+            "schema": {
+              "example": "2026-12-01",
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "description": "Last day, included whole (YYYY-MM-DD, Bogota time).",
+            "schema": {
+              "example": "2026-12-31",
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Text to look for.",
+            "schema": {
+              "maxLength": 100,
+              "type": "string"
+            }
+          },
+          {
+            "name": "level",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["error", "warn"]
+            }
+          },
+          {
+            "name": "errorCode",
+            "required": false,
+            "in": "query",
+            "description": "Error code of the catalog.",
+            "schema": {
+              "example": "USER-004",
+              "type": "string"
+            }
+          },
+          {
+            "name": "context",
+            "required": false,
+            "in": "query",
+            "description": "Part of the route that failed.",
+            "schema": {
+              "example": "POST /api/v1/user",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/PaginatedResponseDto"
+                    },
+                    {
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/LogErrorItemDto"
+                          }
+                        }
+                      },
+                      "required": ["items"]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": ["email must be an email"],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "List the server errors",
+        "tags": ["log"]
+      }
+    },
+    "/api/v1/log/errors/{id}": {
+      "get": {
+        "description": "The error with its stack and redacted request, and the audit entries of the same request.",
+        "operationId": "LogViewerController_errorDetail_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LogErrorDetailDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": ["email must be an email"],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found\n\nCodes:\n- `LOG-001`: The log entry was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "LOG-001 (en)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "LOG-001",
+                      "message": "The log entry was not found.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "LOG-001 (es)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "LOG-001",
+                      "message": "No se encontró el registro.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Read one server error",
+        "tags": ["log"]
+      }
+    },
+    "/api/v1/log/{id}": {
+      "get": {
+        "description": "The entry with its redacted params, query and body, and the server errors of the same request.",
+        "operationId": "LogViewerController_detail_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LogDetailDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Validation": {
+                    "value": {
+                      "statusCode": 400,
+                      "message": ["email must be an email"],
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found\n\nCodes:\n- `LOG-001`: The log entry was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "LOG-001 (en)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "LOG-001",
+                      "message": "The log entry was not found.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "LOG-001 (es)": {
+                    "value": {
+                      "statusCode": 404,
+                      "errorCode": "LOG-001",
+                      "message": "No se encontró el registro.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests - the rate limit was exceeded.\n\nCodes:\n- `GLOBAL-003`: Too many attempts. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "GLOBAL-003 (en)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Too many attempts. Try again later.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  },
+                  "GLOBAL-003 (es)": {
+                    "value": {
+                      "statusCode": 429,
+                      "errorCode": "GLOBAL-003",
+                      "message": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                },
+                "examples": {
+                  "Unexpected error": {
+                    "value": {
+                      "statusCode": 500,
+                      "message": "Internal server error",
+                      "requestId": "0b0f7e7c-4c6e-4d0e-9b8a-6f1f3c2a9d11",
+                      "timestamp": "2026-10-21T14:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "summary": "Read one audit entry",
+        "tags": ["log"]
+      }
+    },
     "/api/v1/authentication/validate-email": {
       "post": {
         "description": "Emails a verification code when the address belongs to an active account and always answers an opaque ticket to send as the credential-identifier header of verification-code. The answer is the same for an unknown address, so it never reveals whether an account exists.",
@@ -13427,6 +14224,356 @@
             "$ref": "#/components/schemas/ApartmentsSummaryDto"
           }
         }
+      },
+      "LogItemDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 1
+          },
+          "createdAt": {
+            "type": "string",
+            "example": "2026-12-27T14:03:11.000Z"
+          },
+          "module": {
+            "type": "string",
+            "example": "authentication",
+            "nullable": true
+          },
+          "action": {
+            "type": "string",
+            "example": "User login"
+          },
+          "method": {
+            "type": "string",
+            "example": "POST"
+          },
+          "url": {
+            "type": "string",
+            "example": "/api/v1/authentication/login",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "enum": ["success", "failure"]
+          },
+          "statusCode": {
+            "type": "number",
+            "example": 201,
+            "nullable": true
+          },
+          "userId": {
+            "type": "number",
+            "example": 1,
+            "nullable": true
+          },
+          "userName": {
+            "type": "string",
+            "description": "Name of the account that acted.",
+            "nullable": true
+          },
+          "actor": {
+            "type": "string",
+            "description": "Masked email on public routes.",
+            "example": "ad***@example.com",
+            "nullable": true
+          },
+          "durationMs": {
+            "type": "number",
+            "example": 38,
+            "nullable": true
+          },
+          "requestId": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "createdAt",
+          "module",
+          "action",
+          "method",
+          "url",
+          "status",
+          "statusCode",
+          "userId",
+          "userName",
+          "actor",
+          "durationMs",
+          "requestId"
+        ]
+      },
+      "LogErrorItemDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 1
+          },
+          "createdAt": {
+            "type": "string",
+            "example": "2026-12-27T14:03:11.000Z"
+          },
+          "level": {
+            "type": "string",
+            "enum": ["error", "warn"]
+          },
+          "message": {
+            "type": "string",
+            "example": "The user was not found."
+          },
+          "errorCode": {
+            "type": "string",
+            "example": "USER-004",
+            "nullable": true
+          },
+          "context": {
+            "type": "string",
+            "example": "GET /api/v1/user/:id",
+            "nullable": true
+          },
+          "method": {
+            "type": "string",
+            "example": "GET",
+            "nullable": true
+          },
+          "url": {
+            "type": "string",
+            "nullable": true
+          },
+          "statusCode": {
+            "type": "number",
+            "example": 404,
+            "nullable": true
+          },
+          "userId": {
+            "type": "number",
+            "example": 1,
+            "nullable": true
+          },
+          "requestId": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "createdAt",
+          "level",
+          "message",
+          "errorCode",
+          "context",
+          "method",
+          "url",
+          "statusCode",
+          "userId",
+          "requestId"
+        ]
+      },
+      "LogErrorDetailDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 1
+          },
+          "createdAt": {
+            "type": "string",
+            "example": "2026-12-27T14:03:11.000Z"
+          },
+          "level": {
+            "type": "string",
+            "enum": ["error", "warn"]
+          },
+          "message": {
+            "type": "string",
+            "example": "The user was not found."
+          },
+          "errorCode": {
+            "type": "string",
+            "example": "USER-004",
+            "nullable": true
+          },
+          "context": {
+            "type": "string",
+            "example": "GET /api/v1/user/:id",
+            "nullable": true
+          },
+          "method": {
+            "type": "string",
+            "example": "GET",
+            "nullable": true
+          },
+          "url": {
+            "type": "string",
+            "nullable": true
+          },
+          "statusCode": {
+            "type": "number",
+            "example": 404,
+            "nullable": true
+          },
+          "userId": {
+            "type": "number",
+            "example": 1,
+            "nullable": true
+          },
+          "requestId": {
+            "type": "string",
+            "nullable": true
+          },
+          "stack": {
+            "type": "string",
+            "nullable": true
+          },
+          "request": {
+            "type": "object",
+            "description": "Request data, redacted.",
+            "nullable": true
+          },
+          "additionalInfo": {
+            "type": "object",
+            "description": "Extra information, redacted.",
+            "nullable": true
+          },
+          "relatedActivity": {
+            "description": "Audit entries of the same request.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LogItemDto"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "createdAt",
+          "level",
+          "message",
+          "errorCode",
+          "context",
+          "method",
+          "url",
+          "statusCode",
+          "userId",
+          "requestId",
+          "stack",
+          "request",
+          "additionalInfo",
+          "relatedActivity"
+        ]
+      },
+      "LogDetailDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 1
+          },
+          "createdAt": {
+            "type": "string",
+            "example": "2026-12-27T14:03:11.000Z"
+          },
+          "module": {
+            "type": "string",
+            "example": "authentication",
+            "nullable": true
+          },
+          "action": {
+            "type": "string",
+            "example": "User login"
+          },
+          "method": {
+            "type": "string",
+            "example": "POST"
+          },
+          "url": {
+            "type": "string",
+            "example": "/api/v1/authentication/login",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "enum": ["success", "failure"]
+          },
+          "statusCode": {
+            "type": "number",
+            "example": 201,
+            "nullable": true
+          },
+          "userId": {
+            "type": "number",
+            "example": 1,
+            "nullable": true
+          },
+          "userName": {
+            "type": "string",
+            "description": "Name of the account that acted.",
+            "nullable": true
+          },
+          "actor": {
+            "type": "string",
+            "description": "Masked email on public routes.",
+            "example": "ad***@example.com",
+            "nullable": true
+          },
+          "durationMs": {
+            "type": "number",
+            "example": 38,
+            "nullable": true
+          },
+          "requestId": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "params": {
+            "type": "object",
+            "description": "Route params, redacted.",
+            "nullable": true
+          },
+          "query": {
+            "type": "object",
+            "description": "Query, redacted.",
+            "nullable": true
+          },
+          "body": {
+            "type": "object",
+            "description": "Body, redacted.",
+            "nullable": true
+          },
+          "relatedErrors": {
+            "description": "Server errors of the same request.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LogErrorItemDto"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "createdAt",
+          "module",
+          "action",
+          "method",
+          "url",
+          "status",
+          "statusCode",
+          "userId",
+          "userName",
+          "actor",
+          "durationMs",
+          "requestId",
+          "description",
+          "params",
+          "query",
+          "body",
+          "relatedErrors"
+        ]
       },
       "UserResponseDto": {
         "type": "object",

@@ -1,0 +1,8 @@
+{
+  "CONTROLLER_PATH": "log",
+  "LIST": "list",
+  "MODULES": "modules",
+  "ERRORS": "errors",
+  "ERROR_DETAIL": "errors/:id",
+  "DETAIL": ":id"
+}

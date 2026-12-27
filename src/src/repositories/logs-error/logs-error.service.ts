@@ -2,7 +2,10 @@
 import { Injectable, Logger } from '@nestjs/common';
 
 // repositories
-import { LogsErrorRepository } from './repositories/logs-error.repository';
+import { LogsErrorFilters, LogsErrorRepository } from './repositories/logs-error.repository';
+
+// entities
+import { LogsErrorEntity } from './entities/logs-error.entity';
 
 // dto
 import { LogsErrorEntityDto } from './dto/logs-error.dto';
@@ -20,5 +23,22 @@ export class LogsErrorService {
     } catch (error: unknown) {
       this.logger.error(`Could not persist log_error: ${error instanceof Error ? error.message : String(error)}`);
     }
+  }
+
+  findPage(
+    filters: LogsErrorFilters,
+    page: number,
+    limit: number,
+    order: 'ASC' | 'DESC'
+  ): Promise<[LogsErrorEntity[], number]> {
+    return this.logsErrorRepository.findFiltered(filters, page, limit, order);
+  }
+
+  findOneById(id: number): Promise<LogsErrorEntity | null> {
+    return this.logsErrorRepository.findOneById(id);
+  }
+
+  findByRequestId(requestId: string): Promise<LogsErrorEntity[]> {
+    return this.logsErrorRepository.findByRequestId(requestId);
   }
 }

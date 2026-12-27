@@ -59,6 +59,7 @@ const ADMIN_KEYS = [
   'PERMISSIONS_ADMINISTRATION.VIEW',
   'PERMISSIONS_ADMINISTRATION.MANAGE',
   'FILES_ADMINISTRATION.MANAGE',
+  'LOGS_ADMINISTRATION.VIEW',
 ];
 
 describe('Permissions resolver and guard (integration)', () => {

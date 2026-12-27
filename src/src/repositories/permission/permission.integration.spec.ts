@@ -90,7 +90,7 @@ describe('Permission catalog (integration)', () => {
         .expect(200);
 
       const keys = (response.body as PermissionItem[]).map((item) => `${item.workspace.key}.${item.action.key}`);
-      expect(keys).toHaveLength(31);
+      expect(keys).toHaveLength(32);
       expect(keys).toContain('USERS_ADMINISTRATION.EDIT');
       expect(keys).toContain('USERS_ADMINISTRATION.DELETE');
     });

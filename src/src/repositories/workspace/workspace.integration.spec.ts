@@ -91,6 +91,7 @@ describe('Workspace catalog (integration)', () => {
         'RESERVATIONS',
         'COMMON_AREAS',
         'INCIDENTS',
+        'LOGS_ADMINISTRATION',
       ]);
     });
 
@@ -247,7 +248,7 @@ describe('Workspace catalog (integration)', () => {
         .set('Authorization', `Bearer ${adminToken}`)
         .expect(200);
       const all = response.body as { key: string; isActive: boolean }[];
-      expect(all).toHaveLength(9);
+      expect(all).toHaveLength(10);
       expect(all.find((workspace) => workspace.key === 'HOME')).toMatchObject({ isActive: false });
 
       await request(server())

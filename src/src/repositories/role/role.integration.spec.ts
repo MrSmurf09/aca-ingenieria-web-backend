@@ -93,7 +93,7 @@ describe('Role catalog (integration)', () => {
       const member = await roleByKey('member');
 
       expect(member.permissionIds).toEqual([await permissionIdOf(dataSource, 'HOME.VIEW')]);
-      expect((await roleByKey('admin')).permissionIds).toHaveLength(31);
+      expect((await roleByKey('admin')).permissionIds).toHaveLength(32);
     });
 
     it('answers 403 to a member', async () => {

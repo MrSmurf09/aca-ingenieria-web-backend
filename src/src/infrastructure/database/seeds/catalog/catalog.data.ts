@@ -81,6 +81,16 @@ export const workspaceCatalog: WorkspaceSeedItem[] = [
     sortOrder: 2,
     parentKey: null,
   },
+  // Read-only view of the audit trail and of the server errors. Only the admin role holds it.
+  {
+    key: 'LOGS_ADMINISTRATION',
+    label: 'Registros',
+    route: '/admin/logs',
+    icon: 'FiActivity',
+    group: 1,
+    sortOrder: 6,
+    parentKey: null,
+  },
 ];
 
 // VIEW on HOME; VIEW/CREATE/EDIT/DELETE on USERS_ADMINISTRATION; VIEW/MANAGE on PERMISSIONS_ADMINISTRATION; MANAGE on FILES_ADMINISTRATION.
@@ -93,6 +103,7 @@ export const permissionCatalog: PermissionSeedItem[] = [
   { workspaceKey: 'PERMISSIONS_ADMINISTRATION', actionKey: 'VIEW' },
   { workspaceKey: 'PERMISSIONS_ADMINISTRATION', actionKey: 'MANAGE' },
   { workspaceKey: 'FILES_ADMINISTRATION', actionKey: 'MANAGE' },
+  { workspaceKey: 'LOGS_ADMINISTRATION', actionKey: 'VIEW' },
   { workspaceKey: 'APARTMENTS', actionKey: 'VIEW' },
   { workspaceKey: 'APARTMENTS', actionKey: 'CREATE' },
   { workspaceKey: 'APARTMENTS', actionKey: 'EDIT' },
