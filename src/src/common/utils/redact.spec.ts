@@ -1,4 +1,4 @@
-import { maskEmail, redact, redactToJson, redactUrl } from './redact';
+import { maskEmail, redact, redactText, redactToJson, redactUrl } from './redact';
 
 describe('redact', () => {
   it('masks sensitive keys at any depth, case-insensitive', () => {
@@ -83,5 +83,29 @@ describe('redactUrl', () => {
   it('returns urls without query unchanged and tolerates malformed escapes', () => {
     expect(redactUrl('/users/1')).toBe('/users/1');
     expect(redactUrl('/x?%E0%A4%A=1&token=z')).toBe('/x?%E0%A4%A=1&token=[REDACTED]');
+  });
+
+  describe('redactText', () => {
+    it.each([
+      ['password=hunter2&name=Ana', 'password=[REDACTED]&name=Ana'], // pragma: allowlist secret
+      ['{"email":"a@b.co","password":"hunter2"}', '{"email":"a@b.co","password":"[REDACTED]"}'], // pragma: allowlist secret
+      [
+        'Unexpected token in {"refreshToken": "abc.def"} at 12',
+        'Unexpected token in {"refreshToken": "[REDACTED]"} at 12',
+      ],
+      ['code: 123456 expired', 'code: [REDACTED] expired'],
+      ['credential-auth=some-value sent', 'credential-auth=[REDACTED] sent'], // pragma: allowlist secret
+      ['header Authorization: Bearer abc123.def', 'header Authorization: [REDACTED]'],
+      ['sent eyJhbGciOiJIUzI1NiJ9.eyJpZCI6MX0.c2lnbmF0dXJl now', 'sent [REDACTED] now'],
+    ])('masks the secret in %s', (input, expected) => {
+      expect(redactText(input)).toBe(expected);
+    });
+
+    it('leaves text that has no secret as it is', () => {
+      const text =
+        'GET /api/v1/user/9 -> 404 The user was not found. errorCode: USER-004 at Object.<anonymous> (file.ts:10:5)';
+
+      expect(redactText(text)).toBe(text);
+    });
   });
 });

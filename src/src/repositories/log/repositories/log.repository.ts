@@ -23,6 +23,9 @@ export interface LogFilters {
   to?: Date;
 }
 
+// The entries of one request: a correlation id comes from a header, so what it can pull in is capped.
+const RELATED_LIMIT = 100;
+
 // `%`, `_` and `\` are literal characters in a search box, not pattern wildcards.
 const escapeLike = (term: string): string => term.trim().replace(/[\\%_]/g, '\\$&');
 
@@ -52,7 +55,7 @@ export class LogRepository extends BaseRepository<LogEntity, LogEntityDto> {
   }
 
   findByRequestId(requestId: string): Promise<LogEntity[]> {
-    return this.repository.find({ where: { requestId }, order: { createdAt: 'ASC', id: 'ASC' } });
+    return this.repository.find({ where: { requestId }, order: { createdAt: 'ASC', id: 'ASC' }, take: RELATED_LIMIT });
   }
 
   async distinctModules(): Promise<string[]> {

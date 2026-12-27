@@ -19,7 +19,7 @@ import { LogsErrorService } from '../../repositories/logs-error/logs-error.servi
 import { ErrorMessageService } from '../service/error-message.service';
 
 // utils
-import { redactToJson, redactUrl } from '../utils/redact';
+import { redactToJson, redactUrl, redactText } from '../utils/redact';
 
 // observability
 import { captureServerError } from '../observability/sentry';
@@ -71,8 +71,9 @@ export class GlobalExceptionFilter implements ExceptionFilter {
     if (!expected)
       void this.logsErrorService.saveError({
         level,
-        message: text,
-        stack: stack ?? null,
+        // Free text can quote the request (a JSON that fails to parse is echoed): mask what looks like a secret.
+        message: redactText(text),
+        stack: stack ? redactText(stack) : null,
         context:
           `${request.method} ${(request.route as { path?: string } | undefined)?.path ?? redactUrl(request.originalUrl)}`.slice(
             0,

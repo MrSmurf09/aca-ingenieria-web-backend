@@ -343,6 +343,23 @@ describe('Log viewer (integration)', () => {
       await get('errors?level=fatal').expect(400);
     });
 
+    it('masks a secret that a stored message or stack quotes (the free text of an error)', async () => {
+      const id = await insertError({
+        message: 'Unexpected token in {"password":"hunter2","email":"a@b.co"}', // pragma: allowlist secret
+        stack: 'Error: refreshToken=abc123 Bearer abc.def\n    at somewhere',
+      });
+
+      const list = await get('errors').expect(200);
+      const detail = await get(`errors/${id}`).expect(200);
+
+      for (const text of [JSON.stringify(list.body), JSON.stringify(detail.body)]) {
+        expect(text).not.toContain('hunter2');
+        expect(text).not.toContain('abc123');
+        expect(text).toContain('[REDACTED]');
+      }
+      expect((detail.body as { stack: string }).stack).toContain('at somewhere');
+    });
+
     it('answers the stack, the redacted request and the activity of the same request', async () => {
       const id = await insertError({
         requestId: 'req-5',

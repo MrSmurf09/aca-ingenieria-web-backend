@@ -25,6 +25,7 @@ import {
 } from './dto/log-viewer.dto';
 
 // utils
+import { redactText } from '../../common/utils/redact';
 import { safeJson, safeUrl, startOfDay, startOfNextDay } from './lib/log-viewer.util';
 
 // constant
@@ -104,7 +105,7 @@ export class LogViewerService {
     const names = await this.namesOf(activity.map((entry) => entry.userId));
     return {
       ...this.toError(row),
-      stack: row.stack,
+      stack: row.stack === null ? null : redactText(row.stack),
       request: safeJson(row.request),
       additionalInfo: safeJson(row.additionalInfo),
       relatedActivity: activity.map((entry) => this.toActivity(entry, names)),
@@ -139,7 +140,8 @@ export class LogViewerService {
       id: row.id,
       createdAt: row.createdAt,
       level: row.level,
-      message: row.message,
+      // Free text can quote the request: masked again on the way out, whatever was stored.
+      message: redactText(row.message),
       errorCode: row.errorCode,
       context: row.context,
       method: row.method,

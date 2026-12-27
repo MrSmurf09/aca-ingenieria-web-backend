@@ -20,6 +20,26 @@ const isSensitiveKey = (key: string): boolean => {
   return SENSITIVE_EXACT.includes(normalized) || SENSITIVE_FRAGMENTS.some((fragment) => normalized.includes(fragment));
 };
 
+// Free text (an error message, a stack) can quote part of the request: a JSON that fails to parse is echoed back with the
+// text around the failure. These patterns mask what looks like a secret in text that is not structured data.
+const SECRET_FRAGMENTS = SENSITIVE_FRAGMENTS.join('|');
+const JWT_PATTERN = /eyJ[\w-]{8,}\.[\w-]{8,}\.[\w-]*/g;
+const BEARER_PATTERN = /\bBearer\s+[\w.~+/=-]+/gi;
+// `password=hunter2`, `"refreshToken": "abc"`, `code: 123456`: the key (any case, quoted or not) and the value after it.
+const KEY_VALUE_PATTERN = new RegExp(
+  `((?<![\\w-])["']?(?:[\\w-]*(?:${SECRET_FRAGMENTS})[\\w-]*|${SENSITIVE_EXACT.join('|')})["']?\\s*[:=]\\s*)((?:Bearer\\s+)?(?:"[^"]*"|'[^']*'|[^\\s,;&})\\]]+))`,
+  'gi'
+);
+
+// The key stays, the value goes; a quoted value keeps its quotes so the text still reads as what it was.
+const maskValue = (_match: string, key: string, value: string): string => {
+  const quote = value.startsWith('"') || value.startsWith("'") ? value[0] : '';
+  return `${key}${quote}${MASK}${quote}`;
+};
+
+export const redactText = (text: string): string =>
+  text.replace(KEY_VALUE_PATTERN, maskValue).replace(JWT_PATTERN, MASK).replace(BEARER_PATTERN, `Bearer ${MASK}`);
+
 export const redact = (value: unknown, depth = 0): unknown => {
   if (typeof value === 'string') {
     return value.length > MAX_STRING_LENGTH ? `${value.slice(0, MAX_STRING_LENGTH)}[TRUNCATED]` : value;
