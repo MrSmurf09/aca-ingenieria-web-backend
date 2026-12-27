@@ -26,10 +26,10 @@ const JWT_PATTERN = /eyJ[\w-]{8,}\.[\w-]{8,}\.[\w-]*/g;
 const BEARER_PATTERN = /\bBearer\s+[\w.~+/=-]+/gi;
 // `password=hunter2`, `"refreshToken": "abc"`, `code: 123456`. Two steps keep it linear and keep a plain word before a secret
 // from hiding it (in `Error: refreshToken=abc` the key `Error` is not a secret, and `refreshToken` is still found): the first
-// pattern finds every key (at most 64 characters) followed by `:` or `=`; only for a secret key is its value read, with the
+// pattern finds every key (at most 256 characters; the quotes around it need not match, a cut text may keep only one) followed by `:` or `=`; only for a secret key is its value read, with the
 // second one. A quoted value understands escapes, and a quote that is never closed masks up to the end of the line, so a cut
 // or malformed text cannot hide the rest of a value.
-const KEY_PATTERN = /(?<![\w-])(["']?)([\w-]{1,64})\1(\s*[:=]\s*)/g;
+const KEY_PATTERN = /(?<![\w-])["']?([\w-]{1,256})["']?(\s*[:=]\s*)/g;
 const VALUE_PATTERN =
   /(?:Bearer\s+)?(?:"(?:\\.|[^"\\\n])*(?:"|(?=\n)|$)|'(?:\\.|[^'\\\n])*(?:'|(?=\n)|$)|[^\s,;&})\]]+)/y;
 
@@ -38,7 +38,7 @@ const maskKeyValues = (text: string): string => {
   let masked = '';
   let copied = 0;
   for (const found of text.matchAll(KEY_PATTERN)) {
-    const [whole, , key] = found;
+    const [whole, key] = found;
     const valueStart = found.index + whole.length;
     if (found.index < copied || !key || !isSensitiveKey(key)) continue;
     VALUE_PATTERN.lastIndex = valueStart;
@@ -59,9 +59,8 @@ export const redactText = (text: string): string => {
 };
 
 export const redact = (value: unknown, depth = 0): unknown => {
-  if (typeof value === 'string') {
-    return value.length > MAX_STRING_LENGTH ? `${value.slice(0, MAX_STRING_LENGTH)}[TRUNCATED]` : value;
-  }
+  // A string is free text too (a message that quotes the request): its secrets are masked, and it is truncated.
+  if (typeof value === 'string') return redactText(value);
   if (value === null || typeof value !== 'object') return value;
   if (depth >= MAX_DEPTH) return '[MAX_DEPTH]';
   if (Array.isArray(value)) return value.map((item) => redact(item, depth + 1));

@@ -123,6 +123,19 @@ describe('redactUrl', () => {
       expect(Date.now() - started).toBeLessThan(500);
     });
 
+    it('masks a value whose key lost one of its quotes in a cut text', () => {
+      expect(redactText('password":"hunter2"')).toBe('password":"[REDACTED]"'); // pragma: allowlist secret
+      expect(redactText('{password":"hunter2"}')).toBe('{password":"[REDACTED]"}'); // pragma: allowlist secret
+      expect(redactText('{"password:"hunter2"}')).toBe('{"password:"[REDACTED]"}'); // pragma: allowlist secret
+    });
+
+    it('masks the text inside the strings of structured data', () => {
+      expect(redact({ message: 'failed near {"password":"hunter2"}' })).toEqual({
+        // pragma: allowlist secret
+        message: 'failed near {"password":"[REDACTED]"}',
+      });
+    });
+
     it('finds a secret key that follows a plain word and a colon', () => {
       expect(redactText('Error: refreshToken=abc123 failed')).toBe('Error: refreshToken=[REDACTED] failed');
     });

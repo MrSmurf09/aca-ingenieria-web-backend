@@ -377,6 +377,11 @@ describe('Log viewer (integration)', () => {
 
       expect(stored?.message).toBe('The request body could not be read.');
       expect(stored?.stack).toBeNull();
+      // No column of the row, whichever one repeats the request, may hold what was submitted.
+      const [row] = await dataSource.query<{ row: string }[]>(
+        'SELECT row_to_json(e)::text AS "row" FROM "log_error" e ORDER BY "id" DESC LIMIT 1'
+      );
+      expect(row?.row).not.toContain('hunter2');
     });
 
     it('answers the stack, the redacted request and the activity of the same request', async () => {

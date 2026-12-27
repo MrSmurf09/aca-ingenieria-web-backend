@@ -93,7 +93,8 @@ export class GlobalExceptionFilter implements ExceptionFilter {
         statusCode,
         errorCode,
         request: redactToJson({ body: request.body as unknown, params: request.params, query: request.query }),
-        additionalInfo: redactToJson(isHttp ? exception.getResponse() : undefined),
+        // The answer of a body-parser failure repeats the text around it, like the message.
+        additionalInfo: bodyParserFailure ? null : redactToJson(isHttp ? exception.getResponse() : undefined),
       });
 
     // Only server failures go to Sentry (a no-op while it is off); the 4xx of the catalog are the client's doing.
