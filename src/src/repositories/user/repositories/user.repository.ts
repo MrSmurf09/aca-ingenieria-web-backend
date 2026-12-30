@@ -1,7 +1,6 @@
 // libraries
-import type { QueryDeepPartialEntity } from 'typeorm/query-builder/QueryPartialEntity';
 import { Injectable } from '@nestjs/common';
-import { DataSource, FindOptionsWhere, ILike, In, QueryRunner } from 'typeorm';
+import { DataSource, FindOptionsWhere, ILike, In, QueryDeepPartialEntity, QueryRunner } from 'typeorm';
 
 // repositories
 import { BaseRepository } from '../../../common/repositories/base.repository';
