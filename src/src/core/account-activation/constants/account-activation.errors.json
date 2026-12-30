@@ -1,0 +1,23 @@
+{
+  "invalidLink": {
+    "code": "ACTIVATION-001",
+    "messages": {
+      "en": "This activation link is no longer valid.",
+      "es": "Este enlace de activación ya no es válido."
+    }
+  },
+  "alreadyActive": {
+    "code": "ACTIVATION-002",
+    "messages": {
+      "en": "This account is already active.",
+      "es": "Esta cuenta ya está activa."
+    }
+  },
+  "weakPassword": {
+    "code": "ACTIVATION-003",
+    "messages": {
+      "en": "The password must have between 10 and 128 characters.",
+      "es": "La contraseña debe tener entre 10 y 128 caracteres."
+    }
+  }
+}

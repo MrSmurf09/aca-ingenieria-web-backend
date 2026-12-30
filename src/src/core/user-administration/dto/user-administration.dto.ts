@@ -15,12 +15,19 @@ export class CreateUserDto extends PickType(UserEntityDto, ['name', 'nickName', 
 }
 
 export class CreatedUserResponseDto {
-  @ApiProperty({ description: 'Id of the new user.', example: 12, type: Number })
-  id!: number;
-
   @ApiProperty({
     description:
-      'Temporary password, shown only in this answer. The user must replace it at the first login. A replay of the same Idempotency-Key answers null.',
+      'Id of the new user. The account starts pending: the welcome email carries the link where the person chooses their password.',
+    example: 12,
+    type: Number,
+  })
+  id!: number;
+}
+
+export class TemporaryPasswordResponseDto {
+  @ApiProperty({
+    description:
+      'Temporary password, shown only in this answer. The person must replace it at the first login. A replay of the same Idempotency-Key answers null: it is never stored.',
     example: 'Kp7#mWq2Xv9@Rt4n',
     type: String,
     nullable: true,

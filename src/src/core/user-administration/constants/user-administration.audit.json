@@ -1,5 +1,7 @@
 {
   "MODULE": "user",
   "CREATE_USER": "Create user",
+  "RESEND_ACTIVATION": "Resend activation",
+  "TEMPORARY_PASSWORD": "Generate temporary password",
   "REMOVE_USER": "Delete user"
 }

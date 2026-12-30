@@ -114,3 +114,20 @@ export const MAIL_STYLES = {
     textAlign: 'center',
   },
 } satisfies Record<string, CSSProperties>;
+
+// The call-to-action emails (an invitation with a button and its link); apart from MAIL_STYLES to keep each type small.
+export const MAIL_ACTION_STYLES = {
+  buttonWrap: { padding: '4px 32px 16px', textAlign: 'center' },
+  button: {
+    ...BODY_TEXT,
+    display: 'inline-block',
+    padding: '12px 28px',
+    fontSize: '16px',
+    fontWeight: 700,
+    color: MAIL_COLORS.white,
+    backgroundColor: MAIL_COLORS.primary,
+    borderRadius: '8px',
+    textDecoration: 'none',
+  },
+  smallNote: { ...BODY_TEXT, marginBottom: '8px', fontSize: '12px', color: MAIL_COLORS.muted, textAlign: 'center' },
+} satisfies Record<string, CSSProperties>;

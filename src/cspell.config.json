@@ -24,7 +24,9 @@
     "tonumber",
     "perez",
     "timestamptz",
-    "xact"
+    "xact",
+    "Vecindo",
+    "getdel"
   ],
   "ignoreRegExpList": [
     "GHSA(-[0-9a-z]{4}){3}"

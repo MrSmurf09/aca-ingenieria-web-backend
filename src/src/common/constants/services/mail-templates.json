@@ -23,11 +23,14 @@
       }
     },
     "welcome": {
-      "subject": "Bienvenido",
+      "subject": "Activa tu cuenta de Vecindo",
       "texts": {
-        "documentTitle": "Bienvenido",
-        "title": "Bienvenido",
-        "intro": "Tu cuenta fue creada correctamente."
+        "documentTitle": "Activa tu cuenta",
+        "title": "Bienvenido a Vecindo",
+        "intro": "Tu cuenta fue creada. Para empezar, elige tu contraseña con el botón de abajo.",
+        "ctaLabel": "Activar mi cuenta",
+        "expiryNote": "El enlace vale {hours} horas y solo se puede usar una vez.",
+        "ignoreNote": "Si no esperabas este correo, puedes ignorarlo: sin el enlace nadie puede entrar a la cuenta."
       }
     }
   }

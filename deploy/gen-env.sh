@@ -46,6 +46,8 @@ HOST_MAIL=mailpit
 PORT_MAIL=1025
 USER_PROVIDER_MAIL=no-reply@${HOST}
 PASSWORD_PROVIDER_MAIL=unused
+# The activation link of the welcome email points here
+APP_PUBLIC_URL=https://${HOST}
 
 # Uploads: the instance role gives access to this bucket, no keys needed
 S3_BUCKET=${BUCKET}

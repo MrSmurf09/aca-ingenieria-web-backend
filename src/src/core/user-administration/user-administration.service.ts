@@ -7,7 +7,7 @@ import { AppException } from '../../common/exceptions/app.exception';
 
 // services
 import { ArgonService } from '../../common/service/argon2.service';
-import { EmailQueueService } from '../../common/queue/email-queue.service';
+import { AccountActivationService } from '../account-activation/account-activation.service';
 import { UserService } from '../../repositories/user/user.service';
 import { RoleService } from '../../repositories/role/role.service';
 import { ApartmentResidentService } from '../../repositories/apartment-resident/apartment-resident.service';
@@ -16,7 +16,7 @@ import { PermissionsCacheService } from '../../common/service/permissions-cache.
 import { PermissionsResolverService } from '../permissions-resolver/permissions-resolver.service';
 
 // dto
-import { CreatedUserResponseDto, CreateUserDto } from './dto/user-administration.dto';
+import { CreatedUserResponseDto, CreateUserDto, TemporaryPasswordResponseDto } from './dto/user-administration.dto';
 
 // utils
 import { generateTemporaryPassword } from '../../common/utils/temporary-password';
@@ -26,7 +26,6 @@ import * as CONSTANTS_USER_ERROR from '../../repositories/user/constants/user.er
 import { ADMIN_ROLE_KEY } from '../../common/constants/global/role-keys.constants';
 import * as WORKSPACE_KEY from '../../common/constants/global/workspace-keys.json';
 import * as ACTION_KEY from '../../common/constants/global/action-keys.json';
-import * as CONSTANTS_NODEMAILER from '../../common/constants/services/nodemailer.json';
 import * as CONSTANTS_PERMISSIONS_ADMIN_ERROR from '../permissions-administration/constants/permissions-administration.errors.json';
 
 @Injectable()
@@ -40,26 +39,50 @@ export class UserAdministrationService {
     private readonly argonService: ArgonService,
     private readonly refreshTokenService: RefreshTokenService,
     private readonly apartmentResidentService: ApartmentResidentService,
-    private readonly emailQueueService: EmailQueueService,
+    private readonly accountActivationService: AccountActivationService,
     private readonly permissionsCacheService: PermissionsCacheService,
     private readonly permissionsResolverService: PermissionsResolverService
   ) {}
 
-  // The account is born with its role and a server-generated temporary password that only this answer carries: the
-  // welcome email, the logs and the idempotency store never see it. The row is one INSERT, so it is atomic by itself.
+  // The account is born with its role and a password nobody knows (the server generates one and keeps only its hash),
+  // pending activation. The welcome email carries the link where the person chooses theirs; the administrator's backups
+  // are `resendActivation` and `generateTemporaryPassword`. The row is one INSERT, so it is atomic by itself.
   async createUser(createUserDto: CreateUserDto, actorId: number): Promise<CreatedUserResponseDto> {
     if (!(await this.roleService.exists(createUserDto.roleId))) {
       throw new AppException(CONSTANTS_PERMISSIONS_ADMIN_ERROR.invalidRoleId, HttpStatus.BAD_REQUEST);
     }
     await this.assertCanAssignRole(createUserDto.roleId, actorId);
-    const temporaryPassword = generateTemporaryPassword();
     const user = await this.userService.createForAdmin({
       ...createUserDto,
-      passwordHash: await this.argonService.hashPassword(temporaryPassword),
+      passwordHash: await this.argonService.hashPassword(generateTemporaryPassword()),
     });
     await this.permissionsCacheService.invalidateUser(user.id);
-    await this.emailQueueService.enqueue(CONSTANTS_NODEMAILER.templateWelcome, user.email);
-    return { id: user.id, temporaryPassword };
+    await this.accountActivationService.invite(user);
+    return { id: user.id };
+  }
+
+  async resendActivation(userId: number, actorId: number): Promise<boolean> {
+    await this.assertCanActOn(userId, actorId);
+    return this.accountActivationService.resend(userId);
+  }
+
+  // A temporary password lets whoever holds it sign in as that account, so the actor must already hold everything the
+  // account can do: otherwise a pending administrator could be taken over by someone with only USERS_ADMINISTRATION.CREATE.
+  async generateTemporaryPassword(userId: number, actorId: number): Promise<TemporaryPasswordResponseDto> {
+    await this.assertCanActOn(userId, actorId);
+    return { temporaryPassword: await this.accountActivationService.generateTemporaryPassword(userId) };
+  }
+
+  // Same rule as assigning a role, applied to the target's effective permissions (role plus overrides): the answer never
+  // says which ones. An account that does not exist is a 404, as everywhere else.
+  private async assertCanActOn(targetId: number, actorId: number): Promise<void> {
+    await this.userService.findOneOrThrow(targetId);
+    const actorKeys = await this.permissionsResolverService.getEffectivePermissionKeys(actorId);
+    if (actorKeys.has(`${WORKSPACE_KEY.PERMISSIONS_ADMINISTRATION}.${ACTION_KEY.MANAGE}`)) return;
+    const targetKeys = await this.permissionsResolverService.getEffectivePermissionKeys(targetId);
+    if (![...targetKeys].every((key) => actorKeys.has(key))) {
+      throw new AppException(CONSTANTS_USER_ERROR.cannotAssignRole, HttpStatus.FORBIDDEN);
+    }
   }
 
   // Anti privilege escalation: PERMISSIONS_ADMINISTRATION.MANAGE assigns any role; anyone else only a role whose

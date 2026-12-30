@@ -1,5 +1,7 @@
 {
   "CONTROLLER_PATH": "user",
   "CREATE_USER": "create-user",
+  "RESEND_ACTIVATION": ":id/resend-activation",
+  "TEMPORARY_PASSWORD": ":id/temporary-password",
   "REMOVE": ":id"
 }

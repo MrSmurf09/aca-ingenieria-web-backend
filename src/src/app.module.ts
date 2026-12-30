@@ -24,6 +24,7 @@ import { PermissionsResolverModule } from './core/permissions-resolver/permissio
 import { PermissionsAdministrationModule } from './core/permissions-administration/permissions-administration.module';
 import { MaintenanceModule } from './core/maintenance/maintenance.module';
 import { UserAdministrationModule } from './core/user-administration/user-administration.module';
+import { AccountActivationModule } from './core/account-activation/account-activation.module';
 import { FileFlowModule } from './core/file/file-flow.module';
 import { UserAvatarModule } from './core/user-avatar/user-avatar.module';
 import { UserIdentityModule } from './repositories/user-identity/user-identity.module';
@@ -91,6 +92,7 @@ import { GlobalExceptionFilter } from './common/filters/global-exception.filter'
     FileFlowModule,
     UserAvatarModule,
     UserAdministrationModule,
+    AccountActivationModule,
     UserIdentityModule,
     UserMfaModule,
   ],

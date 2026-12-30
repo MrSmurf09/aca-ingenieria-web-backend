@@ -205,6 +205,7 @@ export class UserService {
       isState: user.isState,
       roleKey: user.role?.key ?? null,
       avatarFileId: user.avatarFileId ?? null,
+      pendingActivation: user.mustChangePassword,
     };
   }
 

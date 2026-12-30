@@ -59,6 +59,13 @@ export class UserListItemDto extends UserResponseDto {
     nullable: true,
   })
   avatarFileId!: number | null;
+
+  @ApiProperty({
+    description: 'Whether the account is still waiting for its first password (never activated).',
+    example: false,
+    type: Boolean,
+  })
+  pendingActivation!: boolean;
 }
 
 // The caller's own profile (GET /user/me): the same sanitized shape as the admin list, plus the role's

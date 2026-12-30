@@ -7,7 +7,7 @@ import { Throttle } from '@nestjs/throttler';
 import { UserAdministrationService } from './user-administration.service';
 
 // dto
-import { CreatedUserResponseDto, CreateUserDto } from './dto/user-administration.dto';
+import { CreatedUserResponseDto, CreateUserDto, TemporaryPasswordResponseDto } from './dto/user-administration.dto';
 
 // decorator
 import { AuthenticatedUser } from '../../common/strategies/jwt.strategy.service';
@@ -37,12 +37,11 @@ const CONTROLLER_PATH = CONSTANTS_ENDPOINTS_USER_ADMINISTRATION.CONTROLLER_PATH;
 export class UserAdministrationController {
   constructor(private readonly userAdministrationService: UserAdministrationService) {}
 
-  // Admin-only: no public self-signup (see the user-roles-permissions spec, Flow 6/D5). The answer carries the temporary
-  // password once: it is never cached (`no-store`) and the idempotency store keeps it redacted.
+  // Admin-only: no public self-signup (see the user-roles-permissions spec, Flow 6/D5). The answer carries only the id:
+  // the person chooses their password with the link of the welcome email.
   @Post(CONSTANTS_ENDPOINTS_USER_ADMINISTRATION.CREATE_USER)
-  @Idempotent({ redact: ['temporaryPassword'] })
+  @Idempotent()
   @Throttle(THROTTLE.SENSITIVE)
-  @Header('Cache-Control', 'no-store')
   @Audit({
     action: CONSTANTS_AUDIT_USER_ADMINISTRATION.CREATE_USER,
     module: CONSTANTS_AUDIT_USER_ADMINISTRATION.MODULE,
@@ -55,6 +54,40 @@ export class UserAdministrationController {
     @CurrentUser() actor: AuthenticatedUser
   ): Promise<CreatedUserResponseDto> {
     return this.userAdministrationService.createUser(createUserDto, actor.id);
+  }
+
+  @Post(CONSTANTS_ENDPOINTS_USER_ADMINISTRATION.RESEND_ACTIVATION)
+  @Idempotent()
+  @Throttle(THROTTLE.SENSITIVE)
+  @Audit({
+    action: CONSTANTS_AUDIT_USER_ADMINISTRATION.RESEND_ACTIVATION,
+    module: CONSTANTS_AUDIT_USER_ADMINISTRATION.MODULE,
+  })
+  @ApiSwaggerResponse(API_OPERATION.RESEND_ACTIVATION, API_ERRORS.RESEND_ACTIVATION)
+  @ApiCreatedResponse({ type: Boolean })
+  @RequirePermission(WORKSPACE_KEY.USERS_ADMINISTRATION, ACTION_KEY.CREATE)
+  resendActivation(@Param('id', ParseIntPipe) id: number, @CurrentUser() actor: AuthenticatedUser): Promise<boolean> {
+    return this.userAdministrationService.resendActivation(id, actor.id);
+  }
+
+  // The answer carries the temporary password once: it is never cached (`no-store`) and the idempotency store keeps it
+  // redacted.
+  @Post(CONSTANTS_ENDPOINTS_USER_ADMINISTRATION.TEMPORARY_PASSWORD)
+  @Idempotent({ redact: ['temporaryPassword'] })
+  @Throttle(THROTTLE.SENSITIVE)
+  @Header('Cache-Control', 'no-store')
+  @Audit({
+    action: CONSTANTS_AUDIT_USER_ADMINISTRATION.TEMPORARY_PASSWORD,
+    module: CONSTANTS_AUDIT_USER_ADMINISTRATION.MODULE,
+  })
+  @ApiSwaggerResponse(API_OPERATION.TEMPORARY_PASSWORD, API_ERRORS.TEMPORARY_PASSWORD)
+  @ApiCreatedResponse({ type: TemporaryPasswordResponseDto })
+  @RequirePermission(WORKSPACE_KEY.USERS_ADMINISTRATION, ACTION_KEY.CREATE)
+  generateTemporaryPassword(
+    @Param('id', ParseIntPipe) id: number,
+    @CurrentUser() actor: AuthenticatedUser
+  ): Promise<TemporaryPasswordResponseDto> {
+    return this.userAdministrationService.generateTemporaryPassword(id, actor.id);
   }
 
   @Delete(CONSTANTS_ENDPOINTS_USER_ADMINISTRATION.REMOVE)
