@@ -130,6 +130,11 @@ describe('Email queue (integration)', () => {
     await vi.waitFor(async () => expect(await queue.getFailedCount()).toBe(1), { timeout: 10_000 });
     expect(errors).toHaveBeenCalled();
     expect(JSON.stringify(errors.mock.calls)).not.toContain(user.email);
+    // The failed job stays for diagnosis, but the code it carried is gone.
+    await vi.waitFor(async () => {
+      const [failed] = await queue.getFailed();
+      expect((failed?.data as { params?: unknown } | undefined)?.params).toEqual({});
+    });
   });
 
   it('skips a verification code that expired while the job waited', async () => {

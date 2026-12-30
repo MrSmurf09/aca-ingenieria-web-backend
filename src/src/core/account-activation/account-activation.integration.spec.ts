@@ -24,6 +24,8 @@ import { REDIS_CLIENT } from '../../common/constants/global/redis.constants';
 import * as AUTH_ENDPOINTS from '../authentication/constants/authentication.endpoints.json';
 import * as WORKSPACE_KEY from '../../common/constants/global/workspace-keys.json';
 import * as ACTION_KEY from '../../common/constants/global/action-keys.json';
+import * as USER_ENDPOINTS from '../../repositories/user/constants/user.endpoints.json';
+import { UserService } from '../../repositories/user/user.service';
 import * as ADMIN_ENDPOINTS from '../user-administration/constants/user-administration.endpoints.json';
 import * as ACTIVATION_ENDPOINTS from './constants/account-activation.endpoints.json';
 
@@ -309,6 +311,51 @@ describe('Account activation by link (integration)', () => {
 
       await post(temporaryUrl(id), memberToken).expect(403);
       await request(server()).post(temporaryUrl(id)).expect(401);
+    });
+  });
+
+  describe('what changes between the check and the write', () => {
+    it('does not overwrite the password chosen by the person when they activate while the administrator generates one (race)', async () => {
+      const id = await invite();
+      const token = await linkTokenOf(newUser().email);
+      await activate(token).expect(201);
+      const [pending] = await dataSource.query<Record<string, unknown>[]>('SELECT * FROM "users" WHERE id = $1', [id]);
+      // The administrator's check still saw the account pending: the write must not trust it.
+      const stale = vi
+        .spyOn(app.get(UserService), 'findOneOrThrow')
+        .mockResolvedValue({ ...pending, mustChangePassword: true } as never);
+      try {
+        const response = await post(temporaryUrl(id), adminToken);
+
+        expect(response.status).toBe(409);
+        expect(response.body).toMatchObject({ errorCode: 'ACTIVATION-002' });
+      } finally {
+        stale.mockRestore();
+      }
+      await login(newUser().email, NEW_PASSWORD)
+        .expect(201)
+        .expect((res) => expect((res.body as { token?: string }).token).toBeDefined());
+    });
+
+    it('stops the link that went to the old address when the email of a pending account is corrected', async () => {
+      const id = await invite();
+      const oldLink = await linkTokenOf(newUser().email);
+      await request(server())
+        .put(`/api/v1/${USER_ENDPOINTS.CONTROLLER_PATH}/${USER_ENDPOINTS.ADMIN_UPDATE.replace(':id', String(id))}`)
+        .set('Authorization', `Bearer ${adminToken}`)
+        .set('Idempotency-Key', randomUUID())
+        .send({ email: 'corrected@example.com' })
+        .expect(200);
+
+      const old = await activate(oldLink);
+
+      expect(old.status).toBe(400);
+      expect(old.body).toMatchObject({ errorCode: 'ACTIVATION-001' });
+      await post(resendUrl(id), adminToken).expect(201);
+      const fresh = await linkTokenOf('corrected@example.com');
+      const response = await activate(fresh);
+      expect(response.status).toBe(201);
+      expect(response.body).toEqual({ email: 'corrected@example.com' });
     });
   });
 
