@@ -1,11 +1,15 @@
 // Libraries
 import { BaseEntity } from '../../../common/entities/base.entity';
-import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
+import { Column, Entity, Index, JoinColumn, ManyToOne } from 'typeorm';
 import { Exclude } from 'class-transformer';
 
 // Entities
 import { RoleEntity } from '../../role/entities/role.entity';
 
+// Unique only among the accounts that are not deleted (migration UniqueOnlyAmongActiveUsers): a deleted user frees its
+// email and nickname. The index names keep "email" and "nickName": UserService maps the violation to a 409 by name.
+@Index('users_email_active_key', ['email'], { unique: true, where: '"deletedAt" IS NULL' })
+@Index('users_nickName_active_key', ['nickName'], { unique: true, where: '"deletedAt" IS NULL' })
 @Entity('users')
 export class UserEntity extends BaseEntity {
   @Column('text')
@@ -14,14 +18,12 @@ export class UserEntity extends BaseEntity {
   @Column({
     type: 'varchar',
     length: 255,
-    unique: true,
   })
   nickName!: string;
 
   @Column({
     type: 'varchar',
     length: 255,
-    unique: true,
   })
   email!: string;
 

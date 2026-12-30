@@ -145,10 +145,13 @@ describe('BaseRepository (integration)', () => {
       expect((await repository.findById({ id: gone.id }))?.id).toBe(gone.id);
     });
 
-    it('keeps unique columns unique among deleted rows (AC8)', async () => {
+    it('frees the unique columns of a deleted row but keeps them unique among active ones (AC8)', async () => {
       const gone = await repository.create(newUser('same@example.com'));
       await repository.softDelete({ id: gone.id });
 
+      const again = await repository.create(newUser('same@example.com'));
+
+      expect(again.id).not.toBe(gone.id);
       await expect(repository.create(newUser('same@example.com'))).rejects.toThrow();
     });
   });
