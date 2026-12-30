@@ -80,7 +80,7 @@ describe('Idempotency-Key on the Redis driver (integration)', () => {
     const first = await createUser(newUser, key).expect(201);
     const second = await createUser(newUser, key).expect(201);
 
-    expect(second.body).toEqual({ id: (first.body as { id: number }).id, temporaryPassword: null });
+    expect(second.body).toEqual({ id: (first.body as { id: number }).id });
     expect(await countUsers(newUser.email)).toBe(1);
     expect(await redis.exists(`idempotency:${adminId}:${key}`)).toBe(1);
     const rows = await dataSource.query<{ count: string }[]>('SELECT count(*) FROM "idempotency_key"');

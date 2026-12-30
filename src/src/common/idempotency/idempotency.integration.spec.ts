@@ -88,10 +88,9 @@ describe('Idempotency-Key (integration)', () => {
     const first = await createUser(newUser, key).expect(201);
     const second = await createUser(newUser, key).expect(201);
 
-    const created = first.body as { id: number; temporaryPassword: string | null };
-    expect(created.temporaryPassword).toEqual(expect.any(String));
-    // The replay is the first answer with the one-time secret removed: the store never kept it.
-    expect(second.body).toEqual({ id: created.id, temporaryPassword: null });
+    const created = first.body as { id: number };
+    // The replay is the first answer, stored as it was: there is no secret in it.
+    expect(second.body).toEqual({ id: created.id });
     expect(await countUsers(newUser.email)).toBe(1);
     await vi.waitFor(() => expect(sentEmails).toHaveLength(1));
   });

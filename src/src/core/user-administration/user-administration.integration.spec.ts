@@ -38,7 +38,6 @@ const createUrl = `/api/v1/${ENDPOINTS.CONTROLLER_PATH}/${ENDPOINTS.CREATE_USER}
 
 interface Created {
   id: number;
-  temporaryPassword: string | null;
 }
 
 describe('User administration: create (integration)', () => {
@@ -95,29 +94,17 @@ describe('User administration: create (integration)', () => {
   });
 
   describe('POST /user/create-user', () => {
-    it('answers the id and a temporary password that satisfies the policy, never cached (AC1)', async () => {
+    it('answers only the id: no password anywhere in the answer (AC1)', async () => {
       const response = await create(newUser());
 
       expect(response.status).toBe(201);
-      const { id, temporaryPassword } = response.body as Created;
-      expect(id).toEqual(expect.any(Number));
-      expect(temporaryPassword).toHaveLength(16);
-      expect(temporaryPassword).toMatch(/[A-Z]/);
-      expect(temporaryPassword).toMatch(/\d/);
-      expect(temporaryPassword).toMatch(/[^A-Za-z0-9]/);
-      expect(response.headers['cache-control']).toBe('no-store');
+      const body = response.body as Created;
+      expect(Object.keys(body)).toEqual(['id']);
+      expect(typeof body.id).toBe('number');
     });
 
-    it('gives every account its own temporary password (AC1)', async () => {
-      const first = (await create(newUser()).expect(201)).body as Created;
-      const second = (await create({ ...newUser(), nickName: 'grace2', email: 'grace2@example.com' }).expect(201))
-        .body as Created;
-
-      expect(first.temporaryPassword).not.toBe(second.temporaryPassword);
-    });
-
-    it('stores the role, the forced change and only a hash of the password (AC2)', async () => {
-      const { id, temporaryPassword } = (await create(newUser()).expect(201)).body as Created;
+    it('stores the role, a pending account and only a hash of a password nobody knows (AC1)', async () => {
+      const { id } = (await create(newUser()).expect(201)).body as Created;
 
       const [row] = await dataSource.query<{ roleId: number; mustChangePassword: boolean; password: string }[]>(
         'SELECT "roleId", "mustChangePassword", "password" FROM "users" WHERE "id" = $1',
@@ -126,7 +113,6 @@ describe('User administration: create (integration)', () => {
       expect(row.roleId).toBe(memberRoleId);
       expect(row.mustChangePassword).toBe(true);
       expect(row.password).toMatch(/^\$argon2/);
-      expect(row.password).not.toContain(temporaryPassword);
     });
 
     it('gives the new account its password identity (phase 5, AC2)', async () => {
@@ -139,38 +125,39 @@ describe('User administration: create (integration)', () => {
       expect(rows).toEqual([{ provider: 'password', providerUserId: String(id) }]);
     });
 
-    it('lets the new user sign in with it and be told to change it (AC2, AC6)', async () => {
-      const { temporaryPassword } = (await create(newUser()).expect(201)).body as Created;
+    it('emails the activation link to the new user and shows the pending flag in the list (AC1)', async () => {
+      const { id } = (await create(newUser()).expect(201)).body as Created;
 
-      const response = await request(server())
-        .post(authUrl(AUTH_ENDPOINTS.LOGIN))
-        .set('credential-auth', base64(temporaryPassword as string))
-        .send({ email: newUser().email })
-        .expect(201);
-
-      expect((response.body as { mustChangePassword: boolean }).mustChangePassword).toBe(true);
+      await vi.waitFor(() => expect(sentEmails.map((email) => email.to)).toContain(newUser().email));
+      const [mail] = sentEmails.filter((email) => email.to === newUser().email);
+      expect(mail.html).toMatch(/\/activate\?token=[A-Za-z0-9_-]{43}/);
+      const list = await request(server()).get(listUsersUrl).set('Authorization', `Bearer ${adminToken}`).expect(200);
+      const items = (list.body as { items: { id: number; pendingActivation: boolean }[] }).items;
+      expect(items.find((item) => item.id === id)?.pendingActivation).toBe(true);
+      expect(items.find((item) => item.id === memberId)?.pendingActivation).toBe(false);
     });
 
-    it('keeps the password out of the email, the audit log, the error log and the idempotency store (AC3)', async () => {
-      const { temporaryPassword } = (await create(newUser()).expect(201)).body as Created;
+    it('keeps the activation token out of the audit log, the error log and the idempotency store (AC8)', async () => {
+      await create(newUser()).expect(201);
       await vi.waitFor(() => expect(sentEmails.map((email) => email.to)).toContain(newUser().email));
+      const token = /token=([A-Za-z0-9_-]{43})/.exec(sentEmails[0].html)?.[1] as string;
 
       const everywhere = JSON.stringify([
-        sentEmails,
         await dataSource.query('SELECT * FROM "log"'),
         await dataSource.query('SELECT * FROM "log_error"'),
         await dataSource.query('SELECT * FROM "idempotency_key"'),
       ]);
-      expect(everywhere).not.toContain(temporaryPassword);
+      expect(token).toHaveLength(43);
+      expect(everywhere).not.toContain(token);
     });
 
-    it('answers a replay of the same key without the password and creates nothing twice (AC3)', async () => {
+    it('answers a replay of the same key with the same id and creates nothing twice', async () => {
       const key = randomUUID();
       const first = (await create(newUser(), adminToken, key).expect(201)).body as Created;
 
       const replay = await create(newUser(), adminToken, key).expect(201);
 
-      expect(replay.body).toEqual({ id: first.id, temporaryPassword: null });
+      expect(replay.body).toEqual({ id: first.id });
       expect(await countUsers()).toBe(3);
     });
 
@@ -224,6 +211,38 @@ describe('User administration: create (integration)', () => {
       expect(nickName.status).toBe(409);
       expect(nickName.body).toMatchObject({ errorCode: 'USER-002' });
       expect(await countUsers()).toBe(2);
+    });
+
+    it('frees the email and the nickname of a deleted user, so the same person can be created again', async () => {
+      const first = (await create(newUser()).expect(201)).body as Created;
+      await request(server()).delete(removeUrl(first.id)).set('Authorization', `Bearer ${adminToken}`).expect(200);
+
+      const again = await create(newUser());
+
+      expect(again.status).toBe(201);
+      expect((again.body as Created).id).not.toBe(first.id);
+      const rows = await dataSource.query<{ id: number; deletedAt: Date | null }[]>(
+        'SELECT id, "deletedAt" FROM "users" WHERE email = $1 ORDER BY id',
+        [newUser().email]
+      );
+      expect(rows).toHaveLength(2);
+      expect(rows[0].deletedAt).not.toBeNull();
+      expect(rows[1].deletedAt).toBeNull();
+    });
+
+    it('still refuses a second ACTIVE account with the same email or nickname, also at the database (AC4)', async () => {
+      await create(newUser()).expect(201);
+
+      const email = await create({ ...newUser(), nickName: 'other' });
+      const nickName = await create({ ...newUser(), email: 'other@example.com' });
+      const insert = dataSource.query(
+        `INSERT INTO "users" ("name", "nickName", "email", "password") VALUES ('x', 'y', $1, 'h')`,
+        [newUser().email]
+      );
+
+      expect(email.status).toBe(409);
+      expect(nickName.status).toBe(409);
+      await expect(insert).rejects.toMatchObject({ constraint: 'users_email_active_key' });
     });
 
     it('rejects an unknown role, a missing role and a role that is not a number (AC4)', async () => {
@@ -290,12 +309,6 @@ describe('User administration: create (integration)', () => {
         expect(response.status).toBe(400);
         expect(response.body).toMatchObject({ errorCode: 'PERMISSIONS-ADMIN-002' });
       });
-    });
-
-    it('sends the welcome email without any password (AC3)', async () => {
-      await create(newUser()).expect(201);
-
-      await vi.waitFor(() => expect(sentEmails.map((email) => email.to)).toContain(newUser().email));
     });
   });
   describe('DELETE /user/:id', () => {

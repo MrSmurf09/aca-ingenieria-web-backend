@@ -18,7 +18,7 @@ import { InMemoryFileStorage } from './in-memory-file-storage';
 
 // testing
 import { getTestDatabaseConfig } from './test-database';
-import { clearTestPermissionsCache, clearTestRecoveryFailures } from './test-redis';
+import { clearTestActivationTokens, clearTestPermissionsCache, clearTestRecoveryFailures } from './test-redis';
 import { ENTITIES_DIRECTORY, loadClasses } from './load-classes';
 
 // seeders
@@ -187,4 +187,5 @@ export async function resetDatabase(dataSource: DataSource): Promise<void> {
   // Ids restart from 1, so a cached entry of the previous test would belong to a different user.
   await clearTestPermissionsCache();
   await clearTestRecoveryFailures();
+  await clearTestActivationTokens();
 }

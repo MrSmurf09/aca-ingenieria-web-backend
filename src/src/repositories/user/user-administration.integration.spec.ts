@@ -87,6 +87,7 @@ describe('User administration (integration)', () => {
         isState: true,
         roleKey: 'member',
         avatarFileId: null,
+        pendingActivation: false,
       });
       for (const user of users) {
         expect(user).not.toHaveProperty('password');

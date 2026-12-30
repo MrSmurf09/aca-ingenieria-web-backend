@@ -63,6 +63,7 @@ describe('User self-service (integration)', () => {
         roleKey: null,
         roleLabel: null,
         avatarFileId: null,
+        pendingActivation: false,
       });
       expect(response.body).not.toHaveProperty('password');
       expect(response.body).not.toHaveProperty('failedLoginAttempts');

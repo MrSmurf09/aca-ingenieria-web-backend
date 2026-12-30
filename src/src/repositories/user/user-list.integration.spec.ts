@@ -175,6 +175,7 @@ describe('GET /user/list-users — paging, search and filters (integration)', ()
         'isState',
         'name',
         'nickName',
+        'pendingActivation',
         'roleKey',
       ]);
     }
