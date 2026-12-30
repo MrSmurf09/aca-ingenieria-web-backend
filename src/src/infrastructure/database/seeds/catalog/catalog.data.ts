@@ -155,8 +155,8 @@ export const roleCatalog: RoleSeedItem[] = [
   {
     key: 'resident',
     label: 'Residente',
+    // No HOME: a resident goes straight to their own modules (the administrator removed the panel from this role).
     permissions: [
-      { workspaceKey: 'HOME', actionKey: 'VIEW' },
       { workspaceKey: 'VISITS', actionKey: 'VIEW' },
       { workspaceKey: 'VISITS', actionKey: 'CREATE' },
       { workspaceKey: 'VISITS', actionKey: 'EDIT' },

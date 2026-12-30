@@ -8,6 +8,7 @@ import { DataSource } from 'typeorm';
 import {
   TEST_PASSWORD,
   createTestApp,
+  insertOverride,
   insertUser,
   resetDatabase,
   seedCatalog,
@@ -74,6 +75,7 @@ describe('Dashboard (integration)', () => {
       ['resident', 'resident'],
       ['neighbor', 'resident'],
       ['homeless', 'resident'],
+      ['plainResident', 'resident'],
       ['member', 'member'],
       ['nobody', null],
     ] as const;
@@ -81,6 +83,10 @@ describe('Dashboard (integration)', () => {
       const user = await insertUser(dataSource, { email: `${who}@example.com` });
       ids[who] = user.id;
       if (role) await setUserRole(dataSource, user.id, role);
+      // The resident role has no HOME by default (the panel was taken out of it): these three are given it one by one,
+      // to keep testing what the panel shows to someone who does hold it.
+      if (['resident', 'neighbor', 'homeless'].includes(who))
+        await insertOverride(dataSource, user.id, 'HOME.VIEW', 'grant');
       const home = who === 'resident' ? apartA : who === 'neighbor' ? apartB : undefined;
       if (home) {
         await run(`INSERT INTO "apartment_resident" ("apartmentId", "userId", "relation") VALUES ($1, $2, 'owner')`, [
@@ -184,6 +190,8 @@ describe('Dashboard (integration)', () => {
   it('leaves out the sections the person cannot see and refuses without HOME.VIEW (AC5)', async () => {
     expect(await body('member')).toEqual({});
     await summary('nobody').expect(403);
+    // The resident role has no HOME by default, so a plain resident gets no panel.
+    await summary('plainResident').expect(403);
     await request(server()).get('/api/v1/dashboard/summary').expect(401);
   });
 });
