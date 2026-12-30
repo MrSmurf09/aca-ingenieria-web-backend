@@ -143,6 +143,15 @@ export class UserService {
     await this.userRepository.updateById({ id }, { password: passwordEncrypt, mustChangePassword: false });
   }
 
+  // Both only while the account is still pending (see UserRepository.updateIfPending); false when it already is not.
+  setChosenPasswordIfPending(id: number, passwordEncrypt: string): Promise<boolean> {
+    return this.userRepository.updateIfPending(id, { password: passwordEncrypt, mustChangePassword: false });
+  }
+
+  setTemporaryPasswordIfPending(id: number, passwordEncrypt: string): Promise<boolean> {
+    return this.userRepository.updateIfPending(id, { password: passwordEncrypt });
+  }
+
   // Dedicated setter (instead of reusing updateUser, which expects name/nickName/email and runs
   // uniqueness checks that don't apply here) — written by core/permissions-administration (Flow 5),
   // optionally inside a transaction shared with UserPermissionOverrideService.replaceForUser.

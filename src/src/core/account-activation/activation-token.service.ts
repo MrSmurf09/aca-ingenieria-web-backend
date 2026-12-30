@@ -30,7 +30,9 @@ return 1
 export class ActivationTokenService {
   constructor(@Inject(REDIS_CLIENT) private readonly redis: Redis) {}
 
-  async issue(userId: number): Promise<string> {
+  // The token is bound to the address it is sent to: the stored value is the user id plus the SHA-256 of the email, so if
+  // the email of a pending account is corrected, the link that went to the old address stops working.
+  async issue(userId: number, email: string): Promise<string> {
     const token = randomBytes(ACTIVATION_TOKEN_BYTES).toString('base64url');
     const hash = this.hashOf(token);
     await this.redis.eval(
@@ -38,7 +40,7 @@ export class ActivationTokenService {
       2,
       `${ACTIVATION_TOKEN_PREFIX}${hash}`,
       this.userKeyOf(userId),
-      String(userId),
+      `${userId}:${this.emailHashOf(email)}`,
       ACTIVATION_TTL_SECONDS,
       ACTIVATION_TOKEN_PREFIX,
       hash
@@ -46,13 +48,20 @@ export class ActivationTokenService {
     return token;
   }
 
-  // The user the token belongs to, or null when it is unknown, expired or already used. Consumes it.
-  async redeem(token: string): Promise<number | null> {
+  // The user the token belongs to and the hash of the email it was sent to, or null when it is unknown, expired or already
+  // used. Consumes it.
+  async redeem(token: string): Promise<{ userId: number; emailHash: string } | null> {
     const stored = await this.redis.getdel(`${ACTIVATION_TOKEN_PREFIX}${this.hashOf(token)}`);
     if (!stored) return null;
-    const userId = Number(stored);
+    const [id, emailHash] = stored.split(':');
+    const userId = Number(id);
+    if (!Number.isInteger(userId) || !emailHash) return null;
     await this.redis.del(this.userKeyOf(userId));
-    return Number.isInteger(userId) ? userId : null;
+    return { userId, emailHash };
+  }
+
+  emailHashOf(email: string): string {
+    return createHash('sha256').update(email.trim().toLowerCase()).digest('hex');
   }
 
   // Cancels the person's pending link, if any (a temporary password replaces it).

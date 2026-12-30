@@ -48,7 +48,7 @@ export class AccountActivationService {
   async invite(user: Pick<UserEntity, 'id' | 'email'>): Promise<void> {
     let token: string;
     try {
-      token = await this.activationTokenService.issue(user.id);
+      token = await this.activationTokenService.issue(user.id, user.email);
     } catch {
       return;
     }
@@ -63,7 +63,7 @@ export class AccountActivationService {
   // Backup 1: a new link for an account that has not been activated yet; the previous link stops working.
   async resend(userId: number): Promise<boolean> {
     const user = await this.findPendingOrThrow(userId);
-    const token = await this.activationTokenService.issue(user.id);
+    const token = await this.activationTokenService.issue(user.id, user.email);
     await this.emailQueueService.enqueue(
       CONSTANTS_NODEMAILER.templateWelcome,
       user.email,
@@ -78,8 +78,12 @@ export class AccountActivationService {
   async generateTemporaryPassword(userId: number): Promise<string> {
     const user = await this.findPendingOrThrow(userId);
     const temporaryPassword = generateTemporaryPassword();
+    // The hash first, then one conditional write: if the person activated in between, nothing changes and it is a 409.
+    const hash = await this.argonService.hashPassword(temporaryPassword);
+    if (!(await this.userService.setTemporaryPasswordIfPending(user.id, hash))) {
+      throw new AppException(CONSTANTS_ACTIVATION_ERROR.alreadyActive, HttpStatus.CONFLICT);
+    }
     await this.activationTokenService.revokeFor(user.id);
-    await this.userService.updatePassword(user.id, await this.argonService.hashPassword(temporaryPassword));
     await this.refreshTokenService.revokeAllForUser(user.id);
     return temporaryPassword;
   }
@@ -93,12 +97,18 @@ export class AccountActivationService {
     if (password.length < ACTIVATION_PASSWORD_MIN_LENGTH || password.length > ACTIVATION_PASSWORD_MAX_LENGTH) {
       throw new AppException(CONSTANTS_ACTIVATION_ERROR.weakPassword, HttpStatus.BAD_REQUEST);
     }
-    const userId = await this.activationTokenService.redeem(token);
-    const user = userId === null ? null : await this.userService.findById(userId);
-    if (!user || !user.isState || !user.mustChangePassword) {
+    const redeemed = await this.activationTokenService.redeem(token);
+    const user = redeemed === null ? null : await this.userService.findById(redeemed.userId);
+    // The link only works for the address it was sent to, and the write only lands while the account is still pending.
+    if (
+      !redeemed ||
+      !user ||
+      !user.isState ||
+      this.activationTokenService.emailHashOf(user.email) !== redeemed.emailHash ||
+      !(await this.userService.setChosenPasswordIfPending(user.id, await this.argonService.hashPassword(password)))
+    ) {
       throw new AppException(CONSTANTS_ACTIVATION_ERROR.invalidLink, HttpStatus.BAD_REQUEST);
     }
-    await this.userService.setChosenPassword(user.id, await this.argonService.hashPassword(password));
     await this.refreshTokenService.revokeAllForUser(user.id);
     return { email: user.email };
   }

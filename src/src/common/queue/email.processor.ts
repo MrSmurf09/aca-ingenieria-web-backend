@@ -31,10 +31,13 @@ export class EmailProcessor extends WorkerHost {
     await this.nodemailerService.sendEmail(to, subject, template);
   }
 
-  // Only the last attempt is logged as an error; the message never carries the recipient or the params.
+  // Only the last attempt is logged as an error; the message never carries the recipient or the params. A job with an
+  // expiry carries a code or a link that works for a while: once it has failed for good the job stays for diagnosis, but
+  // without those params.
   @OnWorkerEvent('failed')
-  onFailed(job: Job<EmailJobData> | undefined, error: Error): void {
+  async onFailed(job: Job<EmailJobData> | undefined, error: Error): Promise<void> {
     if (!job || job.attemptsMade < (job.opts.attempts ?? 1)) return;
     this.logger.error(`The ${job.name} email failed after ${job.attemptsMade} attempts: ${error.message}`);
+    if (job.data.expiresAt !== undefined) await job.updateData({ ...job.data, params: {} });
   }
 }

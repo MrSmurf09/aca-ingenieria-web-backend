@@ -1,4 +1,5 @@
 // libraries
+import type { QueryDeepPartialEntity } from 'typeorm/query-builder/QueryPartialEntity';
 import { Injectable } from '@nestjs/common';
 import { DataSource, FindOptionsWhere, ILike, In, QueryRunner } from 'typeorm';
 
@@ -17,6 +18,18 @@ const escapeLike = (term: string) => term.replace(/[\\%_]/g, (character) => `\\$
 export class UserRepository extends BaseRepository<UserEntity, UserEntityDto> {
   constructor(dataSource: DataSource) {
     super(UserEntity, dataSource);
+  }
+
+  // The state check is part of the write: of an activation and a temporary password that race, only one finds the account
+  // still pending. True when a row changed.
+  async updateIfPending(id: number, data: QueryDeepPartialEntity<UserEntity>): Promise<boolean> {
+    const result = await this.repository
+      .createQueryBuilder()
+      .update(UserEntity)
+      .set(data)
+      .where('id = :id AND "mustChangePassword" = true AND "deletedAt" IS NULL', { id })
+      .execute();
+    return (result.affected ?? 0) > 0;
   }
 
   // Only id and name (never the password), also for deleted users: an old record still shows who wrote it.
