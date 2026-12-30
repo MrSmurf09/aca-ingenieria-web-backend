@@ -1,7 +1,35 @@
 # Public entry point (ports 80 and 443). Caddy gets and renews the Let's Encrypt certificate for SITE_ADDRESS by itself.
 # One origin for the whole app: /api goes to the backend, everything else to the static frontend.
+#
+# Maintenance mode: while the file /maintenance/on exists, everybody gets the update page (HTTP 503) except people
+# who hold the bypass cookie. Caddy looks for the file on every request, so switching is instant and needs no reload.
+# Use deploy/maintenance.sh on|off|link. The link sets the cookie and sends the visitor to the app.
 {$SITE_ADDRESS} {
 	encode gzip
+
+	@bypass_link query bypass={$MAINTENANCE_TOKEN}
+	handle @bypass_link {
+		header Set-Cookie "vecindo_bypass={$MAINTENANCE_TOKEN}; Path=/; Max-Age=43200; Secure; HttpOnly; SameSite=Lax"
+		header Cache-Control "no-store"
+		redir * / 302
+	}
+
+	@maintenance {
+		file {
+			root /maintenance
+			try_files /on
+		}
+		not header_regexp bypass_cookie Cookie (^|;\s*)vecindo_bypass={$MAINTENANCE_TOKEN}(;|$)
+	}
+	handle @maintenance {
+		root * /maintenance
+		rewrite * /maintenance.html
+		header Cache-Control "no-store"
+		header Retry-After "120"
+		file_server {
+			status 503
+		}
+	}
 
 	handle /api/* {
 		reverse_proxy backend:8080

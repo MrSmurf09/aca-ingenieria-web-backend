@@ -12,8 +12,10 @@ services:
       - 443:443
     environment:
       SITE_ADDRESS: ${SITE_ADDRESS:?SITE_ADDRESS is required}
+      MAINTENANCE_TOKEN: ${MAINTENANCE_TOKEN:?MAINTENANCE_TOKEN is required}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./maintenance:/maintenance:ro
       - caddy_data:/data
       - caddy_config:/config
     depends_on:

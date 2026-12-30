@@ -92,3 +92,16 @@ de AWS en la instancia. Mailpit escucha solo en `127.0.0.1:8025` del servidor: l
 
 Termina la instancia, libera la IP elástica, vacía y borra el bucket, borra el rol, el perfil de instancia y el grupo de seguridad, y
 borra el usuario IAM de despliegue con sus llaves de acceso.
+
+## Página de actualización (modo mantenimiento)
+
+Mientras despliegas, los visitantes pueden ver una página de "estamos actualizando" en lugar de una app a medio arrancar. El proxy (Caddy) decide en cada petición, así que el cambio es instantáneo: sin reiniciar nada y sin base de datos.
+
+```bash
+backend/deploy/maintenance.sh on      # todos reciben la página (HTTP 503) salvo quien tenga el enlace de acceso
+backend/deploy/maintenance.sh link    # imprime el enlace privado; abre la app por 12 horas en ese navegador
+backend/deploy/maintenance.sh off     # abre el sitio a todos
+backend/deploy/maintenance.sh status
+```
+
+`deploy.sh` enciende la página antes de subir nada y la deja encendida. Prueba la versión nueva con el enlace de acceso y ejecuta `maintenance.sh off` cuando esté bien. El token se genera en el servidor (`MAINTENANCE_TOKEN` en `.env.production`); trata el enlace como una contraseña y nunca lo subas al repositorio. La página está en `deploy/maintenance/maintenance.html`.

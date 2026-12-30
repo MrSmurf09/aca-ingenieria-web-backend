@@ -433,3 +433,7 @@ CLAUDE.md
 .env.*
 !.env.example
 !.env.local.example
+
+# Local copy of the maintenance switch and any bypass link notes: the real token lives only on the server.
+deploy/maintenance/on
+deploy/maintenance/*.link

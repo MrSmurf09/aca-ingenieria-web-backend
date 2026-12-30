@@ -92,3 +92,16 @@ AWS keys on the instance. Mailpit listens on `127.0.0.1:8025` of the server only
 
 Terminate the instance, release the Elastic IP, empty and delete the bucket, delete the role, instance profile and security group, and
 delete the deploying IAM user with its access keys.
+
+## Update page (maintenance mode)
+
+While you deploy, visitors can see an "updating" page instead of a half-started app. The proxy (Caddy) decides on every request, so switching is instant: no restart and no database involved.
+
+```bash
+backend/deploy/maintenance.sh on      # everybody gets the page (HTTP 503) except people with the bypass link
+backend/deploy/maintenance.sh link    # prints the private link; opens the app for 12 hours in that browser
+backend/deploy/maintenance.sh off     # opens the site to everybody
+backend/deploy/maintenance.sh status
+```
+
+`deploy.sh` turns the page on before it uploads anything and leaves it on. Test the new version with the bypass link and run `maintenance.sh off` when it is fine. The token is generated on the server (`MAINTENANCE_TOKEN` in `.env.production`); treat the link like a password and never commit it. The page itself is `deploy/maintenance/maintenance.html`.
