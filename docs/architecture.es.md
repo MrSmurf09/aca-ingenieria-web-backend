@@ -300,10 +300,22 @@ registra y nunca tumba el proceso.
 
 Un administrador crea usuarios con `POST /user/create-user` (`USERS_ADMINISTRATION.CREATE`), servido por `core/user-administration/`
 porque combina el usuario, el rol, los refresh tokens y la caché de permisos. El cuerpo es `{ name, nickName, email, roleId }` y la
-respuesta `{ id, temporaryPassword }`. El servidor genera la contraseña temporal (16 caracteres de `crypto.randomInt`, uno de cada
-clase, sin caracteres que se confunden) y la respuesta es el único lugar donde existe: se guarda con hash Argon2, nunca se envía por
-correo, ni se registra ni se audita, la respuesta lleva `Cache-Control: no-store` y `@Idempotent({ redact: ['temporaryPassword'] })`
-guarda la respuesta con ese campo en null, así que repetir la misma `Idempotency-Key` responde `temporaryPassword: null`.
+respuesta `{ id }`: sin contraseña. La cuenta nace pendiente (`mustChangePassword = true`) con una contraseña aleatoria que nadie
+conoce (solo se guarda su hash Argon2), y el correo de bienvenida lleva un **enlace de activación** (`core/account-activation/`):
+`APP_PUBLIC_URL/activate?token=…`, donde el token son 32 bytes aleatorios, guardados en Redis solo como su SHA-256 durante 48 horas y
+de un solo uso (`GETDEL`). Emitir uno nuevo anula el anterior en el mismo script Lua. La persona abre el enlace, la página pública elige
+la contraseña y llama a `POST /authentication/activate` (token en el cuerpo, contraseña en `credential-auth`, de 10 a 128 caracteres). Responde `{ email }` y la página inicia sesión de inmediato por el login normal con ese correo y la contraseña recién elegida.
+Cualquier problema con el token (desconocido, vencido, usado, revocado, cuenta eliminada) responde el mismo `400 ACTIVATION-001`.
+
+El administrador tiene dos respaldos, ambos solo para cuentas pendientes (`409 ACTIVATION-002` en caso contrario, para que no sirvan
+para tomar una cuenta activa) y solo si quien actúa tiene todos los permisos efectivos de la cuenta destino o
+`PERMISSIONS_ADMINISTRATION.MANAGE` (`403 USER-007` en caso contrario, para que un administrador pendiente no pueda ser
+tomado por quien solo puede crear usuarios): `POST /user/:id/resend-activation` (enlace nuevo, el anterior deja de servir) y
+`POST /user/:id/temporary-password` (contraseña de 16 caracteres de `crypto.randomInt`, una de cada clase, sin caracteres que se
+confunden). Esta última es el único lugar donde existe: nunca se envía por correo, ni se registra ni se audita, la respuesta lleva
+`Cache-Control: no-store`, `@Idempotent({ redact: ['temporaryPassword'] })` guarda la respuesta con ese campo en null, y anula el
+enlace pendiente y cierra las sesiones de la cuenta. Si Redis está caído al crear la cuenta, la creación igual funciona y el
+administrador reenvía.
 
 La asignación de rol evita la escalada de privilegios: solo quien tiene `PERMISSIONS_ADMINISTRATION.MANAGE` puede asignar cualquier rol; los demás solo un rol cuyos permisos estén todos entre los suyos efectivos, si no `403 USER-007` (se comprueba después de `400 invalidRoleId` y la respuesta nunca lista los permisos del rol).
 
@@ -318,7 +330,8 @@ nunca lo hace.
 administrador activo (`USER-006`): los administradores activos se leen `FOR UPDATE` dentro de la transacción del borrado, así que dos
 borrados simultáneos de los dos últimos no pueden pasar ambos. Tras el commit se revocan los refresh tokens y se invalida la caché de
 permisos; el access token deja de funcionar al instante porque `find*` omite las filas borradas lógicamente. Un usuario eliminado
-conserva reservados su correo y apodo (restaurar no está expuesto).
+libera su correo y apodo (ambos son únicos solo entre las cuentas no borradas, migración
+`UniqueOnlyAmongActiveUsers`); restaurar no está expuesto, así que nada puede chocar.
 
 ## Idempotencia
 

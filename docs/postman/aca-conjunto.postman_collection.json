@@ -2633,6 +2633,35 @@
           ]
         },
         {
+          "name": "Resumen del residente (su rol no tiene panel)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{residentToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/dashboard/summary",
+              "host": ["{{baseUrl}}"],
+              "path": ["dashboard", "summary"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Resumen del residente (su rol no tiene panel): responde 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 403); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
           "name": "Resumen sin token",
           "request": {
             "method": "GET",
@@ -3065,7 +3094,341 @@
       ]
     },
     {
-      "name": "8. Limpieza",
+      "name": "8. Activacion de cuentas",
+      "description": "Invitacion por correo y sus respaldos. El camino feliz (abrir el enlace) lo cubren las pruebas de integracion y del navegador: Newman no lee el correo.",
+      "item": [
+        {
+          "name": "Reenviar la invitacion de una cuenta pendiente (admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/user/{{qaUserId}}/resend-activation",
+              "host": ["{{baseUrl}}"],
+              "path": ["user", "{{qaUserId}}", "resend-activation"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Reenviar la invitacion de una cuenta pendiente (admin): responde 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"responde true\", () => pm.expect(pm.response.json()).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reenviar sin token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/user/{{qaUserId}}/resend-activation",
+              "host": ["{{baseUrl}}"],
+              "path": ["user", "{{qaUserId}}", "resend-activation"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Reenviar sin token: responde 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 401); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Residente intenta reenviar una invitacion (sin permiso)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{residentToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/user/{{qaUserId}}/resend-activation",
+              "host": ["{{baseUrl}}"],
+              "path": ["user", "{{qaUserId}}", "resend-activation"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Residente intenta reenviar una invitacion (sin permiso): responde 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 403); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reenviar a una cuenta que no existe",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/user/999999999/resend-activation",
+              "host": ["{{baseUrl}}"],
+              "path": ["user", "999999999", "resend-activation"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Reenviar a una cuenta que no existe: responde 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 404); pm.expect(b).to.have.property(\"requestId\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Activar con un enlace inventado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/authentication/activate",
+              "host": ["{{baseUrl}}"],
+              "path": ["authentication", "activate"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({ key: \"credential-auth\", value: CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(\"Una-clave-larga-2026\")) });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Activar con un enlace inventado: responde 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 400); pm.expect(b).to.have.property(\"requestId\"); });",
+                  "pm.test(\"errorCode ACTIVATION-001\", () => pm.expect(pm.response.json().errorCode).to.eql(\"ACTIVATION-001\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Activar con una contrasena demasiado corta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/authentication/activate",
+              "host": ["{{baseUrl}}"],
+              "path": ["authentication", "activate"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({ key: \"credential-auth\", value: CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(\"corta\")) });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Activar con una contrasena demasiado corta: responde 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 400); pm.expect(b).to.have.property(\"requestId\"); });",
+                  "pm.test(\"errorCode ACTIVATION-003\", () => pm.expect(pm.response.json().errorCode).to.eql(\"ACTIVATION-003\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Mi perfil (admin), para saber su id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/user/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["user", "me"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Mi perfil (admin), para saber su id: responde 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"la cuenta del admin no esta pendiente\", () => pm.expect(b.pendingActivation).to.eql(false));",
+                  "pm.collectionVariables.set(\"adminId\", b.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reenviar la invitacion de una cuenta ya activa",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/user/{{adminId}}/resend-activation",
+              "host": ["{{baseUrl}}"],
+              "path": ["user", "{{adminId}}", "resend-activation"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Reenviar la invitacion de una cuenta ya activa: responde 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 409); pm.expect(b).to.have.property(\"requestId\"); });",
+                  "pm.test(\"errorCode ACTIVATION-002\", () => pm.expect(pm.response.json().errorCode).to.eql(\"ACTIVATION-002\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Generar contrasena temporal de una cuenta ya activa",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/user/{{adminId}}/temporary-password",
+              "host": ["{{baseUrl}}"],
+              "path": ["user", "{{adminId}}", "temporary-password"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Generar contrasena temporal de una cuenta ya activa: responde 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"trae el sobre de error (statusCode y requestId)\", () => { const b = pm.response.json(); pm.expect(b).to.have.property(\"statusCode\", 409); pm.expect(b).to.have.property(\"requestId\"); });",
+                  "pm.test(\"errorCode ACTIVATION-002\", () => pm.expect(pm.response.json().errorCode).to.eql(\"ACTIVATION-002\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Generar contrasena temporal de una cuenta pendiente (respaldo)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/user/{{qaUserId}}/temporary-password",
+              "host": ["{{baseUrl}}"],
+              "path": ["user", "{{qaUserId}}", "temporary-password"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Generar contrasena temporal de una cuenta pendiente (respaldo): responde 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"trae una contrasena de 16 caracteres y no se guarda en cache\", () => { pm.expect(b.temporaryPassword).to.be.a(\"string\").with.lengthOf(16); pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "9. Limpieza",
       "description": "Borra lo que creo la coleccion; permite ejecutarla varias veces.",
       "item": [
         {

@@ -297,10 +297,20 @@ lock lets only one run; the others log "skipped". A failure is logged and never 
 
 An administrator creates users with `POST /user/create-user` (`USERS_ADMINISTRATION.CREATE`), served by `core/user-administration/`
 because it combines the user, the role, the refresh tokens and the permission cache. The body is `{ name, nickName, email, roleId }`
-and the answer `{ id, temporaryPassword }`. The server generates the temporary password (16 characters from `crypto.randomInt`,
-one of every class, no look-alike characters) and the answer is the only place it exists: it is hashed with Argon2, never emailed,
-logged or audited, the response is `Cache-Control: no-store`, and `@Idempotent({ redact: ['temporaryPassword'] })` stores the answer
-with that field nulled, so a replay of the same `Idempotency-Key` answers `temporaryPassword: null`.
+and the answer `{ id }`: no password. The account is born pending (`mustChangePassword = true`) with a random password nobody knows
+(only its Argon2 hash is stored), and the welcome email carries an **activation link** (`core/account-activation/`):
+`APP_PUBLIC_URL/activate?token=…`, where the token is 32 random bytes, kept in Redis only as its SHA-256 for 48 hours and single use
+(`GETDEL`). Issuing a new one cancels the previous one in the same Lua script. The person opens the link, the public page chooses a
+password and calls `POST /authentication/activate` (token in the body, password in `credential-auth`, 10 to 128 characters). It answers `{ email }`, and the page signs the person in at once through the normal login with that email and the password just chosen. Any problem
+with the token (unknown, expired, used, revoked, deleted account) answers the same `400 ACTIVATION-001`.
+
+The administrator has two backups, both only for pending accounts (`409 ACTIVATION-002` otherwise, so they cannot take over an active
+account) and only when the actor holds every effective permission of the target account or `PERMISSIONS_ADMINISTRATION.MANAGE`
+(`403 USER-007` otherwise, so a pending administrator cannot be taken over by someone who can only create users): `POST /user/:id/resend-activation` (new link, the old one stops working) and `POST /user/:id/temporary-password` (a 16-character
+password from `crypto.randomInt`, one of every class, no look-alike characters). The latter is the only place that password exists: it is
+never emailed, logged or audited, the response is `Cache-Control: no-store`, `@Idempotent({ redact: ['temporaryPassword'] })` stores the
+answer with that field nulled, and it cancels the pending link and ends the account's sessions. If Redis is down when the account is
+created, the creation still succeeds and the administrator resends.
 
 Role assignment is anti-escalation: only an actor with `PERMISSIONS_ADMINISTRATION.MANAGE` can assign any role; anyone else can only assign a role whose permissions are all among their own effective ones, otherwise `403 USER-007` (checked after `400 invalidRoleId`, the answer never lists the role's permissions).
 
@@ -313,8 +323,8 @@ clears the flag through `UserService.setChosenPassword`; the transparent rehash 
 `DELETE /user/:id` (`USERS_ADMINISTRATION.DELETE`) is a soft delete. It refuses your own account (`USER-005`) and the last active
 administrator (`USER-006`): the active administrators are read `FOR UPDATE` inside the delete transaction, so two deletes racing
 for the last two cannot both pass. After the commit the refresh tokens are revoked and the permission cache invalidated; the
-access token stops working at once because `find*` skips soft-deleted rows. A deleted user keeps the email and nickname reserved
-(restoring is not exposed).
+access token stops working at once because `find*` skips soft-deleted rows. A deleted user frees the email and nickname (both are unique only among
+accounts that are not deleted, `UniqueOnlyAmongActiveUsers`); restoring is not exposed, so nothing can collide.
 
 ## Idempotency
 
