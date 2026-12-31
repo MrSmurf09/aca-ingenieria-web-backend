@@ -16,8 +16,8 @@ const { createTransport } = vi.hoisted(() => ({
 }));
 vi.mock('nodemailer', () => ({ createTransport }));
 
-// Each digit of the code sits in its own cell, so the code is not one contiguous string in the HTML.
-const digitsInOrder = (code: string) => new RegExp([...code].map((digit) => `>${digit}</td>`).join('.*'), 's');
+// The code is one contiguous text node: selecting and copying it must paste only the digits.
+const digitsInOrder = (code: string) => new RegExp(`>${code}</p>`);
 
 describe('NodemailerService.getHtmlTemplate', () => {
   const SENDER = 'sender@example.com';

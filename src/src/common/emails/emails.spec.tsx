@@ -26,10 +26,10 @@ const BASE = {
 };
 
 describe('SendVerificationCode', () => {
-  it('renders one box per digit of the code it receives', async () => {
+  it('renders the code as one contiguous text so copying it pastes only the digits', async () => {
     const html = await render(<SendVerificationCode {...BASE} code="654321" />);
 
-    expect([...html.matchAll(/>(\d)<\/td>/g)].map((match) => match[1]).join('')).toBe('654321');
+    expect(html).toContain('>654321</p>');
   });
 
   it('does not compile without the code', () => {

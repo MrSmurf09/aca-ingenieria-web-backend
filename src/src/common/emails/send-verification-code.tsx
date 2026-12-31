@@ -1,6 +1,5 @@
 // libraries
 import { Column, Row, Section, Text } from '@react-email/components';
-import { Fragment } from 'react';
 
 // components
 import { MailLayout, type MailBaseProps } from './mail-layout';
@@ -8,8 +7,9 @@ import { MailLayout, type MailBaseProps } from './mail-layout';
 // styles
 import { MAIL_STYLES } from './mail-styles';
 
-// Six 44 px boxes and five 6 px gaps (the widths in mail-styles.ts): the table is as wide as the digits so it centers.
-const CODE_WIDTH = 294;
+// The box is as wide as six spaced digits so it centers; the code itself is ONE text node, so selecting and copying
+// it pastes the digits with no spaces or line breaks in between.
+const CODE_WIDTH = 260;
 
 export interface SendVerificationCodeProps extends MailBaseProps {
   intro: string;
@@ -53,14 +53,7 @@ export function SendVerificationCode({
         <Text style={MAIL_STYLES.codeLabel}>{codeLabel}</Text>
       </Section>
       <Section width={CODE_WIDTH} style={MAIL_STYLES.codeRow}>
-        <Row>
-          {[...code].map((digit, index) => (
-            <Fragment key={index}>
-              {index > 0 && <Column style={MAIL_STYLES.codeGap} />}
-              <Column style={MAIL_STYLES.codeDigit}>{digit}</Column>
-            </Fragment>
-          ))}
-        </Row>
+        <Text style={MAIL_STYLES.codeBox}>{code}</Text>
       </Section>
       <Section style={MAIL_STYLES.panelWrap}>
         <Section style={MAIL_STYLES.panel}>
