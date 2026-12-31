@@ -1,19 +1,20 @@
 // libraries
 import type { CSSProperties } from 'react';
 
-// Palette of the platform (base-react-ts-vite DESIGN.md tokens). Mail clients have no CSS variables, so the values
+// Palette of the platform (the frontend's graphite and blue-violet tokens). Mail clients have no CSS variables, so the values
 // are written once here and every email style below is built from them.
 export const MAIL_COLORS = {
-  primary: '#a8432f',
-  arsenic: '#1c2434',
-  dimGray: '#69686f',
-  muted: '#9c9c9c',
-  brightGray: '#eeeeee',
-  cultured: '#f5f5f5',
+  primary: '#4f5bd9',
+  arsenic: '#12151c',
+  dimGray: '#566079',
+  muted: '#7a839b',
+  brightGray: '#e3e6f0',
+  cultured: '#f5f6fa',
   white: '#ffffff',
 } as const;
 
-const FONT_FAMILY = 'Rubik, Arial, Helvetica, sans-serif';
+// Mail clients load no web fonts: the system sans-serif that looks closest to the app's Geist.
+const FONT_FAMILY = "'Geist', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif";
 const BODY_TEXT: CSSProperties = { fontFamily: FONT_FAMILY, fontSize: '14px', lineHeight: '20px', margin: 0 };
 
 // Emails are the one place inline styles are allowed (Outlook and most mobile clients drop <style> blocks); every
@@ -117,6 +118,27 @@ export const MAIL_STYLES = {
 
 // The call-to-action emails (an invitation with a button and its link); apart from MAIL_STYLES to keep each type small.
 export const MAIL_ACTION_STYLES = {
+  brandRow: { padding: '26px 32px 0' },
+  brandMark: {
+    ...BODY_TEXT,
+    width: '34px',
+    height: '34px',
+    fontSize: '19px',
+    fontWeight: 800,
+    lineHeight: '34px',
+    textAlign: 'center',
+    color: MAIL_COLORS.white,
+    backgroundColor: MAIL_COLORS.primary,
+    borderRadius: '10px',
+  },
+  brandName: {
+    ...BODY_TEXT,
+    paddingLeft: '10px',
+    fontSize: '19px',
+    fontWeight: 700,
+    letterSpacing: '-0.02em',
+    color: MAIL_COLORS.arsenic,
+  },
   buttonWrap: { padding: '4px 32px 16px', textAlign: 'center' },
   button: {
     ...BODY_TEXT,
@@ -126,7 +148,7 @@ export const MAIL_ACTION_STYLES = {
     fontWeight: 700,
     color: MAIL_COLORS.white,
     backgroundColor: MAIL_COLORS.primary,
-    borderRadius: '8px',
+    borderRadius: '10px',
     textDecoration: 'none',
   },
   smallNote: { ...BODY_TEXT, marginBottom: '8px', fontSize: '12px', color: MAIL_COLORS.muted, textAlign: 'center' },

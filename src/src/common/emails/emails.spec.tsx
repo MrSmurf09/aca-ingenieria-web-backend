@@ -6,6 +6,7 @@ import { SendVerificationCode } from './send-verification-code';
 
 const BASE = {
   documentTitle: 'd',
+  brand: 'Brand',
   title: 't',
   greeting: 'Hola',
   contactTitle: 'c',
