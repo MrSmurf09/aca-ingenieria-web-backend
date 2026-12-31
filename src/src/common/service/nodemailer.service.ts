@@ -29,6 +29,9 @@ export class NodemailerService {
       host: this.environmentService.get('HOST_MAIL'),
       port: Number(this.environmentService.get('PORT_MAIL')),
       secure: false,
+      // Outside `local` (where the mail sink has no TLS) the connection must upgrade to TLS or fail: otherwise anyone
+      // on the path could strip the upgrade and read the SMTP password. Certificates stay verified (the default).
+      requireTLS: this.environmentService.get('APP_ENV') !== 'local',
       auth: {
         user: this.environmentService.get('USER_PROVIDER_MAIL'),
         pass: this.environmentService.get('PASSWORD_PROVIDER_MAIL'),

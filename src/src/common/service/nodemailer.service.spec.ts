@@ -11,9 +11,10 @@ import * as CONSTANTS_NODEMAILER from '../constants/services/nodemailer.json';
 import { MAIL_COLORS } from '../emails/mail-styles';
 
 // No real SMTP connection: only the template rendering is under test.
-vi.mock('nodemailer', () => ({
-  createTransport: () => ({ verify: vi.fn(), sendMail: vi.fn() }),
+const { createTransport } = vi.hoisted(() => ({
+  createTransport: vi.fn<(options: unknown) => unknown>(() => ({ verify: vi.fn(), sendMail: vi.fn() })),
 }));
+vi.mock('nodemailer', () => ({ createTransport }));
 
 // Each digit of the code sits in its own cell, so the code is not one contiguous string in the HTML.
 const digitsInOrder = (code: string) => new RegExp([...code].map((digit) => `>${digit}</td>`).join('.*'), 's');
@@ -75,5 +76,22 @@ describe('NodemailerService.getHtmlTemplate', () => {
 
   it('rejects a template type that has no stored texts', async () => {
     await expect(service.getHtmlTemplate('unknown')).rejects.toThrow(BadRequestException);
+  });
+});
+
+describe('NodemailerService transport', () => {
+  const build = (appEnv: string) => {
+    const values: Record<string, string> = { APP_ENV: appEnv, HOST_MAIL: 'smtp.example.com', PORT_MAIL: '587' };
+    new NodemailerService({ get: (key: string) => values[key] } as unknown as EnvironmentService);
+    return createTransport.mock.calls.at(-1)?.[0] as { requireTLS: boolean };
+  };
+
+  it('requires the TLS upgrade outside the local environment', () => {
+    expect(build('production').requireTLS).toBe(true);
+    expect(build('qa').requireTLS).toBe(true);
+  });
+
+  it('allows plain SMTP only locally, where the mail sink has no TLS', () => {
+    expect(build('local').requireTLS).toBe(false);
   });
 });
