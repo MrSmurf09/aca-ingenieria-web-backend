@@ -41,11 +41,12 @@ PASSWORD_DB=$(hex 24)
 NAME_DB=aca_conjunto
 REDIS_URL=redis://redis:6379/0
 
-# Mail goes to the Mailpit sink of the stack (no real provider)
-HOST_MAIL=mailpit
-PORT_MAIL=1025
-USER_PROVIDER_MAIL=no-reply@${HOST}
-PASSWORD_PROVIDER_MAIL=unused
+# Outgoing mail: a real SMTP account (Gmail with an app password). Fill USER_PROVIDER_MAIL and PASSWORD_PROVIDER_MAIL
+# on the server after generating this file; the stack has no mail sink of its own.
+HOST_MAIL=smtp.gmail.com
+PORT_MAIL=587
+USER_PROVIDER_MAIL=
+PASSWORD_PROVIDER_MAIL=
 # The activation link of the welcome email points here
 APP_PUBLIC_URL=https://${HOST}
 
